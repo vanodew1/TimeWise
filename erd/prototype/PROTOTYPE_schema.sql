@@ -94,7 +94,7 @@ CREATE TABLE CalendarItem (
 CREATE TABLE Event (
   item_id     INTEGER PRIMARY KEY REFERENCES CalendarItem(item_id) ON DELETE CASCADE,
   location    TEXT,
-  series_id   INTEGER REFERENCES EventSeries(series_id),
+  series_id   INTEGER REFERENCES EventSeries(series_id) ON DELETE SET NULL,
   is_detached INTEGER NOT NULL DEFAULT 0 CHECK (is_detached IN (0,1))  -- edited on its own
 );
 
@@ -205,7 +205,7 @@ BEGIN
    WHERE (owner_id = NEW.user_id OR delegate_id = NEW.user_id) AND status = 'Pending';
 END;
 
--- Every scheduled minute on a user's day (blocks + timed habits) vs. available minutes
+-- Booked block minutes per user per day; the overload check adds timed habits on top
 CREATE VIEW vw_BlockMinutes AS
 SELECT ci.owner_id, date(tb.start_at) AS day,
        SUM((julianday(tb.end_at) - julianday(tb.start_at)) * 1440) AS minutes

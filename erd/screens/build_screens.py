@@ -312,7 +312,7 @@ def TaskDetails():
     s.table(["Block", "Date", "Start", "End", "Done"],
             [["1", "Tue, 20 Oct", "9:00 AM", "11:45 AM", "Yes"],
              ["2", "Tue, 20 Oct", "2:15 PM", "3:30 PM", "No"]], [60, 160, 110, 110, 80])
-    s.banner("Clash: Block 2 now overlaps the new event 'Client Call' (2:30 PM).", "warn")
+    s.banner("Clash: Block 2 now overlaps the new event 'Budget Review' (Tue, 2:30 PM).", "warn")
     s.buttons("*Mark Block Done", "Mark Task Done", "Split Block", "Reschedule", ("Edit", 70), ("Delete", 70), gap=8)
     return s
 

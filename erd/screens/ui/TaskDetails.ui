@@ -258,7 +258,7 @@ QCheckBox, QRadioButton { font-size: 11px; }
         </rect>
       </property>
       <property name="text">
-        <string>Clash: Block 2 now overlaps the new event 'Client Call' (2:30 PM).</string>
+        <string>Clash: Block 2 now overlaps the new event 'Budget Review' (Tue, 2:30 PM).</string>
       </property>
       <property name="role" stdset="0">
         <string>warn</string>

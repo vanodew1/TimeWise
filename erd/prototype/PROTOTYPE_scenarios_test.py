@@ -231,11 +231,13 @@ class Scenarios(unittest.TestCase):
         # move just the second class
         self.db.execute("UPDATE TimeBlock SET start_at='2026-10-21 14:00', end_at='2026-10-21 15:15' WHERE item_id=?", (items[1],))
         self.db.execute("UPDATE Event SET is_detached=1 WHERE item_id=?", (items[1],))
-        # rename all future ones, leaving detached ones alone
+        # rename this and all future ones (from the 3rd class on), leaving detached ones alone
         self.db.execute("UPDATE CalendarItem SET title='CS355' WHERE item_id IN "
-                        "(SELECT item_id FROM Event WHERE series_id=? AND is_detached=0)", (s,))
-        titles = {r[0] for r in self.db.execute("SELECT title FROM CalendarItem WHERE item_id IN (SELECT item_id FROM Event)")}
-        self.assertEqual(titles, {"CS355", "DB Lecture"})
+                        "(SELECT e.item_id FROM Event e JOIN TimeBlock tb USING(item_id) "
+                        " WHERE e.series_id=? AND e.is_detached=0 AND tb.start_at >= '2026-10-26')", (s,))
+        title = lambda i: self.db.execute("SELECT title FROM CalendarItem WHERE item_id=?", (i,)).fetchone()[0]
+        self.assertEqual([title(i) for i in items[:3]], ["DB Lecture", "DB Lecture", "CS355"])
+        self.assertEqual({title(i) for i in items[2:]}, {"CS355"})
 
     def test_approval_makes_power_user_and_revoke_reverts(self):
         d = self.db.execute("INSERT INTO Delegation(owner_id, delegate_id, permission) VALUES (?,?, 'Edit')",
