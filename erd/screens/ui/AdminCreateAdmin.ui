@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+  <class>AdminCreateAdmin</class>
+  <widget class="QWidget" name="root">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>760</width>
+        <height>500</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>AdminCreateAdmin</string>
+    </property>
+    <property name="styleSheet">
+      <string>
+QWidget#root { background: #f0f0f0; }
+QLabel { color: #222; font-size: 11px; }
+QLabel[role="title"] { font-size: 20px; font-weight: bold; }
+QLabel[role="sub"] { color: #666; font-size: 10px; }
+QLabel[role="bar"] { background: #4a6fa5; color: white; font-weight: bold; padding-left: 8px; }
+QLabel[role="ok"] { background: #e5f4e3; border: 1px solid #5a9a52; color: #2f6b2a; padding-left: 6px; font-weight: bold; }
+QLabel[role="bad"] { background: #fbe6e6; border: 1px solid #c05050; color: #a02c2c; padding-left: 6px; font-weight: bold; }
+QLabel[role="warn"] { background: #fff4dc; border: 1px solid #c99a2e; color: #7a5a10; padding-left: 6px; font-weight: bold; }
+QLabel[role="slot"] { background: white; border: 2px solid #4a6fa5; color: #4a6fa5; padding-left: 8px; font-weight: bold; font-size: 12px; }
+QLabel[role="link"] { color: #4a6fa5; }
+QLabel[role="block"] { color: white; font-weight: bold; font-size: 10px; padding-left: 4px; }
+QLabel[role="day"] { background: #d9d9e8; border: 1px solid #999; font-weight: bold; padding-left: 4px; }
+QLabel[role="cell"] { background: white; border: 1px solid #aaa; }
+QLabel[role="stat"] { background: white; border: 1px solid #aaa; font-size: 18px; font-weight: bold; qproperty-alignment: AlignCenter; }
+QLineEdit, QComboBox, QPlainTextEdit { background: white; border: 1px solid #999; padding: 2px 4px; font-size: 11px; }
+QPushButton { background: #e2e2e2; border: 1px solid #999; font-size: 11px; }
+QPushButton[role="primary"] { background: #4a6fa5; color: white; font-weight: bold; border: none; }
+QPushButton:disabled { color: #aaa; }
+QTableWidget { background: white; gridline-color: #bbb; font-size: 10px; border: 1px solid #888; }
+QHeaderView::section { background: #d9d9e8; font-weight: bold; font-size: 10px; border: 1px solid #aaa; padding: 2px; }
+QCheckBox, QRadioButton { font-size: 11px; }
+</string>
+    </property>
+    <widget class="QLabel" name="QLabel_1">
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>760</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>MainWindow - AdminCreateAdmin.ui</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>bar</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_2">
+      <property name="geometry">
+        <rect>
+          <x>708</x>
+          <y>8</y>
+          <width>10</width>
+          <height>10</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string />
+      </property>
+      <property name="styleSheet">
+        <string>background:#e05a4f; border-radius:5px;</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_3">
+      <property name="geometry">
+        <rect>
+          <x>723</x>
+          <y>8</y>
+          <width>10</width>
+          <height>10</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string />
+      </property>
+      <property name="styleSheet">
+        <string>background:white; border-radius:5px;</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_4">
+      <property name="geometry">
+        <rect>
+          <x>738</x>
+          <y>8</y>
+          <width>10</width>
+          <height>10</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string />
+      </property>
+      <property name="styleSheet">
+        <string>background:white; border-radius:5px;</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_5">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>38</y>
+          <width>700</width>
+          <height>30</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Create Admin Account</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>title</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_6">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>68</y>
+          <width>720</width>
+          <height>16</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Only existing admins can create new admins.</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>sub</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_7">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>92</y>
+          <width>125</width>
+          <height>24</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Full Name</string>
+      </property>
+    </widget>
+    <widget class="QLineEdit" name="QLineEdit_8">
+      <property name="geometry">
+        <rect>
+          <x>150</x>
+          <y>92</y>
+          <width>300</width>
+          <height>24</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Omar Farooq</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_9">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>124</y>
+          <width>125</width>
+          <height>24</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Email</string>
+      </property>
+    </widget>
+    <widget class="QLineEdit" name="QLineEdit_10">
+      <property name="geometry">
+        <rect>
+          <x>150</x>
+          <y>124</y>
+          <width>300</width>
+          <height>24</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>omar@timewise.pk</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_11">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>156</y>
+          <width>125</width>
+          <height>24</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Temporary Password</string>
+      </property>
+    </widget>
+    <widget class="QLineEdit" name="QLineEdit_12">
+      <property name="geometry">
+        <rect>
+          <x>150</x>
+          <y>156</y>
+          <width>300</width>
+          <height>24</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>••••••••</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_13">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>192</y>
+          <width>128</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Create Admin</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>primary</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_14">
+      <property name="geometry">
+        <rect>
+          <x>158</x>
+          <y>192</y>
+          <width>96</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Cancel</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_15">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>228</y>
+          <width>720</width>
+          <height>20</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>The new admin signs in with this password and must change it on first login.</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>sub</string>
+      </property>
+    </widget>
+  </widget>
+</ui>

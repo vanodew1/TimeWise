@@ -1,0 +1,349 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+  <class>TaskDetails</class>
+  <widget class="QWidget" name="root">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>760</width>
+        <height>500</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>TaskDetails</string>
+    </property>
+    <property name="styleSheet">
+      <string>
+QWidget#root { background: #f0f0f0; }
+QLabel { color: #222; font-size: 11px; }
+QLabel[role="title"] { font-size: 20px; font-weight: bold; }
+QLabel[role="sub"] { color: #666; font-size: 10px; }
+QLabel[role="bar"] { background: #4a6fa5; color: white; font-weight: bold; padding-left: 8px; }
+QLabel[role="ok"] { background: #e5f4e3; border: 1px solid #5a9a52; color: #2f6b2a; padding-left: 6px; font-weight: bold; }
+QLabel[role="bad"] { background: #fbe6e6; border: 1px solid #c05050; color: #a02c2c; padding-left: 6px; font-weight: bold; }
+QLabel[role="warn"] { background: #fff4dc; border: 1px solid #c99a2e; color: #7a5a10; padding-left: 6px; font-weight: bold; }
+QLabel[role="slot"] { background: white; border: 2px solid #4a6fa5; color: #4a6fa5; padding-left: 8px; font-weight: bold; font-size: 12px; }
+QLabel[role="link"] { color: #4a6fa5; }
+QLabel[role="block"] { color: white; font-weight: bold; font-size: 10px; padding-left: 4px; }
+QLabel[role="day"] { background: #d9d9e8; border: 1px solid #999; font-weight: bold; padding-left: 4px; }
+QLabel[role="cell"] { background: white; border: 1px solid #aaa; }
+QLabel[role="stat"] { background: white; border: 1px solid #aaa; font-size: 18px; font-weight: bold; qproperty-alignment: AlignCenter; }
+QLineEdit, QComboBox, QPlainTextEdit { background: white; border: 1px solid #999; padding: 2px 4px; font-size: 11px; }
+QPushButton { background: #e2e2e2; border: 1px solid #999; font-size: 11px; }
+QPushButton[role="primary"] { background: #4a6fa5; color: white; font-weight: bold; border: none; }
+QPushButton:disabled { color: #aaa; }
+QTableWidget { background: white; gridline-color: #bbb; font-size: 10px; border: 1px solid #888; }
+QHeaderView::section { background: #d9d9e8; font-weight: bold; font-size: 10px; border: 1px solid #aaa; padding: 2px; }
+QCheckBox, QRadioButton { font-size: 11px; }
+</string>
+    </property>
+    <widget class="QLabel" name="QLabel_1">
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>760</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>MainWindow - TaskDetails.ui</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>bar</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_2">
+      <property name="geometry">
+        <rect>
+          <x>708</x>
+          <y>8</y>
+          <width>10</width>
+          <height>10</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string />
+      </property>
+      <property name="styleSheet">
+        <string>background:#e05a4f; border-radius:5px;</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_3">
+      <property name="geometry">
+        <rect>
+          <x>723</x>
+          <y>8</y>
+          <width>10</width>
+          <height>10</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string />
+      </property>
+      <property name="styleSheet">
+        <string>background:white; border-radius:5px;</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_4">
+      <property name="geometry">
+        <rect>
+          <x>738</x>
+          <y>8</y>
+          <width>10</width>
+          <height>10</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string />
+      </property>
+      <property name="styleSheet">
+        <string>background:white; border-radius:5px;</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_5">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>38</y>
+          <width>700</width>
+          <height>30</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Finish quarterly report</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>title</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_6">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>68</y>
+          <width>720</width>
+          <height>16</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Status: Scheduled  |  Deadline: Tue, 20 Oct, 6:00 PM  |  Priority: High  |  Category: Work</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>sub</string>
+      </property>
+    </widget>
+    <widget class="QLabel" name="QLabel_7">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>92</y>
+          <width>720</width>
+          <height>20</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Created by: Ali Raza      Last edited by: Sara Khan (delegate), 19 Oct 4:12 PM</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>sub</string>
+      </property>
+    </widget>
+    <widget class="QTableWidget" name="QTableWidget_8" data-widths="60,160,110,110,80">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>116</y>
+          <width>522</width>
+          <height>70</height>
+        </rect>
+      </property>
+      <attribute name="verticalHeaderVisible">
+        <bool>false</bool>
+      </attribute>
+      <column>
+        <property name="text">
+          <string>Block</string>
+        </property>
+      </column>
+      <column>
+        <property name="text">
+          <string>Date</string>
+        </property>
+      </column>
+      <column>
+        <property name="text">
+          <string>Start</string>
+        </property>
+      </column>
+      <column>
+        <property name="text">
+          <string>End</string>
+        </property>
+      </column>
+      <column>
+        <property name="text">
+          <string>Done</string>
+        </property>
+      </column>
+      <row>
+        <property name="text">
+          <string />
+        </property>
+      </row>
+      <row>
+        <property name="text">
+          <string />
+        </property>
+      </row>
+      <item row="0" column="0">
+        <property name="text">
+          <string>1</string>
+        </property>
+      </item>
+      <item row="0" column="1">
+        <property name="text">
+          <string>Tue, 20 Oct</string>
+        </property>
+      </item>
+      <item row="0" column="2">
+        <property name="text">
+          <string>9:00 AM</string>
+        </property>
+      </item>
+      <item row="0" column="3">
+        <property name="text">
+          <string>11:45 AM</string>
+        </property>
+      </item>
+      <item row="0" column="4">
+        <property name="text">
+          <string>Yes</string>
+        </property>
+      </item>
+      <item row="1" column="0">
+        <property name="text">
+          <string>2</string>
+        </property>
+      </item>
+      <item row="1" column="1">
+        <property name="text">
+          <string>Tue, 20 Oct</string>
+        </property>
+      </item>
+      <item row="1" column="2">
+        <property name="text">
+          <string>2:15 PM</string>
+        </property>
+      </item>
+      <item row="1" column="3">
+        <property name="text">
+          <string>3:30 PM</string>
+        </property>
+      </item>
+      <item row="1" column="4">
+        <property name="text">
+          <string>No</string>
+        </property>
+      </item>
+    </widget>
+    <widget class="QLabel" name="QLabel_9">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>196</y>
+          <width>560</width>
+          <height>24</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Clash: Block 2 now overlaps the new event 'Client Call' (2:30 PM).</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>warn</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_10">
+      <property name="geometry">
+        <rect>
+          <x>20</x>
+          <y>232</y>
+          <width>152</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Mark Block Done</string>
+      </property>
+      <property name="role" stdset="0">
+        <string>primary</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_11">
+      <property name="geometry">
+        <rect>
+          <x>180</x>
+          <y>232</y>
+          <width>136</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Mark Task Done</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_12">
+      <property name="geometry">
+        <rect>
+          <x>324</x>
+          <y>232</y>
+          <width>112</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Split Block</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_13">
+      <property name="geometry">
+        <rect>
+          <x>444</x>
+          <y>232</y>
+          <width>104</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Reschedule</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_14">
+      <property name="geometry">
+        <rect>
+          <x>556</x>
+          <y>232</y>
+          <width>70</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Edit</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="QPushButton_15">
+      <property name="geometry">
+        <rect>
+          <x>634</x>
+          <y>232</y>
+          <width>70</width>
+          <height>26</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Delete</string>
+      </property>
+    </widget>
+  </widget>
+</ui>

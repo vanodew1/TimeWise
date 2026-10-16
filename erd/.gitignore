@@ -1,0 +1,9 @@
+*.aux
+*.log
+*.toc
+*.out
+report.pdf
+diagrams/erd.pdf
+diagrams/schema.pdf
+diagrams/schema.tex
+__pycache__/
