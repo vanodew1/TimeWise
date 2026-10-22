@@ -113,7 +113,7 @@ Admin screens (setup screens): Manage Users, Create Admin, Working Hours and Cat
 
 \textit{\underline{ERD:}}
 
-The ERD on the next page shows the entities and relationships in TimeWise. CALENDAR\_ITEM has two subtypes, EVENT and TASK. TIME\_BLOCK and HABIT\_LOG are weak entities. DELEGATION connects two users, the owner and the delegate.
+The ERD on the next page shows the entities and relationships in TimeWise. Every CALENDAR\_ITEM is either an EVENT or a TASK, and each one links to it through a one-to-one IS A relationship. TIME\_BLOCK and HABIT\_LOG are weak entities. DELEGATION connects two users, the owner and the delegate.
 
 \includepdf[fitpaper=true,pagecommand={\thispagestyle{empty}}]{diagrams/erd.pdf}
 
