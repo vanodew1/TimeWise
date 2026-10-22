@@ -90,7 +90,7 @@
    <item>
     <widget class="QLabel" name="adminNoteLabel">
      <property name="text">
-      <string>You can't register an admin account here. Only an existing admin can create one.</string>
+      <string>You can't register an Admin account here. Only an existing Admin can create one.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

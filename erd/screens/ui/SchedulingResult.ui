@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="conflictLabel">
      <property name="text">
-      <string>The suggested blocks don't overlap anything on your calendar.</string>
+      <string>The suggested time blocks don't overlap anything on your calendar.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -27,7 +27,7 @@
    <item>
     <widget class="QLabel" name="explainLabel">
      <property name="text">
-      <string>No single gap before the deadline fits 4 hours, so TimeWise split the task into 2 blocks.</string>
+      <string>No single gap before the deadline fits 4 hours, so TimeWise split the task into 2 time blocks.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

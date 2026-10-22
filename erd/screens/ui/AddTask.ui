@@ -175,7 +175,7 @@
    <item>
     <widget class="QCheckBox" name="splitCheck">
      <property name="text">
-      <string>Allow splitting into blocks of at least 30 minutes</string>
+      <string>Allow splitting into time blocks of at least 30 minutes</string>
      </property>
      <property name="checked">
       <bool>true</bool>

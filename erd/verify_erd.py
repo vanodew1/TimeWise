@@ -456,13 +456,27 @@ def check(drawio, sql_path, report_path, erd_pdf):
     # --- the report's prose only names tables, columns and weak entities that exist
     body = report_text[report_text.find("\\begin{document}"):]
     screens = {p.stem for p in (Path(report_path).parent / "screens" / "ui").glob("*.ui")}
-    for w in sorted(set(re.findall(r"\b[A-Z][a-z]+(?:[A-Z][a-z]*)+\b", body)) - set(sql) - screens - {"TimeWise", "PyQt"}):
+    for w in sorted(set(re.findall(r"\b[A-Z][a-z]+(?:[A-Z][a-z]*)+\b", body)) - set(sql) - screens - {"TimeWise", "PyQt", "CamelCase"}):
         bad.append(f"report.tex: names '{w}', which is not a table in the SQL or a screen")
     all_cols = {c for d in sql.values() for c in d["cols"]}
     for w in sorted(set(re.findall(r"\b[a-z]+(?:_[a-z]+)+\b", body)) - all_cols - {"work_prefs"}):
         bad.append(f"report.tex: names column '{w}', which is not in the SQL")
+    # tables named in plain words ("the time block table", "the event and task tables") must exist
+    plain = {re.sub(r"(?<!^)(?=[A-Z])", " ", t).lower() for t in sql} | {n.lower().replace("_", " ") for n in TABLE}
+    for m in re.finditer(r"\bthe ((?:(?!the\b)[a-z]+ ){0,5}?(?!the\b)[a-z]+) tables?\b",
+                         body.replace("\\_", "_").replace("\n", " ")):
+        for name in m[1].split(" and "):
+            if name not in plain:
+                bad.append(f"report.tex: '{m[0]}' names a table '{name}' that is not in the SQL or the ERD")
+
     m = re.search(r"([^.]*)\bare weak entities", body)
-    claimed = set(re.findall(r"\b[A-Z]+(?:_[A-Z]+)+\b|\b[A-Z]{3,}\b", m[1])) if m else set()
+    sentence = m[1].lower() if m else ""
+    claimed = set()
+    for n in sorted(TABLE, key=len, reverse=True):  # longest first, so "habit log" is not also read as "habit"
+        words = n.lower().replace("_", " ")
+        if re.search(rf"\b{words}s?\b", sentence):
+            claimed.add(n)
+            sentence = re.sub(rf"\b{words}s?\b", " ", sentence)
     actual = {s["label"] for s in ents.values() if s["kind"] == "weak"}
     if claimed != actual:
         bad.append(f"report.tex: says the weak entities are {sorted(claimed)}, the ERD has {sorted(actual)}")

@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Create admin account</string>
+   <string>Create Admin account</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="introLabel">
      <property name="text">
-      <string>Only existing admins can create new admins.</string>
+      <string>Only an existing Admin can create a new Admin.</string>
      </property>
     </widget>
    </item>
@@ -73,7 +73,7 @@
    <item>
     <widget class="QLabel" name="noteLabel">
      <property name="text">
-      <string>The new admin signs in with this password and must change it on first login.</string>
+      <string>The new Admin signs in with this password and must change it on first login.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

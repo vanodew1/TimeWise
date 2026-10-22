@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="noRoomLabel">
      <property name="text">
-      <string>The task doesn't fit before its deadline of Tue, 20 Oct, 6:00 PM, even split into blocks.</string>
+      <string>The task doesn't fit before its deadline of Tue, 20 Oct, 6:00 PM, even split into time blocks.</string>
      </property>
      <property name="font">
       <font>

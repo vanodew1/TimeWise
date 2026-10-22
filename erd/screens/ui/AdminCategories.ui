@@ -95,7 +95,7 @@
       </column>
       <column>
        <property name="text">
-        <string>Colour</string>
+        <string>Color</string>
        </property>
       </column>
       <column>
@@ -232,14 +232,14 @@
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="colourLabel">
+        <widget class="QLabel" name="colorLabel">
          <property name="text">
-          <string>Colour:</string>
+          <string>Color:</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QComboBox" name="colourCombo">
+        <widget class="QComboBox" name="colorCombo">
          <item>
           <property name="text">
            <string>Blue</string>

@@ -288,15 +288,17 @@ def report_mutants(tex):
     seen = set()
     for m in re.finditer(r"\b[A-Z][a-z]+(?:[A-Z][a-z]*)+\b|\b[a-z]+(?:\\_[a-z]+)+\b", tex[body_start:]):
         w = m[0]
-        if w in seen or w in ("TimeWise", "PyQt"):
+        if w in seen or w in ("TimeWise", "PyQt", "CamelCase"):
             continue
         a = body_start + m.start()
         if tex[:a].endswith("\\shot{") or tex[:a].endswith("\\item "):
             continue
         seen.add(w)
         yield "report: misspell a table or column in the text", w, tex[:a] + w + "x" + tex[a + len(w):]
-    m = re.search(r"TIME\\_BLOCK and HABIT\\_LOG are weak entities", tex)
-    yield "report: wrong weak entities", "USER instead of HABIT_LOG", tex[:m.start()] + "TIME\\_BLOCK and USER are weak entities" + tex[m.end():]
+    for m in re.finditer(r"\bthe ((?:(?!the\b)[a-z]+ ){0,5}?(?!the\b)[a-z]+) tables?\b", tex):
+        yield "report: misspell a table named in plain words", m[0], tex[:m.start(1)] + m[1] + "x" + tex[m.end(1):]
+    m = re.search(r"Time block and habit log are weak entities", tex)
+    yield "report: wrong weak entities", "user instead of habit log", tex[:m.start()] + "Time block and user are weak entities" + tex[m.end():]
     yield "report: mention ISA", "ISA", tex.replace("5. Consistency justification}", "5. Consistency justification}\nThe ISA link joins events.", 1)
 
 
