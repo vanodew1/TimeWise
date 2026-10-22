@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>CreateHabit</class>
  <widget class="QDialog" name="CreateHabit">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Create Habit</string>
+   <string>Create habit</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -19,7 +19,7 @@
      <item row="0" column="0">
       <widget class="QLabel" name="formLabel">
        <property name="text">
-        <string>Habit Name:</string>
+        <string>Habit name:</string>
        </property>
       </widget>
      </item>
@@ -39,41 +39,41 @@
      </item>
      <item row="1" column="1">
       <layout class="QHBoxLayout" name="repeatsLayout">
-        <item>
-          <widget class="QComboBox" name="repeatsCombo">
-           <property name="currentIndex">
-            <number>1</number>
-           </property>
-           <item>
-            <property name="text">
-             <string>Every day</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>On chosen days</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>Every week</string>
-            </property>
-           </item>
-          </widget>
-        </item>
-        <item>
-          <spacer name="repeatsLayoutSpacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-        </item>
+       <item>
+        <widget class="QComboBox" name="repeatsCombo">
+         <property name="currentIndex">
+          <number>1</number>
+         </property>
+         <item>
+          <property name="text">
+           <string>Every day</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>On chosen days</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Every week</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <spacer name="repeatsLayoutSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
       </layout>
      </item>
      <item row="2" column="0">
@@ -218,7 +218,7 @@
      <item row="4" column="0" colspan="2">
       <widget class="QCheckBox" name="calendarCheck">
        <property name="text">
-        <string>Put it on my calendar (blocks this time for scheduling)</string>
+        <string>Block this time on my calendar</string>
        </property>
        <property name="checked">
         <bool>false</bool>
@@ -228,35 +228,35 @@
      <item row="5" column="0">
       <widget class="QLabel" name="formLabel_5">
        <property name="text">
-        <string>Start Time:</string>
+        <string>Start time:</string>
        </property>
       </widget>
      </item>
      <item row="5" column="1">
       <layout class="QHBoxLayout" name="startTimeLayout">
-        <item>
-          <widget class="QTimeEdit" name="startTimeEdit">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
-           <property name="displayFormat">
-            <string>h:mm AP</string>
-           </property>
-          </widget>
-        </item>
-        <item>
-          <spacer name="startTimeLayoutSpacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-        </item>
+       <item>
+        <widget class="QTimeEdit" name="startTimeEdit">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="displayFormat">
+          <string>h:mm AP</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="startTimeLayoutSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
       </layout>
      </item>
      <item row="6" column="0">
@@ -268,38 +268,38 @@
      </item>
      <item row="6" column="1">
       <layout class="QHBoxLayout" name="durationLayout">
-        <item>
-          <widget class="QSpinBox" name="durationSpin">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
-           <property name="suffix">
-            <string> min</string>
-           </property>
-           <property name="maximum">
-            <number>600</number>
-           </property>
-           <property name="singleStep">
-            <number>15</number>
-           </property>
-           <property name="value">
-            <number>30</number>
-           </property>
-          </widget>
-        </item>
-        <item>
-          <spacer name="durationLayoutSpacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-        </item>
+       <item>
+        <widget class="QSpinBox" name="durationSpin">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="suffix">
+          <string> min</string>
+         </property>
+         <property name="maximum">
+          <number>600</number>
+         </property>
+         <property name="singleStep">
+          <number>15</number>
+         </property>
+         <property name="value">
+          <number>30</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="durationLayoutSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
       </layout>
      </item>
     </layout>
@@ -326,6 +326,6 @@
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

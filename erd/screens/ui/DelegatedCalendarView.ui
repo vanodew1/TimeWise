@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Delegated Calendar</string>
+   <string>Delegated calendar</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -63,7 +63,7 @@
     <item>
      <widget class="QLabel" name="accessLabel">
       <property name="text">
-       <string>Your access: View Only. You can see full details but can't make changes.</string>
+       <string>You have View Only access. You can see every detail but can't make changes.</string>
       </property>
      </widget>
     </item>
@@ -151,17 +151,17 @@
       </column>
       <item row="0" column="0">
        <property name="text">
-        <string>Board Meeting</string>
+        <string>Board meeting</string>
        </property>
       </item>
       <item row="2" column="1">
        <property name="text">
-        <string>Site Visit</string>
+        <string>Site visit</string>
        </property>
       </item>
       <item row="5" column="2">
        <property name="text">
-        <string>Prepare slides (auto)</string>
+        <string>Prepare slides</string>
        </property>
       </item>
       <item row="7" column="3">
@@ -176,7 +176,7 @@
       <item>
        <widget class="QPushButton" name="scheduleTaskButton">
         <property name="text">
-         <string>Schedule a Task</string>
+         <string>Schedule a task</string>
         </property>
         <property name="enabled">
          <bool>false</bool>
@@ -186,7 +186,7 @@
       <item>
        <widget class="QPushButton" name="addEventButton">
         <property name="text">
-         <string>Add Event</string>
+         <string>Add event</string>
         </property>
         <property name="enabled">
          <bool>false</bool>
@@ -258,12 +258,12 @@
   </action>
   <action name="actionPrevWeek">
    <property name="text">
-    <string>&amp;Previous Week</string>
+    <string>&amp;Previous week</string>
    </property>
   </action>
   <action name="actionNextWeek">
    <property name="text">
-    <string>&amp;Next Week</string>
+    <string>&amp;Next week</string>
    </property>
   </action>
   <action name="actionToday">

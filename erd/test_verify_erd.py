@@ -297,7 +297,7 @@ def report_mutants(tex):
         yield "report: misspell a table or column in the text", w, tex[:a] + w + "x" + tex[a + len(w):]
     m = re.search(r"TIME\\_BLOCK and HABIT\\_LOG are weak entities", tex)
     yield "report: wrong weak entities", "USER instead of HABIT_LOG", tex[:m.start()] + "TIME\\_BLOCK and USER are weak entities" + tex[m.end():]
-    yield "report: mention ISA", "ISA", tex.replace("5. Consistency Justification:}", "5. Consistency Justification:}\nThe ISA link joins events.", 1)
+    yield "report: mention ISA", "ISA", tex.replace("5. Consistency justification}", "5. Consistency justification}\nThe ISA link joins events.", 1)
 
 
 # ---------------------------------------------------------------- run
@@ -321,7 +321,10 @@ def main():
             cases.append((op, what, "report.tex", text))
         caught, missed = Counter(), []
         for op, what, rel, text in cases:
-            if text is None or text == ws.originals[rel].decode():
+            if text is None:
+                continue
+            if text == ws.originals[rel].decode():
+                missed.append((op, what + " (the edit did not apply; update test_verify_erd.py)"))
                 continue
             ws.reset()
             ws.write(rel, text)

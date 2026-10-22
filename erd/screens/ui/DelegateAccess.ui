@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Request Delegate Access</string>
+   <string>Request delegate access</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -91,7 +91,7 @@
          <item>
           <widget class="QPushButton" name="sendButton">
            <property name="text">
-            <string>Send Request</string>
+            <string>Send request</string>
            </property>
            <property name="default">
             <bool>true</bool>
@@ -164,7 +164,7 @@
          </column>
          <column>
           <property name="text">
-           <string>Sent On</string>
+           <string>Sent on</string>
           </property>
          </column>
          <item row="0" column="0">
@@ -234,7 +234,7 @@
          <item>
           <widget class="QPushButton" name="cancelRequestButton">
            <property name="text">
-            <string>Cancel Request</string>
+            <string>Cancel request</string>
            </property>
           </widget>
          </item>
@@ -298,17 +298,17 @@
   </action>
   <action name="actionRequestAccess">
    <property name="text">
-    <string>Request &amp;Access...</string>
+    <string>Request &amp;access...</string>
    </property>
   </action>
   <action name="actionManageRequests">
    <property name="text">
-    <string>&amp;Manage Requests</string>
+    <string>&amp;Manage requests</string>
    </property>
   </action>
   <action name="actionMyDelegates">
    <property name="text">
-    <string>My &amp;Delegates</string>
+    <string>My &amp;delegates</string>
    </property>
   </action>
   <action name="actionAbout">

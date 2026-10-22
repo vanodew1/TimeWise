@@ -39,7 +39,9 @@ class ScreenFiles(unittest.TestCase):
                 else:
                     self.assertIsInstance(w, QDialog)
                     self.assertTrue(w.findChildren(QDialogButtonBox), "dialogs end with a button box")
-                self.assertTrue(w.windowTitle().startswith("TimeWise"), w.windowTitle())
+                title = w.windowTitle()
+                self.assertTrue(title, "every window needs a title")
+                self.assertNotRegex(title, "[\u2014\u2013]", "no dashes in window titles")
                 self.assertIsNotNone(w.layout(), "use layouts, not fixed positions")
 
     def test_ui_files_carry_no_stylesheet(self):

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>AdminWorkingHours</class>
  <widget class="QDialog" name="AdminWorkingHours">
@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Default Working Hours</string>
+   <string>Default working hours</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="introLabel">
      <property name="text">
-      <string>Defaults for every user. Users can override these in My Settings.</string>
+      <string>These defaults apply to every user. Users can set their own in Personal settings.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -27,13 +27,13 @@
    <item>
     <widget class="QGroupBox" name="hoursGroup">
      <property name="title">
-      <string>Default Working Hours</string>
+      <string>Default working hours</string>
      </property>
      <layout class="QFormLayout" name="hoursForm">
       <item row="0" column="0">
        <widget class="QLabel" name="defaultStartTimeLabel">
         <property name="text">
-         <string>Default Start Time:</string>
+         <string>Default start time:</string>
         </property>
        </widget>
       </item>
@@ -43,14 +43,18 @@
          <string>h:mm AP</string>
         </property>
         <property name="time">
-         <time><hour>9</hour><minute>0</minute><second>0</second></time>
+         <time>
+          <hour>9</hour>
+          <minute>0</minute>
+          <second>0</second>
+         </time>
         </property>
        </widget>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="defaultEndTimeLabel">
         <property name="text">
-         <string>Default End Time:</string>
+         <string>Default end time:</string>
         </property>
        </widget>
       </item>
@@ -60,14 +64,18 @@
          <string>h:mm AP</string>
         </property>
         <property name="time">
-         <time><hour>18</hour><minute>0</minute><second>0</second></time>
+         <time>
+          <hour>18</hour>
+          <minute>0</minute>
+          <second>0</second>
+         </time>
         </property>
        </widget>
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="bufferBetweenItemsLabel">
         <property name="text">
-         <string>Buffer Between Items:</string>
+         <string>Buffer between items:</string>
         </property>
        </widget>
       </item>
@@ -93,7 +101,7 @@
    <item>
     <widget class="QGroupBox" name="daysOffGroup">
      <property name="title">
-      <string>Default Days Off</string>
+      <string>Default days off</string>
      </property>
      <layout class="QHBoxLayout" name="daysOffLayout">
       <item>
@@ -160,7 +168,10 @@
       <enum>Qt::Vertical</enum>
      </property>
      <property name="sizeHint" stdset="0">
-      <size><width>20</width><height>20</height></size>
+      <size>
+       <width>20</width>
+       <height>20</height>
+      </size>
      </property>
     </spacer>
    </item>
@@ -173,6 +184,6 @@
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Delegated Scheduling</string>
+   <string>Delegated scheduling</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -24,7 +24,7 @@
    <item>
     <widget class="QLabel" name="permissionLabel">
      <property name="text">
-      <string>Your permission level: Edit  |  Uses owner's calendar and working hours</string>
+      <string>You have Edit access. TimeWise uses Ahmed's calendar and working hours.</string>
      </property>
     </widget>
    </item>
@@ -85,7 +85,7 @@
       <item row="2" column="1">
        <widget class="QSpinBox" name="durationSpin">
         <property name="suffix">
-         <string> hour(s)</string>
+         <string> h</string>
         </property>
         <property name="minimum">
          <number>1</number>
@@ -139,14 +139,14 @@
       <item>
        <widget class="QLabel" name="permissionCheckLabel">
         <property name="text">
-         <string>Permission check: you have Edit access</string>
+         <string>Access check passed. You have Edit access.</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QLabel" name="clashCheckLabel">
         <property name="text">
-         <string>Clash check: no clashes on the owner's calendar</string>
+         <string>Clash check passed. Nothing on Ahmed's calendar overlaps.</string>
         </property>
        </widget>
       </item>
@@ -162,7 +162,7 @@
       <item>
        <widget class="QLabel" name="slotLabel">
         <property name="text">
-         <string>Thu, 22 Oct 2026    11:00 AM - 12:00 PM</string>
+         <string>Thu, 22 Oct 2026, 11:00 AM to 12:00 PM</string>
         </property>
        </widget>
       </item>
@@ -182,7 +182,7 @@
       <item>
        <widget class="QPushButton" name="nextSlotButton">
         <property name="text">
-         <string>Next Free Slot</string>
+         <string>Next free slot</string>
         </property>
        </widget>
       </item>
@@ -192,7 +192,7 @@
    <item>
     <widget class="QLabel" name="noteLabel">
      <property name="text">
-      <string>Ahmed is notified when you confirm. If your access changes or the slot is taken first, nothing is saved.</string>
+      <string>When you confirm, TimeWise notifies Ahmed. If your access changes or someone takes the slot first, TimeWise saves nothing.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -230,7 +230,7 @@
      <item>
       <widget class="QPushButton" name="confirmButton">
        <property name="text">
-        <string>Confirm &amp;&amp; Schedule</string>
+        <string>Confirm and schedule</string>
        </property>
        <property name="default">
         <bool>true</bool>

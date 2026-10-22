@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>AdminCategories</class>
  <widget class="QMainWindow" name="AdminCategories">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Admin: Task Categories</string>
+   <string>Task categories</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -65,37 +65,37 @@
       </attribute>
       <row>
        <property name="text">
-        <string/>
+        <string />
        </property>
       </row>
       <row>
        <property name="text">
-        <string/>
+        <string />
        </property>
       </row>
       <row>
        <property name="text">
-        <string/>
+        <string />
        </property>
       </row>
       <row>
        <property name="text">
-        <string/>
+        <string />
        </property>
       </row>
       <row>
        <property name="text">
-        <string/>
+        <string />
        </property>
       </row>
       <column>
        <property name="text">
-        <string>Category Name</string>
+        <string>Category name</string>
        </property>
       </column>
       <column>
        <property name="text">
-        <string>Colour Tag</string>
+        <string>Colour</string>
        </property>
       </column>
       <column>
@@ -185,14 +185,14 @@
       <item>
        <widget class="QPushButton" name="editButton">
         <property name="text">
-         <string>Edit Selected</string>
+         <string>Edit selected</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="hideButton">
         <property name="text">
-         <string>Hide Selected</string>
+         <string>Hide selected</string>
         </property>
        </widget>
       </item>
@@ -227,7 +227,7 @@
        <item>
         <widget class="QLineEdit" name="categoryNameEdit">
          <property name="placeholderText">
-          <string>e.g. Family</string>
+          <string>Family</string>
          </property>
         </widget>
        </item>
@@ -288,7 +288,7 @@
     <item>
      <widget class="QLabel" name="hintLabel">
       <property name="text">
-       <string>Categories in use are hidden, not deleted, so existing items keep their label.</string>
+       <string>Hiding a category keeps its label on existing items.</string>
       </property>
      </widget>
     </item>
@@ -307,37 +307,37 @@
     <property name="title">
      <string>&amp;File</string>
     </property>
-    <addaction name="actionRefresh"/>
-    <addaction name="separator"/>
-    <addaction name="actionLogOut"/>
-    <addaction name="actionExit"/>
+    <addaction name="actionRefresh" />
+    <addaction name="separator" />
+    <addaction name="actionLogOut" />
+    <addaction name="actionExit" />
    </widget>
    <widget class="QMenu" name="menuCategory">
     <property name="title">
      <string>&amp;Category</string>
     </property>
-    <addaction name="actionAdd"/>
-    <addaction name="actionEdit"/>
-    <addaction name="actionHide"/>
+    <addaction name="actionAdd" />
+    <addaction name="actionEdit" />
+    <addaction name="actionHide" />
    </widget>
    <widget class="QMenu" name="menuAdmin">
     <property name="title">
      <string>&amp;Admin</string>
     </property>
-    <addaction name="actionUsers"/>
-    <addaction name="actionCategories"/>
-    <addaction name="actionWorkingHours"/>
+    <addaction name="actionUsers" />
+    <addaction name="actionCategories" />
+    <addaction name="actionWorkingHours" />
    </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title">
      <string>&amp;Help</string>
     </property>
-    <addaction name="actionAbout"/>
+    <addaction name="actionAbout" />
    </widget>
-   <addaction name="menuFile"/>
-   <addaction name="menuCategory"/>
-   <addaction name="menuAdmin"/>
-   <addaction name="menuHelp"/>
+   <addaction name="menuFile" />
+   <addaction name="menuCategory" />
+   <addaction name="menuAdmin" />
+   <addaction name="menuHelp" />
   </widget>
   <widget class="QStatusBar" name="statusbar">
 
@@ -349,7 +349,7 @@
   </action>
   <action name="actionLogOut">
    <property name="text">
-    <string>Log &amp;Out</string>
+    <string>Log &amp;out</string>
    </property>
   </action>
   <action name="actionExit">
@@ -364,27 +364,27 @@
   </action>
   <action name="actionEdit">
    <property name="text">
-    <string>&amp;Edit Selected</string>
+    <string>&amp;Edit selected</string>
    </property>
   </action>
   <action name="actionHide">
    <property name="text">
-    <string>&amp;Hide Selected</string>
+    <string>&amp;Hide selected</string>
    </property>
   </action>
   <action name="actionUsers">
    <property name="text">
-    <string>&amp;Users &amp;&amp; Roles</string>
+    <string>&amp;Users and roles</string>
    </property>
   </action>
   <action name="actionCategories">
    <property name="text">
-    <string>Task &amp;Categories</string>
+    <string>Task &amp;categories</string>
    </property>
   </action>
   <action name="actionWorkingHours">
    <property name="text">
-    <string>&amp;Working Hours...</string>
+    <string>&amp;Working hours...</string>
    </property>
   </action>
   <action name="actionAbout">
@@ -393,6 +393,6 @@
    </property>
   </action>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

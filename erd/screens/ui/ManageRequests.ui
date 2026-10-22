@@ -11,14 +11,14 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Manage Requests</string>
+   <string>Manage requests</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
      <widget class="QLabel" name="introLabel">
       <property name="text">
-       <string>People asking to help manage your calendar.</string>
+       <string>These people asked to help manage your calendar.</string>
       </property>
      </widget>
     </item>
@@ -67,7 +67,7 @@
       </column>
       <column>
        <property name="text">
-        <string>Sent On</string>
+        <string>Sent on</string>
        </property>
       </column>
       <column>
@@ -200,17 +200,17 @@
   </action>
   <action name="actionRequestAccess">
    <property name="text">
-    <string>Request &amp;Access...</string>
+    <string>Request &amp;access...</string>
    </property>
   </action>
   <action name="actionManageRequests">
    <property name="text">
-    <string>&amp;Manage Requests</string>
+    <string>&amp;Manage requests</string>
    </property>
   </action>
   <action name="actionMyDelegates">
    <property name="text">
-    <string>My &amp;Delegates</string>
+    <string>My &amp;delegates</string>
    </property>
   </action>
   <action name="actionAbout">

@@ -11,14 +11,14 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — My Delegates</string>
+   <string>My delegates</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
      <widget class="QLabel" name="introLabel">
       <property name="text">
-       <string>People who currently have access to your calendar.</string>
+       <string>These people have access to your calendar.</string>
       </property>
      </widget>
     </item>
@@ -121,7 +121,7 @@
       <item>
        <widget class="QPushButton" name="revokeButton">
         <property name="text">
-         <string>Revoke Access</string>
+         <string>Revoke access</string>
         </property>
        </widget>
       </item>
@@ -143,7 +143,7 @@
     <item>
      <widget class="QLabel" name="hintLabel">
       <property name="text">
-       <string>Revoking takes effect at once. They are notified, and lose Power User status if this was their only access.</string>
+       <string>Revoking takes effect at once, and TimeWise notifies the delegate. If this was their only access, they go back to General User.</string>
       </property>
       <property name="wordWrap">
        <bool>true</bool>
@@ -192,17 +192,17 @@
   </action>
   <action name="actionRequestAccess">
    <property name="text">
-    <string>Request &amp;Access...</string>
+    <string>Request &amp;access...</string>
    </property>
   </action>
   <action name="actionManageRequests">
    <property name="text">
-    <string>&amp;Manage Requests</string>
+    <string>&amp;Manage requests</string>
    </property>
   </action>
   <action name="actionMyDelegates">
    <property name="text">
-    <string>My &amp;Delegates</string>
+    <string>My &amp;delegates</string>
    </property>
   </action>
   <action name="actionAbout">

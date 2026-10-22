@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>TaskDetails</class>
  <widget class="QDialog" name="TaskDetails">
@@ -6,12 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>560</width>
+    <width>640</width>
     <height>400</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Task Details</string>
+   <string>Task details</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -108,7 +108,7 @@
      <item row="5" column="1">
       <widget class="QLabel" name="valueLabel_6">
        <property name="text">
-        <string>Sara Khan (delegate), 19 Oct 4:12 PM</string>
+        <string>Sara Khan, a delegate, on 19 Oct at 4:12 PM</string>
        </property>
       </widget>
      </item>
@@ -241,14 +241,14 @@
         <item>
          <widget class="QPushButton" name="markBlockDoneButton">
           <property name="text">
-           <string>Mark Done</string>
+           <string>Mark block done</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QPushButton" name="splitBlockButton">
           <property name="text">
-           <string>Split Block</string>
+           <string>Split block</string>
           </property>
          </widget>
         </item>
@@ -280,7 +280,7 @@
    <item>
     <widget class="QLabel" name="clashLabel">
      <property name="text">
-      <string>Clash: Block 2 now overlaps the new event 'Budget Review' (Tue, 2:30 PM).</string>
+      <string>Block 2 now overlaps the new event 'Budget Review' on Tue at 2:30 PM.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -292,7 +292,7 @@
      <item>
       <widget class="QPushButton" name="markTaskDoneButton">
        <property name="text">
-        <string>Mark Task Done</string>
+        <string>Mark task done</string>
        </property>
       </widget>
      </item>

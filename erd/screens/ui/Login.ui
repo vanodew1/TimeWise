@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>Login</class>
  <widget class="QDialog" name="Login">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Login</string>
+   <string>Log in</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -49,7 +49,7 @@
    <item>
     <widget class="QLabel" name="linksLabel">
      <property name="text">
-      <string>&lt;a href=&quot;register&quot;&gt;Create an account&lt;/a&gt;  ·  &lt;a href=&quot;reset&quot;&gt;Forgot password?&lt;/a&gt;</string>
+      <string>&lt;a href="register"&gt;Create an account&lt;/a&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;a href="reset"&gt;Forgot password?&lt;/a&gt;</string>
      </property>
      <property name="textFormat">
       <enum>Qt::RichText</enum>
@@ -78,6 +78,6 @@
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

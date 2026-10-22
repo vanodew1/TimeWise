@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>VerifyEmail</class>
  <widget class="QDialog" name="VerifyEmail">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Verify Email</string>
+   <string>Verify email</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -27,7 +27,7 @@
    <item>
     <widget class="QLabel" name="demoLabel">
      <property name="text">
-      <string>Demo mode: your code is 482913 (a real system would email it).</string>
+      <string>Demo mode shows the code here instead of emailing it. Your code is 482913.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -39,7 +39,7 @@
      <item row="0" column="0">
       <widget class="QLabel" name="verificationCodeLabel">
        <property name="text">
-        <string>Verification Code:</string>
+        <string>Verification code:</string>
        </property>
       </widget>
      </item>
@@ -58,7 +58,7 @@
        <item>
         <widget class="QPushButton" name="resendButton">
          <property name="text">
-          <string>Resend Code</string>
+          <string>Resend code</string>
          </property>
         </widget>
        </item>
@@ -72,7 +72,10 @@
       <enum>Qt::Vertical</enum>
      </property>
      <property name="sizeHint" stdset="0">
-      <size><width>20</width><height>20</height></size>
+      <size>
+       <width>20</width>
+       <height>20</height>
+      </size>
      </property>
     </spacer>
    </item>
@@ -85,6 +88,6 @@
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

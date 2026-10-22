@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>HabitProgress</class>
  <widget class="QDialog" name="HabitProgress">
@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Habit Progress: Run</string>
+   <string>Habit progress for Run</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="infoLabel">
      <property name="text">
-      <string>Repeats Mon, Wed, Fri. Rest days don't break the streak.</string>
+      <string>Run repeats on Mon, Wed and Fri. Rest days don't break the streak.</string>
      </property>
     </widget>
    </item>
@@ -129,27 +129,27 @@
      </attribute>
      <row>
       <property name="text">
-       <string/>
+       <string />
       </property>
      </row>
      <row>
       <property name="text">
-       <string/>
+       <string />
       </property>
      </row>
      <row>
       <property name="text">
-       <string/>
+       <string />
       </property>
      </row>
      <row>
       <property name="text">
-       <string/>
+       <string />
       </property>
      </row>
      <row>
       <property name="text">
-       <string/>
+       <string />
       </property>
      </row>
      <column>
@@ -283,6 +283,6 @@
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

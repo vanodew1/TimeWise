@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>Dashboard</class>
  <widget class="QMainWindow" name="Dashboard">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Dashboard</string>
+   <string>TimeWise</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -291,7 +291,7 @@
       </item>
       <item row="1" column="1">
        <property name="text">
-        <string>Finish Report 1/2</string>
+        <string>Finish report, block 1</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -305,7 +305,7 @@
       </item>
       <item row="2" column="0">
        <property name="text">
-        <string>CS355 Lecture</string>
+        <string>CS355 lecture</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -319,7 +319,7 @@
       </item>
       <item row="2" column="2">
        <property name="text">
-        <string>CS355 Lecture</string>
+        <string>CS355 lecture</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -361,7 +361,7 @@
       </item>
       <item row="6" column="1">
        <property name="text">
-        <string>Finish Report 2/2</string>
+        <string>Finish report, block 2</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -375,7 +375,7 @@
       </item>
       <item row="7" column="4">
        <property name="text">
-        <string>Client Call (clash)</string>
+        <string>Client call (clash)</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -392,7 +392,7 @@
     <item>
      <widget class="QLabel" name="overloadLabel">
       <property name="text">
-       <string>Warning: Tue 20 Oct is overloaded: 9h 30m booked, but only 9h of working time.</string>
+       <string>Tue 20 Oct is overloaded. It has 9h 30m booked but only 9h of working time.</string>
       </property>
      </widget>
     </item>
@@ -401,7 +401,7 @@
       <item>
        <widget class="QPushButton" name="addEventButton">
         <property name="text">
-         <string>+ Add Event</string>
+         <string>Add event</string>
         </property>
         <property name="default">
          <bool>true</bool>
@@ -411,14 +411,14 @@
       <item>
        <widget class="QPushButton" name="addTaskButton">
         <property name="text">
-         <string>+ Add Task</string>
+         <string>Add task</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="habitsButton">
         <property name="text">
-         <string>My Habits</string>
+         <string>My habits</string>
         </property>
        </widget>
       </item>
@@ -495,7 +495,7 @@
   <widget class="QStatusBar" name="statusbar" />
   <action name="actionNewEvent">
    <property name="text">
-    <string>New &amp;Event...</string>
+    <string>New &amp;event...</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+E</string>
@@ -503,7 +503,7 @@
   </action>
   <action name="actionNewTask">
    <property name="text">
-    <string>New &amp;Task...</string>
+    <string>New &amp;task...</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+T</string>
@@ -511,7 +511,7 @@
   </action>
   <action name="actionLogOut">
    <property name="text">
-    <string>&amp;Log Out</string>
+    <string>&amp;Log out</string>
    </property>
   </action>
   <action name="actionExit">

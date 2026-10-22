@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>AddTask</class>
  <widget class="QDialog" name="AddTask">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Add Task</string>
+   <string>Add task</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -175,7 +175,7 @@
    <item>
     <widget class="QCheckBox" name="splitCheck">
      <property name="text">
-      <string>Allow splitting into chunks (at least 30 minutes each)</string>
+      <string>Allow splitting into blocks of at least 30 minutes</string>
      </property>
      <property name="checked">
       <bool>true</bool>
@@ -213,7 +213,7 @@
      <item>
       <widget class="QPushButton" name="autoScheduleButton">
        <property name="text">
-        <string>Auto-Schedule Task</string>
+        <string>Auto-schedule task</string>
        </property>
        <property name="default">
         <bool>true</bool>

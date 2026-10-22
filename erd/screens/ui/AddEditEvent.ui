@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>AddEditEvent</class>
  <widget class="QDialog" name="AddEditEvent">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>TimeWise — Add / Edit Event</string>
+   <string>Add or edit event</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -26,7 +26,7 @@
      <item row="0" column="1">
       <widget class="QLineEdit" name="titleEdit">
        <property name="text">
-        <string>CS355 Lecture</string>
+        <string>CS355 lecture</string>
        </property>
       </widget>
      </item>
@@ -353,7 +353,7 @@
    <item>
     <widget class="QLabel" name="clashLabel">
      <property name="text">
-      <string>Clash: overlaps 'Team Sync' 10:30-11:00. You can still save.</string>
+      <string>This event overlaps 'Team Sync' from 10:30 to 11:00. You can still save it.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

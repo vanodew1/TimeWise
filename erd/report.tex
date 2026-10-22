@@ -3,6 +3,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
+\usepackage{textcomp}
+\hyphenpenalty=10000 \exhyphenpenalty=10000  % no hyphens inside table and entity names
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx,enumitem,float,pdfpages}
@@ -16,7 +18,7 @@
 \setlist{itemsep=4pt,topsep=2pt}
 \newcommand{\sect}[1]{\par\medskip{\bfseries #1}\par}
 \newcommand{\module}[1]{\par{\itshape\underline{#1}}\par}
-\newcommand{\fn}[2]{#1: #2\par}
+\newcommand{\fn}[2]{\textbf{#1.} #2\par}
 % One screenshot at its natural size (capped at the text width), captioned like the reference.
 \newcommand{\shot}[2]{%
   \par\noindent\begin{minipage}{\linewidth}
@@ -27,99 +29,99 @@
 \begin{document}
 \sloppy
 
-\textbf{Database Project: TimeWise}\\
+\textbf{Database project: TimeWise}\\
 \textbf{Name: Syed Ibad Asim, Aiman Asim Zubedi}\\
 \textbf{ID: sa09753, az10271}
 
 % ------------------------------------------------------------------ 1
-\sect{1. Project Description:}
+\sect{1. Project description}
 
-TimeWise is a desktop app for managing your own time, built with PyQt and a relational database. Users add fixed events (meetings, classes, appointments), which can repeat weekly like a semester timetable, and flexible tasks that have a deadline but no fixed time. TimeWise looks for free time inside the user's working hours and books each task into the earliest gap that fits. If a task is too long for one gap, it gets split into smaller blocks. The app also warns about clashes and overloaded days, and tracks habits with streaks. A user can also give a trusted person (such as an assistant) access to their calendar to help manage it.
+TimeWise is a desktop app for managing your own time, built with PyQt and a relational database. Users add fixed events such as meetings, classes and appointments, and these can repeat every week like a semester timetable. Users also add flexible tasks, which have a deadline but no fixed time. TimeWise looks for free time inside the user\textquotesingle{}s working hours and books each task into the earliest gap that fits. If a task is too long for one gap, TimeWise splits it into smaller blocks. The app warns about clashes and overloaded days, and it tracks habits with streaks. A user can also give someone they trust, such as an assistant, access to their calendar to help manage it.
 
-\textbf{Roles:}
+\textbf{Roles}
 \begin{itemize}[leftmargin=1.2cm]
-\item General User: Registers, verifies their email and manages their own events, tasks and habits.
-\item Power User: A General User whose request for access to someone else's calendar has been approved. They can view that calendar, and with Edit access schedule and change items on the owner's behalf.
-\item Admin: Created only by another admin. Manages user accounts and sets the system defaults (working hours, buffer time, days off and categories).
+\item A General User registers, verifies their email and manages their own events, tasks and habits.
+\item A General User becomes a Power User when the owner of another calendar approves their request for access. A Power User can view that calendar. With Edit access, they can also schedule and change items for the owner.
+\item An Admin manages user accounts and sets the system defaults for working hours, buffer time, days off and categories. Only another admin can create an Admin account.
 \end{itemize}
 
-\textbf{Scope:}
+\textbf{Scope}
 
 \begin{itemize}[leftmargin=1.2cm,label={}]
-\item The project includes a PyQt application and a database schema for users, events, tasks, time blocks, habits, delegations and notifications. The main features are auto-scheduling with clash and overload checks, habit tracking, delegated scheduling as a single transaction, and the admin setup screens.
+\item The project has a PyQt application and a database schema for users, events, tasks, time blocks, habits, delegations and notifications. The main features are auto-scheduling with clash and overload checks, habit tracking, delegated scheduling as a single transaction, and the admin setup screens.
 \end{itemize}
 
-Since the proposal we changed a few things. Admins can no longer register themselves, and everyone logs in with their email. Power User is now a stored role that gets set when an owner approves a request. Events can repeat, tasks can be split into blocks, and tasks now have a status. Users can set their own working hours. A day counts as overloaded when its booked time is more than its working time. We also added 13 screens so that every function has one.
+We made these changes since the proposal. Admins can no longer register themselves, and everyone logs in with their email. Power User is now a stored role, and the app sets it when an owner approves a request. Events can repeat, the app can split tasks into blocks, and tasks now have a status. Users can set their own working hours. A day counts as overloaded when its booked time is more than its working time. We also added 13 screens, so every function now has a screen.
 
 % ------------------------------------------------------------------ 2
-\sect{2. Functional Requirements:}
+\sect{2. Functional requirements}
 
-\module{Module 1: Accounts \& Authentication}
-\fn{Function 1: Register}{New users enter their name, email and password (stored hashed). The account starts as Unverified and the system generates a 6-digit code.}
-\fn{Function 2: Verify Email}{The user enters the code to make the account Active.}
-\fn{Function 3: Login}{Users log in with email and password. The system refuses unverified, suspended and deleted accounts. Admins also see the Admin Panel.}
-\fn{Function 4: Reset Password}{The user requests a reset code, then sets a new password with it.}
-\fn{Function 5: Personal Settings}{Users can set their own working hours, buffer and days off. Blank fields use the admin defaults.}
+\module{Module 1. Accounts and authentication}
+\fn{1. Register}{A new user enters their name, email and password. The system stores the password as a salted hash, creates the account as Unverified and generates a 6-digit code.}
+\fn{2. Verify email}{The user enters the code, and the account becomes Active.}
+\fn{3. Log in}{The user logs in with their email and password. The system refuses unverified, suspended and deleted accounts. Admins also see the admin screens.}
+\fn{4. Reset password}{The user asks for a reset code, then sets a new password with it.}
+\fn{5. Personal settings}{The user can set their own working hours, buffer and days off. Any field they leave blank uses the admin\textquotesingle{}s default.}
 
-\module{Module 2: Events \& Tasks}
-\fn{Function 1: Add Event}{Title, date, start and end time, optional location and category.}
-\fn{Function 2: Repeating Event}{Repeats daily or weekly on chosen days until an end date. Editing asks whether to change only this event or all future ones.}
-\fn{Function 3: Add Task}{Title, deadline, duration, priority and category. The task starts as Unscheduled.}
-\fn{Function 4: Task Details}{Shows the task's blocks, who created it and who last edited it. The user can mark blocks and tasks as done, edit them, split them or delete them.}
-\fn{Function 5: View Calendar}{A day or week view of events, task blocks and timed habits, with clash and overload markers.}
+\module{Module 2. Events and tasks}
+\fn{1. Add an event}{The user enters a title, a date, a start and end time, and optionally a location and a category.}
+\fn{2. Repeating events}{An event can repeat daily, or weekly on chosen days, until an end date. When the user edits one, the app asks whether to change only that event or all future ones.}
+\fn{3. Add a task}{The user enters a title, deadline, duration, priority and category. The task starts as Unscheduled.}
+\fn{4. Task details}{The app shows the task\textquotesingle{}s blocks, who created the task and who last edited it. The user can mark blocks and tasks as done, edit them, split them or delete them.}
+\fn{5. View the calendar}{The app shows a day or week view of events, task blocks and timed habits, and marks clashes and overloaded days.}
 
-\module{Module 3: Auto-Scheduling \& Conflicts}
-\fn{Function 1: Auto-Schedule}{Books the task into the earliest free gap before its deadline, inside working hours, skipping days off and keeping the buffer. If no single gap fits, the system splits the task into blocks of at least 30 minutes.}
-\fn{Function 2: No Room}{If the task cannot fit, it stays Unscheduled and the user can pick a time or change the deadline.}
-\fn{Function 3: Conflict Detection}{If an event overlaps another item, the app shows a warning, but the user can still save it.}
-\fn{Function 4: Overload Warning}{Warns when a day's booked time is more than its working time.}
+\module{Module 3. Auto-scheduling and conflicts}
+\fn{1. Auto-schedule}{The system books the task into the earliest free gap before its deadline. The gap must fall inside working hours on a working day and leave the buffer free around other items. If no single gap fits, the system splits the task into blocks of at least 30 minutes.}
+\fn{2. No room}{If the task can\textquotesingle{}t fit, it stays Unscheduled. The user can pick a time or change the deadline.}
+\fn{3. Conflict detection}{If an event overlaps another item, the app shows a warning, but the user can still save the event.}
+\fn{4. Overload warning}{The app warns the user when a day\textquotesingle{}s booked time is more than its working time.}
 
-\module{Module 4: Habit Tracking}
-\fn{Function 1: Create Habit}{Name, daily or chosen weekdays, an optional target and an optional time (a timed habit blocks scheduling).}
-\fn{Function 2: Log Habit}{Mark today or yesterday as done, with undo. One log per day.}
-\fn{Function 3: View Progress}{Current streak, best streak and completion rate.}
+\module{Module 4. Habit tracking}
+\fn{1. Create a habit}{The user enters a name, picks every day or chosen weekdays, and can add a target and a time. A habit with a time blocks that time for scheduling.}
+\fn{2. Log a habit}{The user marks today or yesterday as done, and can undo it. Each habit has at most one log per day.}
+\fn{3. View progress}{The app shows the current streak, the best streak and the completion rate.}
 
-\module{Module 5: Delegated Scheduling (Power User)}
-\fn{Function 1: Request Access}{The user enters the owner's email and asks for View Only or Edit access.}
-\fn{Function 2: Approve / Deny}{The owner approves or denies. Approval makes the requester a Power User.}
-\fn{Function 3: View Owner's Calendar}{The delegate sees the owner's calendar. With View Only access, the edit buttons are disabled.}
-\fn{Function 4: Delegated Scheduling (Transaction)}{The delegate schedules a task on the owner's calendar. On Confirm, the system re-checks access and the slot, saves the task and its blocks, and notifies the owner, all in one transaction. If any step fails, nothing gets saved.}
-\fn{Function 5: Change / Revoke Access}{The owner can change the access level or revoke it at any time.}
-\fn{Function 6: Notifications}{The app notifies users about requests, approvals and changes made by a delegate.}
+\module{Module 5. Delegated scheduling for Power Users}
+\fn{1. Request access}{The user enters the owner\textquotesingle{}s email and asks for View Only or Edit access.}
+\fn{2. Approve or deny}{The owner approves or denies the request. Approving it makes the requester a Power User.}
+\fn{3. View the owner\textquotesingle{}s calendar}{The delegate sees the owner\textquotesingle{}s calendar. With View Only access, the app disables the edit buttons.}
+\fn{4. Delegated scheduling, the transaction screen}{The delegate schedules a task on the owner\textquotesingle{}s calendar. When the delegate confirms, the system checks the access and the slot again, saves the task and its blocks, and notifies the owner, all in one transaction. If any step fails, the system saves nothing.}
+\fn{5. Change or revoke access}{The owner can change the access level or revoke it at any time.}
+\fn{6. Notifications}{The app tells users about requests, approvals and changes a delegate makes.}
 
-\module{Module 6: Admin Setup}
-\fn{Function 1: Manage Users}{View all accounts, and suspend, reactivate or delete them (soft delete).}
-\fn{Function 2: Create Admin}{Only an admin can create another admin.}
-\fn{Function 3: Working Hours}{Set the default working hours, buffer and days off.}
-\fn{Function 4: Categories}{Add, edit and hide categories with colours.}
+\module{Module 6. Admin setup}
+\fn{1. Manage users}{The admin sees every account and can suspend, reactivate or delete it. Deleting marks the account as Deleted and keeps its history.}
+\fn{2. Create an admin}{Only an admin can create another admin.}
+\fn{3. Working hours}{The admin sets the default working hours, buffer and days off.}
+\fn{4. Categories}{The admin adds, edits and hides categories, each with a colour.}
 
 % ------------------------------------------------------------------ 3
-\sect{3. UI Screens:}
+\sect{3. UI screens}
 
-Screenshots of every screen are at the end of this document. The main ones are:
+Screenshots of all 24 screens are at the end of this document. These are the main ones.
 
-Login Screen: The user signs in with email and password.
+\textbf{Log in.} The user signs in with their email and password.
 
-Dashboard: The week view. It shows events, task blocks, habits, clash and overload markers, and the notifications button.
+\textbf{Dashboard.} The week view shows events, task blocks, habits, clash and overload markers, and the notifications button.
 
-Add Task and Scheduling Result: The user enters a task, and the system proposes where to book it.
+\textbf{Add task and Scheduling result.} The user enters a task, and the system proposes where to book it.
 
-Delegated Scheduling (transaction screen): A Power User schedules a task on the owner's calendar and confirms it as one transaction.
+\textbf{Delegated scheduling.} This is the transaction screen. A Power User schedules a task on the owner\textquotesingle{}s calendar and confirms it as one transaction.
 
-Admin screens (setup screens): Manage Users, Create Admin, Working Hours and Categories.
+\textbf{Admin setup screens.} The admin setup screens are Manage users, Create admin account, Default working hours and Task categories.
 
 % ------------------------------------------------------------------ 4
-\sect{4. ERD and Relation Schema Diagram:}
+\sect{4. ERD and relation schema}
 
-\textit{\underline{ERD:}}
+\textit{\underline{ERD}}
 
 The ERD on the next page shows the entities and relationships in TimeWise. Every CALENDAR\_ITEM is either an EVENT or a TASK, and each one links to it through a one-to-one IS A relationship. TIME\_BLOCK and HABIT\_LOG are weak entities. DELEGATION connects two users, the owner and the delegate.
 
 \includepdf[fitpaper=true,pagecommand={\thispagestyle{empty}}]{diagrams/erd.pdf}
 
-\textit{\underline{Relation Schema:}}
+\textit{\underline{Relation schema}}
 
-USER is a reserved word in SQL, so the table is called AppUser.
+USER is a reserved word in SQL, so we named the table AppUser.
 
 \begin{itemize}[leftmargin=0pt,label={},itemsep=6pt]
 \item AppUser(user\_id(PK), full\_name, email, password\_hash, role, status, created\_at, work\_start, work\_end, buffer\_minutes, custom\_days\_off)
@@ -151,49 +153,49 @@ USER is a reserved word in SQL, so the table is called AppUser.
 \end{landscape}
 
 % ------------------------------------------------------------------ 5
-\sect{5. Consistency Justification:}
+\sect{5. Consistency justification}
 
-The ERD and relation schema support every functional requirement and UI screen.
+Each paragraph below names the tables behind one part of the app.
 
-\textbf{Accounts and roles.} The Login and Register screens use the AppUser table. Login checks email and password\_hash, and the status field blocks unverified or suspended accounts. The role field (General, Power or Admin) decides which screens a user sees. VerificationCode stores the codes used to verify email and reset passwords.
+\textbf{Accounts and roles.} The Log in and Register screens use the AppUser table. Logging in checks email and password\_hash, and the status field blocks unverified or suspended accounts. The role field holds General, Power or Admin and decides which screens a user sees. VerificationCode stores the codes for verifying an email and resetting a password.
 
-\textbf{Events and tasks.} CalendarItem holds both events and tasks, and the Event and Task tables hold the details that only apply to one of them. TimeBlock holds their actual times. An event has one block, and a task has one or more if it is split. Because all times are in one table, clash checks, overload checks and the calendar view only need to look at TimeBlock. A repeating event has a row in EventSeries, its days in SeriesDay, and one Event row per occurrence. That way the user can change a single class on its own, which sets is\_detached.
+\textbf{Events and tasks.} CalendarItem holds both events and tasks, and the Event and Task tables hold the details that only apply to one of them. TimeBlock holds their actual times. An event has one block. A task has one block, or more if the app split it. Because all times are in one table, clash checks, overload checks and the calendar view only need to look at TimeBlock. A repeating event has a row in EventSeries, its days in SeriesDay, and one Event row per occurrence. Changing a single class on its own sets is\_detached on that row.
 
-\textbf{Auto-scheduling.} The scheduler reads the working hours from AppUser (personal) or SystemSettings (default), and days off from UserDayOff or SystemDayOff. It reads busy time from TimeBlock and timed habits from Habit, then writes the new blocks to TimeBlock and sets the task's status.
+\textbf{Auto-scheduling.} The scheduler reads the user\textquotesingle{}s own working hours from AppUser, or the defaults from SystemSettings. It reads days off from UserDayOff, or the defaults from SystemDayOff. It reads busy time from TimeBlock and timed habits from Habit, then writes the new blocks to TimeBlock and sets the task\textquotesingle{}s status.
 
-\textbf{Habits.} Habit stores the habit, HabitDay stores the days it repeats, and HabitLog stores each day it was done. The key (habit\_id, log\_date) allows only one log per day. The app works out streaks and completion rates from HabitLog instead of storing them.
+\textbf{Habits.} Habit stores the habit, HabitDay stores the days it repeats, and HabitLog stores each day the user completed it. The primary key on habit\_id and log\_date allows only one log per day. The app works out streaks and completion rates from HabitLog instead of storing them.
 
-\textbf{Delegation and the transaction screen.} Each access request is a row in Delegation, with the owner, the delegate, the permission level and the status. Approving a request changes the delegate's role to Power. When a Power User presses Confirm on the Delegated Scheduling screen, the system checks Delegation for Edit access and checks TimeBlock for clashes. It then inserts into CalendarItem, Task and TimeBlock and adds a Notification for the owner. All of this runs as one transaction. CalendarItem's created\_by and last\_edited\_by record which user made each change, so delegates can only delete items they created.
+\textbf{Delegation and the transaction screen.} Each access request is a row in Delegation, with the owner, the delegate, the permission level and the status. Approving a request changes the delegate\textquotesingle{}s role to Power. When a Power User presses Confirm on the Delegated scheduling screen, the system checks Delegation for Edit access and checks TimeBlock for clashes. It then inserts into CalendarItem, Task and TimeBlock and adds a Notification for the owner. All of this runs as one transaction. CalendarItem\textquotesingle{}s created\_by and last\_edited\_by record which user made each change, so delegates can only delete items they created.
 
-\textbf{Admin setup.} The Manage Users screen reads and updates AppUser. The Working Hours screen updates SystemSettings and SystemDayOff, and the Categories screen updates Category. Admins hide categories (is\_active) instead of deleting them, so old items keep their label.
+\textbf{Admin setup.} The Manage users screen reads and updates AppUser. The Default working hours screen updates SystemSettings and SystemDayOff, and the Task categories screen updates Category. Admins hide a category by clearing is\_active instead of deleting it, so old items keep their label.
 
 % ------------------------------------------------------------------ screens
 \newpage
 \sect{UI screens}
 
-\shot{Login}{Sign in}
+\shot{Login}{Log in}
 \shot{Register}{Register}
-\shot{VerifyEmail}{Verify Email}
-\shot{ForgotPassword}{Forgot Password}
-\shot{PersonalSettings}{Personal Settings}
-\shot{Dashboard}{Dashboard (week view)}
-\shot{AddEditEvent}{Add / Edit Event}
-\shot{AddTask}{Add Task}
-\shot{SchedulingResult}{Scheduling Result}
-\shot{SchedulingNoRoom}{No Room Before Deadline}
-\shot{TaskDetails}{Task Details}
+\shot{VerifyEmail}{Verify email}
+\shot{ForgotPassword}{Forgot password}
+\shot{PersonalSettings}{Personal settings}
+\shot{Dashboard}{Dashboard, week view}
+\shot{AddEditEvent}{Add or edit event}
+\shot{AddTask}{Add task}
+\shot{SchedulingResult}{Scheduling result}
+\shot{SchedulingNoRoom}{No room before deadline}
+\shot{TaskDetails}{Task details}
 \shot{Notifications}{Notifications}
-\shot{Habits}{My Habits}
-\shot{CreateHabit}{Create Habit}
-\shot{HabitProgress}{Habit Progress}
-\shot{DelegateAccess}{Request Delegate Access}
-\shot{ManageRequests}{Manage Requests}
-\shot{MyDelegates}{My Delegates}
-\shot{DelegatedCalendarView}{Delegated Calendar View}
-\shot{DelegatedScheduling}{Delegated Scheduling (transaction screen)}
-\shot{AdminUsers}{Admin: Manage Users (setup screen)}
-\shot{AdminCreateAdmin}{Admin: Create Admin (setup screen)}
-\shot{AdminWorkingHours}{Admin: Working Hours (setup screen)}
-\shot{AdminCategories}{Admin: Categories (setup screen)}
+\shot{Habits}{My habits}
+\shot{CreateHabit}{Create habit}
+\shot{HabitProgress}{Habit progress}
+\shot{DelegateAccess}{Request delegate access}
+\shot{ManageRequests}{Manage requests}
+\shot{MyDelegates}{My delegates}
+\shot{DelegatedCalendarView}{Delegated calendar}
+\shot{DelegatedScheduling}{Delegated scheduling, the transaction screen}
+\shot{AdminUsers}{Manage users, an admin setup screen}
+\shot{AdminCreateAdmin}{Create admin account, an admin setup screen}
+\shot{AdminWorkingHours}{Default working hours, an admin setup screen}
+\shot{AdminCategories}{Task categories, an admin setup screen}
 
 \end{document}
