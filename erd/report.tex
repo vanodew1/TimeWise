@@ -7,6 +7,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx,enumitem,float,pdfpages}
 \usepackage[export]{adjustbox}
+\usepackage{pdflscape}
 \usepackage[hidelinks]{hyperref}
 
 \pagestyle{plain}
@@ -141,7 +142,13 @@ USER is a reserved word in SQL, so the table is called AppUser.
 \item Notification(notification\_id(PK), recipient\_id, type, message, item\_id, delegation\_id, is\_read, created\_at)
 \end{itemize}
 
-\includepdf[fitpaper=true,pagecommand={\thispagestyle{empty}}]{diagrams/schema.pdf}
+\begin{landscape}
+\thispagestyle{empty}
+\centering
+\vspace*{\fill}
+\includegraphics[width=\linewidth]{diagrams/schema.png}
+\vspace*{\fill}
+\end{landscape}
 
 % ------------------------------------------------------------------ 5
 \sect{5. Consistency Justification:}

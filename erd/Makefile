@@ -3,7 +3,7 @@ PY ?= .venv/bin/python
 OUT = ERD_Group_X.pdf
 UI = $(wildcard screens/ui/*.ui)
 
-$(OUT): report.tex diagrams/erd.pdf diagrams/schema.pdf screens/png/Login.png
+$(OUT): report.tex diagrams/erd.pdf diagrams/schema.png screens/png/Login.png
 	pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null
 	pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null
 	cp report.pdf $(OUT)
@@ -13,9 +13,6 @@ screens/png/Login.png: screens/render_screens.py $(UI)
 
 diagrams/erd.pdf: diagrams/erd.tex
 	cd diagrams && pdflatex -interaction=nonstopmode -halt-on-error erd.tex >/dev/null
-
-diagrams/schema.pdf: diagrams/build_schema.py prototype/PROTOTYPE_schema.sql
-	cd diagrams && python3 -I build_schema.py && pdflatex -interaction=nonstopmode -halt-on-error schema.tex >/dev/null
 
 # Open one screen live with the app theme, e.g. `make show S=Dashboard`
 show:
