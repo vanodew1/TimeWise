@@ -475,11 +475,11 @@ def check(drawio, sql_path, report_path, erd_pdf):
     # --- the exported PDFs are not older than what they are built from
     if erd_pdf and Path(erd_pdf).stat().st_mtime < Path(drawio).stat().st_mtime:
         bad.append("diagrams/erd.pdf is older than erd.drawio; run `make` to re-export it")
-    final = Path(report_path).parent / "ERD_Group_X.pdf"
+    final = Path(report_path).parent / "ERD_Group_6.pdf"
     if erd_pdf and final.exists():
         for src in (report_path, erd_pdf, png):
             if Path(src).exists() and final.stat().st_mtime < Path(src).stat().st_mtime:
-                bad.append(f"ERD_Group_X.pdf is older than {Path(src).name}; run `make` to rebuild it")
+                bad.append(f"ERD_Group_6.pdf is older than {Path(src).name}; run `make` to rebuild it")
     return bad
 
 

@@ -34,7 +34,7 @@ class Workspace:
             shutil.copyfile(HERE / rel, self.root / rel)
         self.originals = {rel: (self.root / rel).read_bytes() for rel in
                           ("diagrams/erd.drawio", "diagrams/schema.png", "prototype/PROTOTYPE_schema.sql", "report.tex")}
-        for rel in ("diagrams/erd.pdf", "ERD_Group_X.pdf"):
+        for rel in ("diagrams/erd.pdf", "ERD_Group_6.pdf"):
             shutil.copyfile(HERE / rel, self.root / rel)
         self.reset()
 
@@ -45,7 +45,7 @@ class Workspace:
         for rel in self.originals:
             os.utime(self.root / rel, (100, 100))
         os.utime(self.root / "diagrams/erd.pdf", (200, 200))
-        os.utime(self.root / "ERD_Group_X.pdf", (300, 300))
+        os.utime(self.root / "ERD_Group_6.pdf", (300, 300))
 
     def run(self):
         r = self.root
@@ -332,7 +332,7 @@ def main():
         for op, what, fn in [
             ("other: schema.png replaced", "one byte changed", lambda: (ws.root / "diagrams/schema.png").write_bytes(ws.originals["diagrams/schema.png"] + b"\0")),
             ("other: ERD PDF older than the diagram", "erd.pdf", lambda: os.utime(ws.root / "diagrams/erd.pdf", (50, 50))),
-            ("other: final PDF older than the report", "ERD_Group_X.pdf", lambda: os.utime(ws.root / "ERD_Group_X.pdf", (150, 150))),
+            ("other: final PDF older than the report", "ERD_Group_6.pdf", lambda: os.utime(ws.root / "ERD_Group_6.pdf", (150, 150))),
         ]:
             ws.reset()
             fn()
