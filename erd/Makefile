@@ -23,8 +23,12 @@ show:
 verify:
 	python3 -I verify_erd.py
 
+# Proves verify_erd.py catches mistakes: breaks every element one way at a time (about 2 minutes)
+test-verifier:
+	python3 -I test_verify_erd.py
+
 test: verify
 	python3 -I prototype/PROTOTYPE_scenarios_test.py
 	QT_QPA_PLATFORM=offscreen $(PY) screens/test_screens.py
 
-.PHONY: show test verify
+.PHONY: show test verify test-verifier

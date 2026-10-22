@@ -8,6 +8,7 @@ every row of the relation list in report.tex, and the transcription of diagrams/
 The ERD-to-table mapping follows the Elmasri & Navathe rules the course uses.
 """
 import argparse
+import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -56,37 +57,46 @@ MN_REL = {
     ("DEFAULT OFF", "SYSTEM_SETTINGS", "WEEKDAY"): ("SystemDayOff", {"day_id"}),
 }
 
-# Composite attributes are flattened into their parts; derived attributes are not stored.
-COMPOSITE = {"work_prefs"}
+# Composite attributes are flattened into their parts (which must be plain ovals); derived attributes
+# (dashed ovals) are computed by queries and are not stored, so the SQL cannot vouch for them; they are listed here.
+COMPOSITE = {"work_prefs": ("USER", {"work_start", "work_end", "buffer_minutes", "custom_days_off"})}
+DERIVED = {"TIME_BLOCK": {"duration"}, "HABIT": {"streak", "completion_rate"}}
+
+# Which side of each M:N relationship must take part (double line). A junction table cannot enforce this,
+# so it is a business rule: every repeating event series repeats on at least one weekday.
+MN_TOTAL = {("REPEATS ON", "EVENT_SERIES", "WEEKDAY"): {"EVENT_SERIES"}}
 
 # diagrams/schema.png is an image, so it is transcribed here (table: columns in order, PK columns, FKs).
-# Re-transcribe this block whenever the image is replaced.
+# SCHEMA_PNG_SHA256 is the image the transcription was made from; when the image changes, the check fails
+# until someone re-transcribes the block below and updates the hash.
+SCHEMA_PNG_SHA256 = "33ea517907c083f28a8a766fbe4d9a67ae65db372a121402a9d2f611ade51322"
+# Each table: (column name, type as drawn in the image) in order, and the primary key (bold in the image).
 SCHEMA_PNG = {
-    "SystemDayOff": (["day_id"], {"day_id"}),
-    "UserDayOff": (["user_id", "day_id"], {"user_id", "day_id"}),
-    "VerificationCode": (["code_id", "user_id", "code", "purpose", "created_at", "expires_at", "used_at"], {"code_id"}),
-    "AppUser": (["user_id", "full_name", "email", "password_hash", "role", "status", "created_at", "work_start",
-                 "work_end", "buffer_minutes", "custom_days_off"], {"user_id"}),
-    "Notification": (["notification_id", "recipient_id", "type", "message", "item_id", "delegation_id", "is_read",
-                      "created_at"], {"notification_id"}),
-    "SeriesDay": (["series_id", "day_id"], {"series_id", "day_id"}),
-    "Weekday": (["day_id", "day_name"], {"day_id"}),
-    "Delegation": (["delegation_id", "owner_id", "delegate_id", "permission", "status", "message", "requested_at",
-                    "responded_at", "ended_at"], {"delegation_id"}),
-    "SystemSettings": (["settings_id", "work_start", "work_end", "buffer_minutes"], {"settings_id"}),
-    "TimeBlock": (["item_id", "block_no", "start_at", "end_at", "is_completed"], {"item_id", "block_no"}),
-    "CalendarItem": (["item_id", "owner_id", "created_by", "last_edited_by", "category_id", "title", "item_type",
-                      "created_at", "updated_at"], {"item_id"}),
-    "Category": (["category_id", "name", "color", "is_active"], {"category_id"}),
-    "EventSeries": (["series_id", "owner_id", "frequency", "start_date", "end_date", "start_time", "end_time"],
-                    {"series_id"}),
-    "Task": (["item_id", "deadline", "duration_minutes", "priority", "status"], {"item_id"}),
-    "Event": (["item_id", "location", "series_id", "is_detached"], {"item_id"}),
-    "HabitDay": (["habit_id", "day_id"], {"habit_id", "day_id"}),
-    "HabitLog": (["habit_id", "log_date", "logged_at"], {"habit_id", "log_date"}),
-    "Habit": (["habit_id", "owner_id", "title", "frequency", "target_amount", "target_unit", "start_time",
-               "duration_minutes", "is_active"], {"habit_id"}),
+    "SystemDayOff": ("day_id int", {"day_id"}),
+    "UserDayOff": ("user_id int, day_id int", {"user_id", "day_id"}),
+    "VerificationCode": ("code_id int, user_id int, code varchar, purpose varchar, created_at datetime, expires_at datetime, used_at datetime", {"code_id"}),
+    "AppUser": ("user_id int, full_name varchar, email varchar, password_hash varchar, role varchar, status varchar, created_at datetime, work_start time, work_end time, buffer_minutes int, custom_days_off boolean", {"user_id"}),
+    "Notification": ("notification_id int, recipient_id int, type varchar, message varchar, item_id int, delegation_id int, is_read boolean, created_at datetime", {"notification_id"}),
+    "SeriesDay": ("series_id int, day_id int", {"series_id", "day_id"}),
+    "Weekday": ("day_id int, day_name varchar", {"day_id"}),
+    "Delegation": ("delegation_id int, owner_id int, delegate_id int, permission varchar, status varchar, message varchar, requested_at datetime, responded_at datetime, ended_at datetime", {"delegation_id"}),
+    "SystemSettings": ("settings_id int, work_start time, work_end time, buffer_minutes int", {"settings_id"}),
+    "TimeBlock": ("item_id int, block_no int, start_at datetime, end_at datetime, is_completed boolean", {"item_id", "block_no"}),
+    "CalendarItem": ("item_id int, owner_id int, created_by int, last_edited_by int, category_id int, title varchar, item_type varchar, created_at datetime, updated_at datetime", {"item_id"}),
+    "Category": ("category_id int, name varchar, color varchar, is_active boolean", {"category_id"}),
+    "EventSeries": ("series_id int, owner_id int, frequency varchar, start_date date, end_date date, start_time time, end_time time", {"series_id"}),
+    "Task": ("item_id int, deadline datetime, duration_minutes int, priority varchar, status varchar", {"item_id"}),
+    "Event": ("item_id int, location varchar, series_id int, is_detached boolean", {"item_id"}),
+    "HabitDay": ("habit_id int, day_id int", {"habit_id", "day_id"}),
+    "HabitLog": ("habit_id int, log_date date, logged_at datetime", {"habit_id", "log_date"}),
+    "Habit": ("habit_id int, owner_id int, title varchar, frequency varchar, target_amount decimal, target_unit varchar, start_time time, duration_minutes int, is_active boolean", {"habit_id"}),
 }
+# SQLite stores every drawn type in one of three storage types.
+PNG_TYPE = {"int": "INTEGER", "boolean": "INTEGER", "varchar": "TEXT", "datetime": "TEXT", "date": "TEXT", "time": "TEXT",
+            "decimal": "REAL"}
+# Known difference: the image draws target_amount as decimal, the SQL keeps whole numbers. Harmless for the ERD.
+# Maps (table, column) to the one SQL type allowed instead of the drawn one.
+TYPE_EXCEPTIONS = {("Habit", "target_amount"): "INTEGER"}
 SCHEMA_PNG_FKS = {
     ("UserDayOff", "user_id", "AppUser"), ("UserDayOff", "day_id", "Weekday"), ("SystemDayOff", "day_id", "Weekday"),
     ("SeriesDay", "series_id", "EventSeries"), ("SeriesDay", "day_id", "Weekday"), ("HabitDay", "habit_id", "Habit"),
@@ -103,21 +113,31 @@ SCHEMA_PNG_FKS = {
 # ---------------------------------------------------------------- readers
 
 
+class Tables(dict):
+    """A missing table reads as empty, so one deleted table gives findings instead of a crash."""
+
+    def __missing__(self, name):
+        return {"cols": [], "notnull": set(), "pk": set(), "fks": {}, "unique": set(), "types": {}}
+
+
 def read_sql(path):
-    """table -> {cols: [names], notnull: set, pk: set, fks: {col: table}}"""
-    out = {}
+    """table -> {cols: [names], notnull: set, pk: set, fks: {col: table}, unique: set}"""
+    out = Tables()
     for name, body in re.findall(r"CREATE TABLE (\w+) \((.*?)\n\);", Path(path).read_text(), re.S):
-        t = out[name] = {"cols": [], "notnull": set(), "pk": set(), "fks": {}}
+        t = out[name] = {"cols": [], "notnull": set(), "pk": set(), "fks": {}, "unique": set(), "types": {}}
         for line in body.split("\n"):
             line = line.strip()
             m = re.match(r"([a-z_]+)\s+(INTEGER|TEXT|REAL)\b(.*)", line)
             if m:
                 col, rest = m[1], m[3]
                 t["cols"].append(col)
+                t["types"][col] = m[2]
                 if "NOT NULL" in rest or "PRIMARY KEY" in rest:
                     t["notnull"].add(col)
                 if "PRIMARY KEY" in rest:
                     t["pk"].add(col)
+                if "UNIQUE" in rest:
+                    t["unique"].add(col)
                 r = re.search(r"REFERENCES (\w+)\(", rest)
                 if r:
                     t["fks"][col] = r[1]
@@ -156,7 +176,7 @@ def read_drawio(path):
             return "weak"
         return "entity"
 
-    shapes = {i: {"kind": kind(c), "label": label(c), "cell": c}
+    shapes = {i: {"kind": kind(c), "label": label(c), "cell": c, "underlined": "fontStyle=4" in (c.get("style") or "")}
               for i, c in cells.items() if c.get("vertex") and c.get("parent") == "1"}
     edges = []
     for c in cells.values():
@@ -178,6 +198,27 @@ def read_report(path):
 
 
 # ---------------------------------------------------------------- checks
+
+
+def crosses(a, b, rect, margin=4):
+    """Does the segment a-b pass through the rectangle (shrunk by margin so grazing an edge is fine)?"""
+    x, y, w, h = rect
+    lo_x, hi_x, lo_y, hi_y = x + margin, x + w - margin, y + margin, y + h - margin
+    if max(a[0], b[0]) < lo_x or min(a[0], b[0]) > hi_x or max(a[1], b[1]) < lo_y or min(a[1], b[1]) > hi_y:
+        return False
+    t0, t1 = 0.0, 1.0
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    for p, q in ((-dx, a[0] - lo_x), (dx, hi_x - a[0]), (-dy, a[1] - lo_y), (dy, hi_y - a[1])):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+    return t0 < t1
 
 
 def box(cell):
@@ -211,10 +252,21 @@ def check(drawio, sql_path, report_path, erd_pdf):
     if model.get("background") != "#ffffff":
         bad.append("ERD style: the diagram background is not white, so it shows through in see-through viewers")
 
-    # --- everything is connected
+    # --- everything is connected, and only the way Chen allows
     for i, s in shapes.items():
         if not nbr[i]:
             bad.append(f"ERD wiring: '{s['label']}' has no line")
+    group = lambda k: "entity" if k in ("entity", "weak") else "rel" if k in ("rel", "idrel") else "attr" if k in (
+        "key", "partial", "attr", "derived") else k
+    for e in edges:
+        a, b = shapes[e["src"]], shapes[e["dst"]]
+        pair = {group(a["kind"]), group(b["kind"])}
+        composite_part = pair == {"attr"} and (a["label"] in COMPOSITE) != (b["label"] in COMPOSITE)
+        if pair not in ({"attr", "entity"}, {"rel", "entity"}) and not composite_part:
+            bad.append(f"ERD wiring: line {a['label']}--{b['label']} joins {group(a['kind'])} to {group(b['kind'])}; "
+                       "lines go from an oval or a diamond to an entity")
+        if "attr" in pair and e["labels"]:
+            bad.append(f"ERD wiring: attribute line {a['label']}--{b['label']} has a label; only relationship lines have cardinalities")
     for i, s in attrs.items():
         owners = [o for o, _ in nbr[i] if shapes[o]["kind"] in ("entity", "weak") or shapes[o]["label"] in COMPOSITE]
         if len(owners) != 1:
@@ -228,15 +280,12 @@ def check(drawio, sql_path, report_path, erd_pdf):
                 bad.append(f"ERD wiring: line {s['label']}--{shapes[o]['label']} has no cardinality")
 
     # --- no line passes through a shape it is not attached to
+    boxes = {i: box(s["cell"]) for i, s in shapes.items()}
     for e in edges:
-        (x1, y1, w1, h1), (x2, y2, w2, h2) = box(shapes[e["src"]]["cell"]), box(shapes[e["dst"]]["cell"])
+        (x1, y1, w1, h1), (x2, y2, w2, h2) = boxes[e["src"]], boxes[e["dst"]]
         a, b = (x1 + w1 / 2, y1 + h1 / 2), (x2 + w2 / 2, y2 + h2 / 2)
         for i, s in shapes.items():
-            if i in (e["src"], e["dst"]):
-                continue
-            x, y, w, h = box(s["cell"])
-            if any(x + 4 < a[0] + (b[0] - a[0]) * k / 100 < x + w - 4 and y + 4 < a[1] + (b[1] - a[1]) * k / 100 < y + h - 4
-                   for k in range(1, 100)):
+            if i not in (e["src"], e["dst"]) and crosses(a, b, boxes[i]):
                 bad.append(f"ERD layout: line {shapes[e['src']]['label']}--{shapes[e['dst']]['label']} crosses '{s['label']}'")
 
     # --- entities -> tables, attributes -> columns, keys -> primary keys
@@ -251,19 +300,38 @@ def check(drawio, sql_path, report_path, erd_pdf):
         if table not in sql:
             bad.append(f"ERD vs SQL: table {table} for {s['label']} is not in the SQL")
             continue
-        stored, keys, partial = set(), set(), set()
+        stored, keys, partial, derived = set(), set(), set(), set()
         for o, _ in nbr[i]:
             a = shapes[o]
             if a["kind"] == "derived":
+                derived.add(a["label"])
+                if a["underlined"]:
+                    bad.append(f"ERD notation: derived attribute {a['label']} is underlined, but a derived value cannot be a key")
                 continue
             if a["label"] in COMPOSITE:
-                stored |= {shapes[p]["label"] for p, _ in nbr[o] if p != i}
+                owner, parts = COMPOSITE[a["label"]]
+                if owner != s["label"] or a["kind"] != "attr":
+                    bad.append(f"ERD notation: composite attribute {a['label']} should be a plain oval on {owner}")
+                drawn = {}
+                for p, _ in nbr[o]:
+                    if p != i:
+                        drawn[shapes[p]["label"]] = shapes[p]["kind"]
+                if set(drawn) != parts:
+                    bad.append(f"ERD vs SQL: {a['label']} should have the parts {sorted(parts)}, the ERD has {sorted(drawn)}")
+                for part, k in sorted(drawn.items()):
+                    if k != "attr":
+                        bad.append(f"ERD notation: {part} (part of {a['label']}) should be a plain oval, not {k}")
+                stored |= set(drawn)
             elif a["kind"] in ("attr", "key", "partial"):
                 stored.add(a["label"])
                 if a["kind"] == "key":
                     keys.add(a["label"])
                 if a["kind"] == "partial":
                     partial.add(a["label"])
+        if derived != DERIVED.get(s["label"], set()):
+            bad.append(f"ERD: {s['label']} has derived attributes {sorted(derived)}, expected {sorted(DERIVED.get(s['label'], set()))}")
+        for c in sorted(derived & set(sql[table]["cols"])):
+            bad.append(f"ERD vs SQL: {s['label']}.{c} is drawn as derived (dashed) but {table} stores it")
         cols = set(sql[table]["cols"])
         for c in sorted(stored - cols):
             bad.append(f"ERD vs SQL: {s['label']}.{c} has no column in {table}")
@@ -274,9 +342,11 @@ def check(drawio, sql_path, report_path, erd_pdf):
                 bad.append(f"ERD notation: weak entity {s['label']} has no partial key")
             if not any(shapes[o]["kind"] == "idrel" and e["total"] for o, e in nbr[i]):
                 bad.append(f"ERD notation: weak entity {s['label']} is not joined to an identifying relationship by a double line")
-        expected_pk = keys | partial
-        if not expected_pk <= sql[table]["pk"]:
-            bad.append(f"ERD vs SQL: key {sorted(expected_pk)} of {s['label']} is not the primary key of {table} {sorted(sql[table]['pk'])}")
+        # strong entity: PK = its key; weak entity: PK = partial key + the owner's key (added by the FK below)
+        owner_fk = {c for (t, c) in FK_REL.values() if t == table and c in sql[table]["pk"]} if s["kind"] == "weak" else set()
+        expected_pk = keys | partial | owner_fk
+        if expected_pk != sql[table]["pk"]:
+            bad.append(f"ERD vs SQL: {s['label']} keys {sorted(expected_pk)} are not exactly the primary key of {table} {sorted(sql[table]['pk'])}")
         fk_cols[table] = cols - stored
 
     # --- relationships -> foreign keys and junction tables, participation -> NOT NULL
@@ -293,21 +363,46 @@ def check(drawio, sql_path, report_path, erd_pdf):
             child = next(n for n, _ in ends if TABLE[n] == table)
             parent = next(n for n, _ in ends if n != child)
             child_edge = next(e for n, e in ends if n == child)
+            parent_edge = next(e for n, e in ends if n == parent)
             if cards[parent] != "1":
                 bad.append(f"ERD vs SQL: {s['label']} should have 1 on the {parent} side (it becomes FK {table}.{col})")
+            # the FK side is 1 when the column is unique on its own (1:1), otherwise N
+            unique = sql[table]["pk"] == {col} or col in sql[table]["unique"]
+            if cards[child] != ("1" if unique else "N"):
+                bad.append(f"ERD vs SQL: {s['label']} should have {'1' if unique else 'N'} on the {child} side "
+                           f"({table}.{col} is {'unique' if unique else 'not unique'})")
             if col not in sql[table]["fks"] or sql[table]["fks"][col] != TABLE[parent]:
                 bad.append(f"ERD vs SQL: {s['label']} needs FK {table}.{col} -> {TABLE[parent]}, the SQL has none")
             total = child_edge["total"]
             if total != (col in sql[table]["notnull"]):
                 want = "a double line (NOT NULL in SQL)" if col in sql[table]["notnull"] else "a single line (column allows NULL)"
                 bad.append(f"ERD vs SQL: {s['label']} on the {child} side should be {want}")
+            # a foreign key cannot force every parent row to have children, so the 1 side stays a single line
+            if parent_edge["total"]:
+                bad.append(f"ERD vs SQL: {s['label']} on the {parent} side is a double line, but nothing in the SQL makes every {parent} take part")
+            weak_child = shapes[next(o for o, e in nbr[i] if e is child_edge)]["kind"] == "weak"
+            if (s["kind"] == "idrel") != (weak_child and col in sql[table]["pk"]):
+                bad.append(f"ERD notation: {s['label']} should {'' if weak_child else 'not '}be an identifying (double) diamond")
         elif key in MN_REL:
             table, cols = MN_REL[key]
             seen_mn.add(key)
             if sorted(cards.values()) != ["M", "N"]:
                 bad.append(f"ERD notation: M:N relationship {s['label']} ({' / '.join(key[1:])}) should be labelled M and N")
+            if s["kind"] == "idrel":
+                bad.append(f"ERD notation: M:N relationship {s['label']} cannot be an identifying (double) diamond")
+            for n, e in ends:
+                if e["total"] != (n in MN_TOTAL.get(key, set())):
+                    bad.append(f"ERD: {s['label']} on the {n} side should be a {'double' if not e['total'] else 'single'} line")
+            for c in sorted(sql[table]["unique"] & cols):
+                bad.append(f"ERD vs SQL: {table}.{c} is UNIQUE, which makes {s['label']} one-to-many, but the ERD says M:N")
             if table not in sql or set(sql[table]["cols"]) != cols or sql[table]["pk"] != cols:
                 bad.append(f"ERD vs SQL: {s['label']} ({' / '.join(key[1:])}) needs junction table {table}{sorted(cols)}")
+            else:
+                for n in key[1:]:
+                    pk_cols = sql[TABLE[n]]["pk"]
+                    ref = [c for c in cols if c in pk_cols and sql[table]["fks"].get(c) == TABLE[n]]
+                    if len(pk_cols) == 1 and not ref and (n != "SYSTEM_SETTINGS"):
+                        bad.append(f"ERD vs SQL: junction table {table} has no FK to {TABLE[n]} for {s['label']}")
         else:
             bad.append(f"ERD vs SQL: relationship {s['label']} between {key[1]} and {key[2]} has no mapping in verify_erd.py")
     for k in sorted(set(FK_REL) - seen_fk):
@@ -334,7 +429,12 @@ def check(drawio, sql_path, report_path, erd_pdf):
         elif t not in sql:
             bad.append(f"schema.png: table {t} is not in the SQL")
         else:
-            cols, pk = SCHEMA_PNG[t]
+            drawn, pk = SCHEMA_PNG[t]
+            drawn = [c.split() for c in drawn.split(", ")]
+            cols = [c for c, _ in drawn]
+            for c, ty in drawn:
+                if c in sql[t]["types"] and sql[t]["types"][c] not in (PNG_TYPE[ty], TYPE_EXCEPTIONS.get((t, c))):
+                    bad.append(f"schema.png: {t}.{c} is drawn as {ty}, but the SQL stores {sql[t]['types'][c]}")
             if cols != sql[t]["cols"]:
                 bad.append(f"schema.png: {t} columns {cols} differ from the SQL {sql[t]['cols']}")
             if pk != sql[t]["pk"]:
@@ -353,9 +453,33 @@ def check(drawio, sql_path, report_path, erd_pdf):
         if re.search(rf"\b{word}\b", report_text, re.I):
             bad.append(f"report.tex: mentions '{word}', but the ERD uses plain IS A relationships")
 
-    # --- the exported PDF is not older than the diagram
+    # --- the report's prose only names tables, columns and weak entities that exist
+    body = report_text[report_text.find("\\begin{document}"):]
+    screens = {p.stem for p in (Path(report_path).parent / "screens" / "ui").glob("*.ui")}
+    for w in sorted(set(re.findall(r"\b[A-Z][a-z]+(?:[A-Z][a-z]*)+\b", body)) - set(sql) - screens - {"TimeWise", "PyQt"}):
+        bad.append(f"report.tex: names '{w}', which is not a table in the SQL or a screen")
+    all_cols = {c for d in sql.values() for c in d["cols"]}
+    for w in sorted(set(re.findall(r"\b[a-z]+(?:_[a-z]+)+\b", body)) - all_cols - {"work_prefs"}):
+        bad.append(f"report.tex: names column '{w}', which is not in the SQL")
+    m = re.search(r"([^.]*)\bare weak entities", body)
+    claimed = set(re.findall(r"\b[A-Z]+(?:_[A-Z]+)+\b|\b[A-Z]{3,}\b", m[1])) if m else set()
+    actual = {s["label"] for s in ents.values() if s["kind"] == "weak"}
+    if claimed != actual:
+        bad.append(f"report.tex: says the weak entities are {sorted(claimed)}, the ERD has {sorted(actual)}")
+
+    # --- schema.png is the image the transcription above was made from
+    png = Path(drawio).parent / "schema.png"
+    if png.exists() and hashlib.sha256(png.read_bytes()).hexdigest() != SCHEMA_PNG_SHA256:
+        bad.append("schema.png changed since it was transcribed; re-transcribe SCHEMA_PNG in verify_erd.py and update SCHEMA_PNG_SHA256")
+
+    # --- the exported PDFs are not older than what they are built from
     if erd_pdf and Path(erd_pdf).stat().st_mtime < Path(drawio).stat().st_mtime:
         bad.append("diagrams/erd.pdf is older than erd.drawio; run `make` to re-export it")
+    final = Path(report_path).parent / "ERD_Group_X.pdf"
+    if erd_pdf and final.exists():
+        for src in (report_path, erd_pdf, png):
+            if Path(src).exists() and final.stat().st_mtime < Path(src).stat().st_mtime:
+                bad.append(f"ERD_Group_X.pdf is older than {Path(src).name}; run `make` to rebuild it")
     return bad
 
 
