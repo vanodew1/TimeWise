@@ -1,338 +1,366 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
-  <class>Habits</class>
-  <widget class="QWidget" name="root">
-    <property name="geometry">
-      <rect>
-        <x>0</x>
-        <y>0</y>
-        <width>760</width>
-        <height>500</height>
-      </rect>
-    </property>
-    <property name="windowTitle">
-      <string>Habits</string>
-    </property>
-    <property name="styleSheet">
-      <string>
-QWidget#root { background: #f0f0f0; }
-QLabel { color: #222; font-size: 11px; }
-QLabel[role="title"] { font-size: 20px; font-weight: bold; }
-QLabel[role="sub"] { color: #666; font-size: 10px; }
-QLabel[role="bar"] { background: #4a6fa5; color: white; font-weight: bold; padding-left: 8px; }
-QLabel[role="ok"] { background: #e5f4e3; border: 1px solid #5a9a52; color: #2f6b2a; padding-left: 6px; font-weight: bold; }
-QLabel[role="bad"] { background: #fbe6e6; border: 1px solid #c05050; color: #a02c2c; padding-left: 6px; font-weight: bold; }
-QLabel[role="warn"] { background: #fff4dc; border: 1px solid #c99a2e; color: #7a5a10; padding-left: 6px; font-weight: bold; }
-QLabel[role="slot"] { background: white; border: 2px solid #4a6fa5; color: #4a6fa5; padding-left: 8px; font-weight: bold; font-size: 12px; }
-QLabel[role="link"] { color: #4a6fa5; }
-QLabel[role="block"] { color: white; font-weight: bold; font-size: 10px; padding-left: 4px; }
-QLabel[role="day"] { background: #d9d9e8; border: 1px solid #999; font-weight: bold; padding-left: 4px; }
-QLabel[role="cell"] { background: white; border: 1px solid #aaa; }
-QLabel[role="stat"] { background: white; border: 1px solid #aaa; font-size: 18px; font-weight: bold; qproperty-alignment: AlignCenter; }
-QLineEdit, QComboBox, QPlainTextEdit { background: white; border: 1px solid #999; padding: 2px 4px; font-size: 11px; }
-QPushButton { background: #e2e2e2; border: 1px solid #999; font-size: 11px; }
-QPushButton[role="primary"] { background: #4a6fa5; color: white; font-weight: bold; border: none; }
-QPushButton:disabled { color: #aaa; }
-QTableWidget { background: white; gridline-color: #bbb; font-size: 10px; border: 1px solid #888; }
-QHeaderView::section { background: #d9d9e8; font-weight: bold; font-size: 10px; border: 1px solid #aaa; padding: 2px; }
-QCheckBox, QRadioButton { font-size: 11px; }
-</string>
-    </property>
-    <widget class="QLabel" name="QLabel_1">
-      <property name="geometry">
-        <rect>
-          <x>0</x>
-          <y>0</y>
-          <width>760</width>
-          <height>26</height>
-        </rect>
+ <class>Habits</class>
+ <widget class="QMainWindow" name="Habits">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>760</width>
+    <height>310</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>TimeWise — My Habits</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="searchLayout">
+      <item>
+       <widget class="QLabel" name="searchLabel">
+        <property name="text">
+         <string>Search:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="searchEdit">
+        <property name="placeholderText">
+         <string>Filter habits by name</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="showLabel">
+        <property name="text">
+         <string>Show:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="showCombo">
+        <item>
+         <property name="text">
+          <string>All habits</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Due today</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Done today</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTableWidget" name="habitsTable">
+      <property name="editTriggers">
+       <set>QAbstractItemView::NoEditTriggers</set>
       </property>
-      <property name="text">
-        <string>MainWindow - Habits.ui</string>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
       </property>
-      <property name="role" stdset="0">
-        <string>bar</string>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
       </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_2">
-      <property name="geometry">
-        <rect>
-          <x>708</x>
-          <y>8</y>
-          <width>10</width>
-          <height>10</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string />
-      </property>
-      <property name="styleSheet">
-        <string>background:#e05a4f; border-radius:5px;</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_3">
-      <property name="geometry">
-        <rect>
-          <x>723</x>
-          <y>8</y>
-          <width>10</width>
-          <height>10</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string />
-      </property>
-      <property name="styleSheet">
-        <string>background:white; border-radius:5px;</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_4">
-      <property name="geometry">
-        <rect>
-          <x>738</x>
-          <y>8</y>
-          <width>10</width>
-          <height>10</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string />
-      </property>
-      <property name="styleSheet">
-        <string>background:white; border-radius:5px;</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_5">
-      <property name="geometry">
-        <rect>
-          <x>20</x>
-          <y>38</y>
-          <width>700</width>
-          <height>30</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>My Habits</string>
-      </property>
-      <property name="role" stdset="0">
-        <string>title</string>
-      </property>
-    </widget>
-    <widget class="QTableWidget" name="QTableWidget_6" data-widths="150,110,100,100,80,90">
-      <property name="geometry">
-        <rect>
-          <x>20</x>
-          <y>72</y>
-          <width>632</width>
-          <height>92</height>
-        </rect>
-      </property>
-      <attribute name="verticalHeaderVisible">
-        <bool>false</bool>
+      <attribute name="horizontalHeaderStretchLastSection">
+       <bool>true</bool>
       </attribute>
-      <column>
-        <property name="text">
-          <string>Habit</string>
-        </property>
-      </column>
-      <column>
-        <property name="text">
-          <string>Repeats</string>
-        </property>
-      </column>
-      <column>
-        <property name="text">
-          <string>Time</string>
-        </property>
-      </column>
-      <column>
-        <property name="text">
-          <string>Target</string>
-        </property>
-      </column>
-      <column>
-        <property name="text">
-          <string>Streak</string>
-        </property>
-      </column>
-      <column>
-        <property name="text">
-          <string>Today</string>
-        </property>
-      </column>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>118</number>
+      </attribute>
       <row>
-        <property name="text">
-          <string />
-        </property>
+       <property name="text">
+        <string/>
+       </property>
       </row>
       <row>
-        <property name="text">
-          <string />
-        </property>
+       <property name="text">
+        <string/>
+       </property>
       </row>
       <row>
-        <property name="text">
-          <string />
-        </property>
+       <property name="text">
+        <string/>
+       </property>
       </row>
+      <column>
+       <property name="text">
+        <string>Habit</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Repeats</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Time</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Target</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Streak</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Today</string>
+       </property>
+      </column>
       <item row="0" column="0">
-        <property name="text">
-          <string>Morning Workout</string>
-        </property>
+       <property name="text">
+        <string>Morning Workout</string>
+       </property>
       </item>
       <item row="0" column="1">
-        <property name="text">
-          <string>Daily</string>
-        </property>
+       <property name="text">
+        <string>Daily</string>
+       </property>
       </item>
       <item row="0" column="2">
-        <property name="text">
-          <string>6:00 – 7:00</string>
-        </property>
+       <property name="text">
+        <string>6:00 – 7:00</string>
+       </property>
       </item>
       <item row="0" column="3">
-        <property name="text">
-          <string>–</string>
-        </property>
+       <property name="text">
+        <string>–</string>
+       </property>
       </item>
       <item row="0" column="4">
-        <property name="text">
-          <string>12 days</string>
-        </property>
+       <property name="text">
+        <string>12 days</string>
+       </property>
       </item>
       <item row="0" column="5">
-        <property name="text">
-          <string>Done</string>
-        </property>
+       <property name="text">
+        <string>Done</string>
+       </property>
       </item>
       <item row="1" column="0">
-        <property name="text">
-          <string>Read</string>
-        </property>
+       <property name="text">
+        <string>Read</string>
+       </property>
       </item>
       <item row="1" column="1">
-        <property name="text">
-          <string>Daily</string>
-        </property>
+       <property name="text">
+        <string>Daily</string>
+       </property>
       </item>
       <item row="1" column="2">
-        <property name="text">
-          <string>–</string>
-        </property>
+       <property name="text">
+        <string>–</string>
+       </property>
       </item>
       <item row="1" column="3">
-        <property name="text">
-          <string>20 minutes</string>
-        </property>
+       <property name="text">
+        <string>20 minutes</string>
+       </property>
       </item>
       <item row="1" column="4">
-        <property name="text">
-          <string>5 days</string>
-        </property>
+       <property name="text">
+        <string>5 days</string>
+       </property>
       </item>
       <item row="1" column="5">
-        <property name="text">
-          <string>Not yet</string>
-        </property>
+       <property name="text">
+        <string>Not yet</string>
+       </property>
       </item>
       <item row="2" column="0">
-        <property name="text">
-          <string>Run</string>
-        </property>
+       <property name="text">
+        <string>Run</string>
+       </property>
       </item>
       <item row="2" column="1">
-        <property name="text">
-          <string>Mon, Wed, Fri</string>
-        </property>
+       <property name="text">
+        <string>Mon, Wed, Fri</string>
+       </property>
       </item>
       <item row="2" column="2">
-        <property name="text">
-          <string>–</string>
-        </property>
+       <property name="text">
+        <string>–</string>
+       </property>
       </item>
       <item row="2" column="3">
-        <property name="text">
-          <string>5 km</string>
-        </property>
+       <property name="text">
+        <string>5 km</string>
+       </property>
       </item>
       <item row="2" column="4">
-        <property name="text">
-          <string>4 days</string>
-        </property>
+       <property name="text">
+        <string>4 days</string>
+       </property>
       </item>
       <item row="2" column="5">
-        <property name="text">
-          <string>Done</string>
-        </property>
+       <property name="text">
+        <string>Done</string>
+       </property>
       </item>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_7">
-      <property name="geometry">
-        <rect>
-          <x>20</x>
-          <y>178</y>
-          <width>120</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>+ Add Habit</string>
-      </property>
-      <property name="role" stdset="0">
-        <string>primary</string>
-      </property>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_8">
-      <property name="geometry">
-        <rect>
-          <x>150</x>
-          <y>178</y>
-          <width>144</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Mark Today Done</string>
-      </property>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_9">
-      <property name="geometry">
-        <rect>
-          <x>304</x>
-          <y>178</y>
-          <width>128</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Log Yesterday</string>
-      </property>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_10">
-      <property name="geometry">
-        <rect>
-          <x>442</x>
-          <y>178</y>
-          <width>96</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Undo</string>
-      </property>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_11">
-      <property name="geometry">
-        <rect>
-          <x>548</x>
-          <y>178</y>
-          <width>128</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>View Progress</string>
-      </property>
-    </widget>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="buttonLayout">
+      <item>
+       <widget class="QPushButton" name="addButton">
+        <property name="text">
+         <string>+ Add Habit</string>
+        </property>
+        <property name="default">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="doneButton">
+        <property name="text">
+         <string>Mark Today Done</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="yesterdayButton">
+        <property name="text">
+         <string>Log Yesterday</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="undoButton">
+        <property name="text">
+         <string>Undo</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="progressButton">
+        <property name="text">
+         <string>View Progress</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
   </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>760</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="actionRefresh"/>
+    <addaction name="separator"/>
+    <addaction name="actionLogOut"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuHabit">
+    <property name="title">
+     <string>&amp;Habit</string>
+    </property>
+    <addaction name="actionAddHabit"/>
+    <addaction name="actionMarkDone"/>
+    <addaction name="actionLogYesterday"/>
+    <addaction name="actionUndo"/>
+    <addaction name="separator"/>
+    <addaction name="actionViewProgress"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuHabit"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar">
+
+  </widget>
+  <action name="actionRefresh">
+   <property name="text">
+    <string>&amp;Refresh</string>
+   </property>
+  </action>
+  <action name="actionLogOut">
+   <property name="text">
+    <string>Log &amp;Out</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>E&amp;xit</string>
+   </property>
+  </action>
+  <action name="actionAddHabit">
+   <property name="text">
+    <string>&amp;Add Habit...</string>
+   </property>
+  </action>
+  <action name="actionMarkDone">
+   <property name="text">
+    <string>&amp;Mark Today Done</string>
+   </property>
+  </action>
+  <action name="actionLogYesterday">
+   <property name="text">
+    <string>Log &amp;Yesterday</string>
+   </property>
+  </action>
+  <action name="actionUndo">
+   <property name="text">
+    <string>&amp;Undo</string>
+   </property>
+  </action>
+  <action name="actionViewProgress">
+   <property name="text">
+    <string>View &amp;Progress...</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>&amp;About TimeWise</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
 </ui>

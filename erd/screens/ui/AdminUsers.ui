@@ -1,411 +1,490 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
-  <class>AdminUsers</class>
-  <widget class="QWidget" name="root">
-    <property name="geometry">
-      <rect>
-        <x>0</x>
-        <y>0</y>
-        <width>760</width>
-        <height>500</height>
-      </rect>
-    </property>
-    <property name="windowTitle">
-      <string>AdminUsers</string>
-    </property>
-    <property name="styleSheet">
-      <string>
-QWidget#root { background: #f0f0f0; }
-QLabel { color: #222; font-size: 11px; }
-QLabel[role="title"] { font-size: 20px; font-weight: bold; }
-QLabel[role="sub"] { color: #666; font-size: 10px; }
-QLabel[role="bar"] { background: #4a6fa5; color: white; font-weight: bold; padding-left: 8px; }
-QLabel[role="ok"] { background: #e5f4e3; border: 1px solid #5a9a52; color: #2f6b2a; padding-left: 6px; font-weight: bold; }
-QLabel[role="bad"] { background: #fbe6e6; border: 1px solid #c05050; color: #a02c2c; padding-left: 6px; font-weight: bold; }
-QLabel[role="warn"] { background: #fff4dc; border: 1px solid #c99a2e; color: #7a5a10; padding-left: 6px; font-weight: bold; }
-QLabel[role="slot"] { background: white; border: 2px solid #4a6fa5; color: #4a6fa5; padding-left: 8px; font-weight: bold; font-size: 12px; }
-QLabel[role="link"] { color: #4a6fa5; }
-QLabel[role="block"] { color: white; font-weight: bold; font-size: 10px; padding-left: 4px; }
-QLabel[role="day"] { background: #d9d9e8; border: 1px solid #999; font-weight: bold; padding-left: 4px; }
-QLabel[role="cell"] { background: white; border: 1px solid #aaa; }
-QLabel[role="stat"] { background: white; border: 1px solid #aaa; font-size: 18px; font-weight: bold; qproperty-alignment: AlignCenter; }
-QLineEdit, QComboBox, QPlainTextEdit { background: white; border: 1px solid #999; padding: 2px 4px; font-size: 11px; }
-QPushButton { background: #e2e2e2; border: 1px solid #999; font-size: 11px; }
-QPushButton[role="primary"] { background: #4a6fa5; color: white; font-weight: bold; border: none; }
-QPushButton:disabled { color: #aaa; }
-QTableWidget { background: white; gridline-color: #bbb; font-size: 10px; border: 1px solid #888; }
-QHeaderView::section { background: #d9d9e8; font-weight: bold; font-size: 10px; border: 1px solid #aaa; padding: 2px; }
-QCheckBox, QRadioButton { font-size: 11px; }
-</string>
-    </property>
-    <widget class="QLabel" name="QLabel_1">
-      <property name="geometry">
-        <rect>
-          <x>0</x>
-          <y>0</y>
-          <width>760</width>
-          <height>26</height>
-        </rect>
+ <class>AdminUsers</class>
+ <widget class="QMainWindow" name="AdminUsers">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>420</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>TimeWise — Admin: Users</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="filterLayout">
+      <item>
+       <widget class="QLabel" name="searchLabel">
+        <property name="text">
+         <string>Search:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="searchEdit">
+        <property name="placeholderText">
+         <string>Name, email or user ID</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="roleLabel">
+        <property name="text">
+         <string>Role:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="roleCombo">
+        <item>
+         <property name="text">
+          <string>All roles</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Admin</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Power User</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>General User</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="statusLabel">
+        <property name="text">
+         <string>Status:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="statusCombo">
+        <item>
+         <property name="text">
+          <string>Any status</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Active</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Suspended</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Unverified</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTableWidget" name="usersTable">
+      <property name="editTriggers">
+       <set>QAbstractItemView::NoEditTriggers</set>
       </property>
-      <property name="text">
-        <string>MainWindow - AdminUsers.ui</string>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
       </property>
-      <property name="role" stdset="0">
-        <string>bar</string>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
       </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_2">
-      <property name="geometry">
-        <rect>
-          <x>708</x>
-          <y>8</y>
-          <width>10</width>
-          <height>10</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string />
-      </property>
-      <property name="styleSheet">
-        <string>background:#e05a4f; border-radius:5px;</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_3">
-      <property name="geometry">
-        <rect>
-          <x>723</x>
-          <y>8</y>
-          <width>10</width>
-          <height>10</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string />
-      </property>
-      <property name="styleSheet">
-        <string>background:white; border-radius:5px;</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_4">
-      <property name="geometry">
-        <rect>
-          <x>738</x>
-          <y>8</y>
-          <width>10</width>
-          <height>10</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string />
-      </property>
-      <property name="styleSheet">
-        <string>background:white; border-radius:5px;</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_5">
-      <property name="geometry">
-        <rect>
-          <x>20</x>
-          <y>38</y>
-          <width>700</width>
-          <height>30</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>System Setup: User &amp; Role Management</string>
-      </property>
-      <property name="role" stdset="0">
-        <string>title</string>
-      </property>
-    </widget>
-    <widget class="QTableWidget" name="QTableWidget_6" data-widths="70,120,190,110,100">
-      <property name="geometry">
-        <rect>
-          <x>20</x>
-          <y>72</y>
-          <width>592</width>
-          <height>158</height>
-        </rect>
-      </property>
-      <attribute name="verticalHeaderVisible">
-        <bool>false</bool>
+      <attribute name="horizontalHeaderStretchLastSection">
+       <bool>true</bool>
       </attribute>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>130</number>
+      </attribute>
+      <row>
+       <property name="text">
+        <string/>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string/>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string/>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string/>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string/>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string/>
+       </property>
+      </row>
       <column>
-        <property name="text">
-          <string>User ID</string>
-        </property>
+       <property name="text">
+        <string>User ID</string>
+       </property>
       </column>
       <column>
-        <property name="text">
-          <string>Name</string>
-        </property>
+       <property name="text">
+        <string>Name</string>
+       </property>
       </column>
       <column>
-        <property name="text">
-          <string>Email</string>
-        </property>
+       <property name="text">
+        <string>Role</string>
+       </property>
       </column>
       <column>
-        <property name="text">
-          <string>Role</string>
-        </property>
+       <property name="text">
+        <string>Status</string>
+       </property>
       </column>
       <column>
-        <property name="text">
-          <string>Status</string>
-        </property>
+       <property name="text">
+        <string>Email</string>
+       </property>
       </column>
-      <row>
-        <property name="text">
-          <string />
-        </property>
-      </row>
-      <row>
-        <property name="text">
-          <string />
-        </property>
-      </row>
-      <row>
-        <property name="text">
-          <string />
-        </property>
-      </row>
-      <row>
-        <property name="text">
-          <string />
-        </property>
-      </row>
-      <row>
-        <property name="text">
-          <string />
-        </property>
-      </row>
-      <row>
-        <property name="text">
-          <string />
-        </property>
-      </row>
       <item row="0" column="0">
-        <property name="text">
-          <string>U1001</string>
-        </property>
+       <property name="text">
+        <string>U1001</string>
+       </property>
       </item>
       <item row="0" column="1">
-        <property name="text">
-          <string>Hina Siddiqui</string>
-        </property>
-      </item>
-      <item row="0" column="2">
-        <property name="text">
-          <string>hina@timewise.pk</string>
-        </property>
-      </item>
-      <item row="0" column="3">
-        <property name="text">
-          <string>Admin</string>
-        </property>
+       <property name="text">
+        <string>Hina Siddiqui</string>
+       </property>
       </item>
       <item row="0" column="4">
-        <property name="text">
-          <string>Active</string>
-        </property>
+       <property name="text">
+        <string>hina@timewise.pk</string>
+       </property>
+      </item>
+      <item row="0" column="2">
+       <property name="text">
+        <string>Admin</string>
+       </property>
+      </item>
+      <item row="0" column="3">
+       <property name="text">
+        <string>Active</string>
+       </property>
       </item>
       <item row="1" column="0">
-        <property name="text">
-          <string>U1023</string>
-        </property>
+       <property name="text">
+        <string>U1023</string>
+       </property>
       </item>
       <item row="1" column="1">
-        <property name="text">
-          <string>Ali Raza</string>
-        </property>
-      </item>
-      <item row="1" column="2">
-        <property name="text">
-          <string>ali.raza@example.com</string>
-        </property>
-      </item>
-      <item row="1" column="3">
-        <property name="text">
-          <string>General User</string>
-        </property>
+       <property name="text">
+        <string>Ali Raza</string>
+       </property>
       </item>
       <item row="1" column="4">
-        <property name="text">
-          <string>Active</string>
-        </property>
+       <property name="text">
+        <string>ali.raza@example.com</string>
+       </property>
+      </item>
+      <item row="1" column="2">
+       <property name="text">
+        <string>General User</string>
+       </property>
+      </item>
+      <item row="1" column="3">
+       <property name="text">
+        <string>Active</string>
+       </property>
       </item>
       <item row="2" column="0">
-        <property name="text">
-          <string>U1024</string>
-        </property>
+       <property name="text">
+        <string>U1024</string>
+       </property>
       </item>
       <item row="2" column="1">
-        <property name="text">
-          <string>Ahmed Raza</string>
-        </property>
-      </item>
-      <item row="2" column="2">
-        <property name="text">
-          <string>ahmed.raza@example.com</string>
-        </property>
-      </item>
-      <item row="2" column="3">
-        <property name="text">
-          <string>General User</string>
-        </property>
+       <property name="text">
+        <string>Ahmed Raza</string>
+       </property>
       </item>
       <item row="2" column="4">
-        <property name="text">
-          <string>Active</string>
-        </property>
+       <property name="text">
+        <string>ahmed.raza@example.com</string>
+       </property>
+      </item>
+      <item row="2" column="2">
+       <property name="text">
+        <string>General User</string>
+       </property>
+      </item>
+      <item row="2" column="3">
+       <property name="text">
+        <string>Active</string>
+       </property>
       </item>
       <item row="3" column="0">
-        <property name="text">
-          <string>U1025</string>
-        </property>
+       <property name="text">
+        <string>U1025</string>
+       </property>
       </item>
       <item row="3" column="1">
-        <property name="text">
-          <string>Sara Khan</string>
-        </property>
-      </item>
-      <item row="3" column="2">
-        <property name="text">
-          <string>sara.khan@example.com</string>
-        </property>
-      </item>
-      <item row="3" column="3">
-        <property name="text">
-          <string>Power User</string>
-        </property>
+       <property name="text">
+        <string>Sara Khan</string>
+       </property>
       </item>
       <item row="3" column="4">
-        <property name="text">
-          <string>Active</string>
-        </property>
+       <property name="text">
+        <string>sara.khan@example.com</string>
+       </property>
+      </item>
+      <item row="3" column="2">
+       <property name="text">
+        <string>Power User</string>
+       </property>
+      </item>
+      <item row="3" column="3">
+       <property name="text">
+        <string>Active</string>
+       </property>
       </item>
       <item row="4" column="0">
-        <property name="text">
-          <string>U1026</string>
-        </property>
+       <property name="text">
+        <string>U1026</string>
+       </property>
       </item>
       <item row="4" column="1">
-        <property name="text">
-          <string>Bilal Ahmed</string>
-        </property>
-      </item>
-      <item row="4" column="2">
-        <property name="text">
-          <string>bilal@example.com</string>
-        </property>
-      </item>
-      <item row="4" column="3">
-        <property name="text">
-          <string>General User</string>
-        </property>
+       <property name="text">
+        <string>Bilal Ahmed</string>
+       </property>
       </item>
       <item row="4" column="4">
-        <property name="text">
-          <string>Suspended</string>
-        </property>
+       <property name="text">
+        <string>bilal@example.com</string>
+       </property>
+      </item>
+      <item row="4" column="2">
+       <property name="text">
+        <string>General User</string>
+       </property>
+      </item>
+      <item row="4" column="3">
+       <property name="text">
+        <string>Suspended</string>
+       </property>
       </item>
       <item row="5" column="0">
-        <property name="text">
-          <string>U1027</string>
-        </property>
+       <property name="text">
+        <string>U1027</string>
+       </property>
       </item>
       <item row="5" column="1">
-        <property name="text">
-          <string>Zara Ali</string>
-        </property>
-      </item>
-      <item row="5" column="2">
-        <property name="text">
-          <string>zara@example.com</string>
-        </property>
-      </item>
-      <item row="5" column="3">
-        <property name="text">
-          <string>General User</string>
-        </property>
+       <property name="text">
+        <string>Zara Ali</string>
+       </property>
       </item>
       <item row="5" column="4">
-        <property name="text">
-          <string>Unverified</string>
-        </property>
+       <property name="text">
+        <string>zara@example.com</string>
+       </property>
       </item>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_7">
-      <property name="geometry">
-        <rect>
-          <x>20</x>
-          <y>244</y>
-          <width>96</width>
-          <height>26</height>
-        </rect>
-      </property>
+      <item row="5" column="2">
+       <property name="text">
+        <string>General User</string>
+       </property>
+      </item>
+      <item row="5" column="3">
+       <property name="text">
+        <string>Unverified</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="hintLabel">
       <property name="text">
-        <string>Suspend</string>
+       <string>Power User is set automatically while someone has approved access to another calendar.</string>
       </property>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_8">
-      <property name="geometry">
-        <rect>
-          <x>126</x>
-          <y>244</y>
-          <width>104</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Reactivate</string>
-      </property>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_9">
-      <property name="geometry">
-        <rect>
-          <x>240</x>
-          <y>244</y>
-          <width>136</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Delete Account</string>
-      </property>
-    </widget>
-    <widget class="QPushButton" name="QPushButton_10">
-      <property name="geometry">
-        <rect>
-          <x>386</x>
-          <y>244</y>
-          <width>144</width>
-          <height>26</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>+ Create Admin</string>
-      </property>
-      <property name="role" stdset="0">
-        <string>primary</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="QLabel_11">
-      <property name="geometry">
-        <rect>
-          <x>20</x>
-          <y>280</y>
-          <width>720</width>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="buttonLayout">
+      <item>
+       <widget class="QPushButton" name="suspendButton">
+        <property name="text">
+         <string>Suspend</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="reactivateButton">
+        <property name="text">
+         <string>Reactivate</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="deleteButton">
+        <property name="text">
+         <string>Delete Account</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
           <height>20</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Power User is set automatically while someone has approved access to another calendar.</string>
-      </property>
-      <property name="role" stdset="0">
-        <string>sub</string>
-      </property>
-    </widget>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="createAdminButton">
+        <property name="text">
+         <string>+ Create Admin</string>
+        </property>
+        <property name="default">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
   </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="actionRefresh"/>
+    <addaction name="separator"/>
+    <addaction name="actionLogOut"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuUser">
+    <property name="title">
+     <string>&amp;User</string>
+    </property>
+    <addaction name="actionSuspend"/>
+    <addaction name="actionReactivate"/>
+    <addaction name="actionDelete"/>
+    <addaction name="separator"/>
+    <addaction name="actionCreateAdmin"/>
+   </widget>
+   <widget class="QMenu" name="menuAdmin">
+    <property name="title">
+     <string>&amp;Admin</string>
+    </property>
+    <addaction name="actionUsers"/>
+    <addaction name="actionCategories"/>
+    <addaction name="actionWorkingHours"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuUser"/>
+   <addaction name="menuAdmin"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar">
+
+  </widget>
+  <action name="actionRefresh">
+   <property name="text">
+    <string>&amp;Refresh</string>
+   </property>
+  </action>
+  <action name="actionLogOut">
+   <property name="text">
+    <string>Log &amp;Out</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>E&amp;xit</string>
+   </property>
+  </action>
+  <action name="actionSuspend">
+   <property name="text">
+    <string>&amp;Suspend</string>
+   </property>
+  </action>
+  <action name="actionReactivate">
+   <property name="text">
+    <string>&amp;Reactivate</string>
+   </property>
+  </action>
+  <action name="actionDelete">
+   <property name="text">
+    <string>&amp;Delete Account</string>
+   </property>
+  </action>
+  <action name="actionCreateAdmin">
+   <property name="text">
+    <string>&amp;Create Admin...</string>
+   </property>
+  </action>
+  <action name="actionUsers">
+   <property name="text">
+    <string>&amp;Users &amp;&amp; Roles</string>
+   </property>
+  </action>
+  <action name="actionCategories">
+   <property name="text">
+    <string>Task &amp;Categories</string>
+   </property>
+  </action>
+  <action name="actionWorkingHours">
+   <property name="text">
+    <string>&amp;Working Hours...</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>&amp;About TimeWise</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
 </ui>

@@ -2,340 +2,191 @@
 % Build: run `make` in this folder (renders screens, diagrams, then this file twice).
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=2.2cm,headheight=14pt]{geometry}
-\usepackage{graphicx,longtable,tabularx,booktabs,array,enumitem,float,caption,xcolor,pdfpages}
-\usepackage{titlesec,fancyhdr}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,enumitem,float,pdfpages}
+\usepackage[export]{adjustbox}
 \usepackage[hidelinks]{hyperref}
 
-\definecolor{hu}{HTML}{5B2A86}
-\titleformat{\section}{\Large\bfseries\color{hu}}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.5em}{}
-\pagestyle{fancy}\fancyhf{}
-\lhead{\small CS355 Database Systems: Interim ERD}
-\rhead{\small TimeWise (Section L3)}
-\cfoot{\small\thepage}
-\setlist{itemsep=2pt,topsep=3pt}
-\captionsetup{font=small,labelfont=bf}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\setlist{itemsep=4pt,topsep=2pt}
+\newcommand{\sect}[1]{\par\medskip{\bfseries #1}\par}
+\newcommand{\module}[1]{\par{\itshape\underline{#1}}\par}
+\newcommand{\fn}[2]{\textbf{#1:} #2\par}
+% One screenshot at its natural size (capped at the text width), captioned like the reference.
 \newcommand{\shot}[2]{%
-  \begin{figure}[H]\centering
-  \includegraphics[width=0.86\textwidth]{screens/png/#1.png}
-  \caption*{\textbf{#1.} #2}
-  \end{figure}}
-\newcommand{\tbl}[1]{\texttt{#1}}
+  \par\noindent\begin{minipage}{\linewidth}
+  #2\par\smallskip
+  \includegraphics[max width=\linewidth]{screens/png/#1.png}
+  \end{minipage}\par\bigskip}
 
 \begin{document}
+\sloppy
 
-% ------------------------------------------------------------------ title
-\begin{titlepage}
-\centering
-\vspace*{3cm}
-{\Huge\bfseries\color{hu} TimeWise\par}
-\vspace{4mm}
-{\Large A Personal Time Management \& Delegated Scheduling System\par}
-\vspace{1.5cm}
-{\Large\bfseries Interim ERD Submission\par}
-\vspace{4mm}
-{\large CS355 Database Systems, Section L3\par}
-{\large Instructor: Mohsin Nagaria\par}
-\vspace{1.5cm}
-\begin{tabular}{ll}
-\toprule
-Syed Ibad Asim & sa09753 \\
-Aiman Asim Zubedi & az10271 \\
-\bottomrule
-\end{tabular}\par
-\vspace{8mm}
-{\large Group \rule{1.5cm}{0.4pt}\par}
-\vfill
-{\large 16 October 2026\par}
-\end{titlepage}
+\textbf{Database Project: TimeWise -- Personal Time Management \& Delegated Scheduling}\\
+\textbf{Name: Syed Ibad Asim, Aiman Asim Zubedi}\\
+\textbf{ID: sa09753, az10271}
 
-\tableofcontents
-\newpage
+% ------------------------------------------------------------------ 1
+\sect{1. Project Description:}
 
-% ------------------------------------------------------------------ changes
-\section*{What Changed Since the Proposal}
-\addcontentsline{toc}{section}{What Changed Since the Proposal}
-Before designing the ERD, we worked through every open question in the proposal. These are the changes that followed. All of them still meet the course brief: three user roles, at least five functional requirements, one transaction screen, and at least three setup screens.
+TimeWise is a local desktop information system, built using PyQt and a relational database, that helps people manage their own time. Users add fixed events (meetings, classes, appointments), which can repeat weekly like a semester timetable, and flexible tasks that have a deadline but no fixed time. TimeWise finds free time within the user's working hours and books each task into the earliest gap that fits, splitting long tasks into smaller blocks when needed. It warns about clashes and overloaded days, and tracks habits with streaks. A user can also give a trusted person (such as an assistant) access to their calendar to help manage it.
 
-\begin{longtable}{L{4.6cm}L{10.6cm}}
-\toprule
-\textbf{Change} & \textbf{Why} \\ \midrule \endhead
-Admins can no longer self-register & Anyone could pick ``Admin'' on the register screen. Admins are now created only by existing admins. \\
-One login identifier (email) & The proposal used User ID for users and Employee ID for admins, but the screen asked for ``User ID / Email''. Every account now logs in with email, and ``U1023'' is just how the user number is displayed. \\
-Power User is a stored role, set automatically & The brief requires three roles. A General User becomes a Power User as soon as an owner approves their request, and goes back to General User when their last access ends. \\
-Admins also have a calendar & Admin is a role on a normal account, so one login gives both a personal calendar and the admin screens. Admins still cannot see other users' calendars or act as delegates. \\
-Repeating events & Students need a weekly timetable. Events can repeat daily or weekly on chosen days, up to an end date, and each class can be changed on its own or together with all future classes. \\
-Tasks can be split into blocks & A long task that doesn't fit one gap is split automatically into chunks of at least 30 minutes. Users can also split blocks by hand. \\
-Tasks have a status & Unscheduled $\rightarrow$ Scheduled $\rightarrow$ Completed or Missed, with ``Mark done''. The proposal had no way to finish a task. \\
-Personal working hours & The admin sets the defaults (hours, buffer, days off), and each user can override them. \\
-One definition of overload & A day is overloaded when its booked time exceeds its working time. The proposal's screen used a different rule (``3 high-priority items''), which has been replaced. \\
-Habits can have a time & A habit with a time appears on the calendar and blocks scheduling. Streaks only count the habit's own days. \\
-Delegation details pinned down & Edit access can add, move and change anything, but only delete the delegate's own items. Every change records who made it and notifies the owner. \\
-13 new screens & Every function now has a screen (see Section~\ref{sec:screens}). \\
-\bottomrule
-\end{longtable}
-
-% ------------------------------------------------------------------ description
-\section{Project Description (Updated)}
-\subsection*{Introduction}
-TimeWise is a personal time management system for people who juggle fixed commitments, flexible to-dos and recurring habits. It is not a shared institutional calendar. TimeWise treats time as a limited personal resource. It helps a user plan their week, fits flexible tasks into open time automatically, warns them when they are overcommitted, and lets trusted people (such as an assistant or a family member) help manage their schedule.
-
-\subsection*{Purpose and Functionality}
-Users add fixed events (meetings, classes, appointments), which can repeat weekly like a semester timetable. They also add flexible tasks, which have a deadline but no fixed time. Instead of the user deciding when to do a task, TimeWise searches their free time within their working hours and books it into the earliest gap that fits, splitting long tasks into smaller blocks when needed. It flags clashes and overloaded days before they become a problem. Users also track habits with streaks and completion rates.
-
-A user can ask for delegate access to someone else's calendar. Once the owner approves, the requester becomes a Power User for that calendar. They can view it and, with Edit access, schedule and adjust items on the owner's behalf. Every action is checked against the owner's permission level, and the owner is notified. Admins configure system-wide defaults (working hours, buffer time, days off and categories) and manage user accounts.
-
-\subsection*{Scope and User Roles}
-\begin{longtable}{L{2.8cm}L{12.4cm}}
-\toprule
-\textbf{Role} & \textbf{Capabilities} \\ \midrule \endhead
-General User & Registers and verifies their email. Manages their own calendar: one-off and repeating events, flexible tasks with auto-scheduling, and habits. Sets personal working hours, and requests delegate access to other calendars. \\
-Power User & A General User with at least one approved delegation, set automatically when an owner approves. Everything a General User can do, plus viewing the owner's calendar (View Only) or scheduling and editing on it (Edit), through the transaction screen. \\
-Admin & Created only by another admin. Has a personal calendar like a General User, plus the setup screens: user management, admin creation, default working hours and categories. Cannot view other users' calendars and cannot be a delegate. \\
-\bottomrule
-\end{longtable}
-
-\subsection*{Real-World Value}
-Missed deadlines, double-booked time and burnout from overcommitment are everyday problems. TimeWise tackles them directly with automatic scheduling, clear overload warnings and realistic delegation, where an assistant can manage a calendar without being able to wipe it.
-
-% ------------------------------------------------------------------ requirements
-\section{Functional Requirements (Updated)}
-Function IDs (for example F2.4) are used again in the consistency section.
-
-\subsection*{Module 1: Accounts \& Authentication}
-\begin{description}[style=nextline,leftmargin=1.4cm,font=\bfseries]
-\item[F1.1] \textbf{Register.} The user enters full name, email and password. A General User account is created with status \emph{Unverified}, and a 6-digit verification code is generated (shown on screen in demo mode in place of an email). The password is stored as a salted hash. There is no option to register as an admin.
-\item[F1.2] \textbf{Verify Email.} The user enters the code. If it is valid, unused and not expired, the account becomes \emph{Active}.
-\item[F1.3] \textbf{Log In.} Email and password. Unverified, Suspended and Deleted accounts are refused. Admins see an extra Admin Panel.
-\item[F1.4] \textbf{Reset Password.} The user requests a reset code for their email, then enters the code and a new password.
-\item[F1.5] \textbf{Personal Settings.} The user can set their own work start, work end, buffer and days off. A blank field uses the admin's default.
-\end{description}
-
-\subsection*{Module 2: Events \& Tasks}
-\begin{description}[style=nextline,leftmargin=1.4cm,font=\bfseries]
-\item[F2.1] \textbf{Add Event.} Title, date, start and end time (same day), optional location and optional category. The event is stored at that exact time.
-\item[F2.2] \textbf{Repeating Event.} Repeats daily or weekly on chosen days, from a start date to an end date (such as the end of the semester). One event is created per occurrence, all linked to the series.
-\item[F2.3] \textbf{Edit / Delete Event.} For a repeating event, the user chooses \emph{only this event} (it is detached from the series) or \emph{this and all future events}.
-\item[F2.4] \textbf{Add Flexible Task.} Title, deadline, estimated duration, priority (Low / Medium / High), optional category, and whether splitting is allowed. The task starts as \emph{Unscheduled}.
-\item[F2.5] \textbf{Task Details \& Completion.} Shows the task's blocks, who created it and who last edited it. Blocks and tasks can be marked done. Status moves from Unscheduled to Scheduled to Completed, and becomes \emph{Missed} automatically if the deadline passes first.
-\item[F2.6] \textbf{Edit / Delete / Split Task.} Users can change the details, delete the task, or split a block by hand.
-\item[F2.7] \textbf{View Calendar.} Day or week view showing events, task blocks and timed habits, with clash and overload markers.
-\end{description}
-
-\subsection*{Module 3: Auto-Scheduling, Conflicts \& Overload}
-\begin{description}[style=nextline,leftmargin=1.4cm,font=\bfseries]
-\item[F3.1] \textbf{Auto-Schedule Task.} Finds the earliest free gap between now and the deadline, inside the owner's working hours (personal or default), skipping days off and keeping the buffer around existing items and timed habits. If no single gap fits, the task is split into blocks of at least 30 minutes.
-\item[F3.2] \textbf{No Room Before Deadline.} The task stays Unscheduled. The user can pick a time themselves, change the deadline, or leave it unscheduled.
-\item[F3.3] \textbf{Choose Different Slot.} Shows the next free gap, or lets the user pick a time, which is then checked for clashes.
-\item[F3.4] \textbf{Conflict Detection.} An event that overlaps another item triggers a warning but can still be saved. Auto-scheduled blocks never clash. If a new event overlaps an existing task block, the task is flagged with a \emph{Reschedule} button.
-\item[F3.5] \textbf{Overload Warning.} Warns when a day's booked minutes (blocks plus timed habits) exceed that day's working minutes.
-\item[F3.6] \textbf{Priority.} Sets calendar colour and the order of warnings. Bumping lower-priority tasks is a stretch goal.
-\end{description}
-
-\subsection*{Module 4: Habit Tracking}
-\begin{description}[style=nextline,leftmargin=1.4cm,font=\bfseries]
-\item[F4.1] \textbf{Create Habit.} Name, daily or chosen weekdays, an optional target (amount and unit, such as 20 minutes), and an optional time and duration. A timed habit appears on the calendar and blocks scheduling.
-\item[F4.2] \textbf{Log / Undo.} Mark today or yesterday as done, with undo. One log per habit per day.
-\item[F4.3] \textbf{View Progress.} Current streak, best streak, completion rate and history. Only the habit's own days count, so rest days never break a streak.
-\item[F4.4] \textbf{Edit / Deactivate Habit.}
-\end{description}
-
-\subsection*{Module 5: Delegated Scheduling (Power User)}
-\begin{description}[style=nextline,leftmargin=1.4cm,font=\bfseries]
-\item[F5.1] \textbf{Request Access.} Owner's email, permission level (View Only / Edit) and an optional message. Only one live request or access is allowed per pair. Nobody can request access to their own calendar, and admins cannot be delegates. Earlier requests stay as history.
-\item[F5.2] \textbf{Approve / Deny.} The owner approves or denies. Approval makes the requester a Power User, and both outcomes notify the requester.
-\item[F5.3] \textbf{View Owner's Calendar.} The full details of the owner's calendar. With View Only access, all editing controls are disabled.
-\item[F5.4] \textbf{Delegated Task Scheduling (Transaction Screen).} The delegate enters task details. The system verifies Edit access, checks the owner's calendar for clashes using the \emph{owner's} working hours, and proposes a slot. On \emph{Confirm}, everything runs as one all-or-nothing transaction: re-check access, re-check the slot, insert the task and its blocks, and notify the owner. If access was revoked or the slot was taken in the meantime, nothing is saved.
-\item[F5.5] \textbf{Edit Owner's Items.} With Edit access the delegate can add events and tasks, and move or change any item. They can delete only items they created. Each change records the editor, and the owner is notified.
-\item[F5.6] \textbf{Change Level / Revoke.} The owner can switch between View Only and Edit, or revoke access, at any time. A delegate with no remaining access goes back to General User. Access also ends automatically if either account is suspended or deleted.
-\item[F5.7] \textbf{Notifications.} A list with an unread count on the dashboard. Notifications are created for requests received, approved, denied or revoked, items added, changed or deleted by a delegate, and tasks that could not be scheduled.
-\end{description}
-
-\subsection*{Module 6: Admin \& System Configuration (Setup Screens)}
-\begin{description}[style=nextline,leftmargin=1.4cm,font=\bfseries]
-\item[F6.1] \textbf{Manage Users.} View all accounts with role and status, then suspend, reactivate or delete them. Deletion is a soft delete (status \emph{Deleted}), so history is kept.
-\item[F6.2] \textbf{Create Admin.} Only an admin can create another admin.
-\item[F6.3] \textbf{Configure Working Hours.} System default start, end, buffer and days off.
-\item[F6.4] \textbf{Manage Categories.} Add, edit and hide categories, each with a colour. A category that is in use is hidden rather than deleted, so existing items keep their label.
-\end{description}
-
-% ------------------------------------------------------------------ screens
-\section{UI Screens (Updated)}\label{sec:screens}
-All screens were built as Qt Designer \texttt{.ui} files and rendered by Qt itself. The 13 screens marked \textbf{(new)} were missing from the proposal. The setup screens are AdminWorkingHours, AdminCategories, AdminUsers and AdminCreateAdmin. The transaction screen is DelegatedScheduling.
-
-\subsection*{Accounts}
-\shot{Login}{The user signs in with email and password. Links lead to Register and Reset Password. (F1.3)}
-\shot{Register}{Creates a General User account (no admin option). The account starts Unverified. (F1.1)}
-\shot{VerifyEmail}{\textbf{(new)} The user enters the 6-digit code. In demo mode it is shown on screen. Success makes the account Active. (F1.2)}
-\shot{ForgotPassword}{\textbf{(new)} Step 1 generates a reset code for the email. Step 2 sets a new password using that code. (F1.4)}
-\shot{PersonalSettings}{\textbf{(new)} Personal working hours, buffer and days off. Blank fields fall back to the admin defaults shown in grey. (F1.5)}
-
-\subsection*{Calendar, Events \& Tasks}
-\shot{Dashboard}{The week view after login: repeating classes (marked with a loop arrow), split task blocks, timed habits, a delegate-added task, an overloaded day and a clash marker. The bell shows unread notifications. (F2.7, F3.4, F3.5, F5.7)}
-\shot{AddEditEvent}{\textbf{(new)} Add or edit an event, with optional weekly repetition. When editing a repeating event, the user chooses this event only or all future ones. Clashes are warned about but allowed. (F2.1--F2.3, F3.4)}
-\shot{AddTask}{The user enters a task's title, deadline, duration, priority and category, and can allow splitting, then requests auto-scheduling. (F2.4, F3.1)}
-\shot{SchedulingResult}{The scheduler found no single 4-hour gap, so it proposes two blocks. It shows the clash check and the overload warning. The user confirms, asks for the next gap, or picks a time. (F3.1, F3.3, F3.5)}
-\shot{SchedulingNoRoom}{\textbf{(new)} Shown when the task can't fit before its deadline even when split. It stays Unscheduled. (F3.2)}
-\shot{TaskDetails}{\textbf{(new)} A task's blocks, status, creator and last editor. The user can mark blocks done, split, reschedule a clashing block, edit or delete. (F2.5, F2.6, F3.4)}
-
-\subsection*{Habits}
-\shot{Habits}{Each habit's repeat pattern, time, target, streak and today's state. The user can log today or yesterday, and undo. (F4.2)}
-\shot{CreateHabit}{\textbf{(new)} Name, repeat days, optional target, and an optional calendar time that blocks scheduling. (F4.1)}
-\shot{HabitProgress}{\textbf{(new)} Current streak, best streak, 30-day completion rate and history. Rest days are skipped. (F4.3)}
-
-\subsection*{Delegation}
-\shot{DelegateAccess}{The user requests View Only or Edit access to an owner's calendar and sees the history of their requests. (F5.1)}
-\shot{ManageRequests}{\textbf{(new)} The owner approves or denies incoming requests. Approval makes the requester a Power User. (F5.2)}
-\shot{MyDelegates}{\textbf{(new)} The owner changes a delegate's level or revokes access. (F5.6)}
-\shot{DelegatedCalendarView}{\textbf{(new)} A Power User views an owner's calendar. With View Only access, editing is disabled. (F5.3, F5.5)}
-\shot{DelegatedScheduling}{\textbf{Transaction screen.} The delegate schedules a task on the owner's calendar: verify permission, check clashes, propose a slot, then confirm as one all-or-nothing transaction that also notifies the owner. (F5.4)}
-\shot{Notifications}{\textbf{(new)} Notifications about delegate changes, requests and unschedulable tasks, with read state. (F5.7)}
-
-\subsection*{Admin Setup}
-\shot{AdminUsers}{\textbf{Setup screen.} Every account with role (General / Power / Admin) and status. The admin can suspend, reactivate or soft-delete accounts, and create admins. (F6.1)}
-\shot{AdminCreateAdmin}{\textbf{(new) Setup screen.} Creates a new admin account. (F6.2)}
-\shot{AdminWorkingHours}{\textbf{Setup screen.} System-default hours, buffer and days off used by the scheduler. (F6.3)}
-\shot{AdminCategories}{\textbf{Setup screen.} Add, edit or hide categories and their colours. (F6.4)}
-
-% ------------------------------------------------------------------ ERD
-\section{Entity-Relationship Diagram}
-The ERD on the next page uses Chen notation (Elmasri \& Navathe): rectangles for entities, double rectangles for weak entities, diamonds for relationships, double diamonds for identifying relationships, ovals for attributes (underlined for keys, dashed underline for partial keys, dashed oval for derived), double lines for total participation, and a circle for specialisation.
-
-\begin{itemize}
-\item \textbf{CALENDAR\_ITEM} is the supertype of \textbf{EVENT} and \textbf{TASK}. It is a disjoint, total specialisation on \emph{item\_type}: every item is exactly one of the two.
-\item \textbf{TIME\_BLOCK} is a weak entity owned by CALENDAR\_ITEM. An event has one block, and a task has one or more (when split). Its key is (item\_id, block\_no).
-\item \textbf{HABIT\_LOG} is a weak entity owned by HABIT, identified by log\_date. This allows only one log per day.
-\item \textbf{USER} relates to CALENDAR\_ITEM three times: who \emph{owns} it, who \emph{created} it, and who \emph{last edited} it. This is what lets a delegate's actions be limited and audited.
-\item \textbf{DELEGATION} is an entity, not a USER–USER relationship, because the same pair can have several requests over time (history). USER takes part twice, as requester (delegate) and as granter (owner).
-\item \textbf{WEEKDAY} is a lookup entity used by four M:N relationships: series repeat days, habit repeat days, personal days off and system default days off.
-\item \textbf{Derived attributes}: a habit's \emph{streak} and \emph{completion\_rate}, and a block's \emph{duration}, are computed, not stored.
+\textbf{Roles:}
+\begin{itemize}[leftmargin=1.2cm]
+\item \textbf{General User:} Registers, verifies their email and manages their own events, tasks and habits.
+\item \textbf{Power User:} A General User whose request for access to someone else's calendar has been approved. They can view that calendar, and with Edit access schedule and change items on the owner's behalf.
+\item \textbf{Admin:} Created only by another admin. Manages user accounts and sets the system defaults (working hours, buffer time, days off and categories).
 \end{itemize}
+
+\textbf{Scope:}
+
+\begin{itemize}[leftmargin=1.2cm,label={}]
+\item The project includes a PyQt application and a database schema for users, events, tasks, time blocks, habits, delegations and notifications. Key features are auto-scheduling with clash and overload checks, habit tracking, delegated scheduling as an all-or-nothing transaction, and admin setup screens.
+\end{itemize}
+
+\textbf{Changes since the proposal:} admins can no longer self-register; everyone logs in with email; Power User is now a stored role set automatically on approval; events can repeat; tasks can be split into blocks and have a status; users can set personal working hours; overload has one definition (booked time exceeds working time); and 13 screens were added so every function has one.
+
+% ------------------------------------------------------------------ 2
+\sect{2. Functional Requirements:}
+
+\module{Module 1: Accounts \& Authentication}
+\fn{Function 1: Register}{New users enter their name, email and password (stored hashed). The account starts as Unverified and a 6-digit code is generated.}
+\fn{Function 2: Verify Email}{The user enters the code to make the account Active.}
+\fn{Function 3: Login}{Users log in with email and password. Unverified, suspended and deleted accounts are refused. Admins also see the Admin Panel.}
+\fn{Function 4: Reset Password}{The user requests a reset code, then sets a new password with it.}
+\fn{Function 5: Personal Settings}{Users can set their own working hours, buffer and days off. Blank fields use the admin defaults.}
+
+\module{Module 2: Events \& Tasks}
+\fn{Function 1: Add Event}{Title, date, start and end time, optional location and category.}
+\fn{Function 2: Repeating Event}{Repeats daily or weekly on chosen days until an end date. Editing asks whether to change only this event or all future ones.}
+\fn{Function 3: Add Task}{Title, deadline, duration, priority and category. The task starts as Unscheduled.}
+\fn{Function 4: Task Details}{Shows the task's blocks, who created it and who last edited it. Blocks and tasks can be marked done, edited, split or deleted.}
+\fn{Function 5: View Calendar}{A day or week view of events, task blocks and timed habits, with clash and overload markers.}
+
+\module{Module 3: Auto-Scheduling \& Conflicts}
+\fn{Function 1: Auto-Schedule}{Books the task into the earliest free gap before its deadline, inside working hours, skipping days off and keeping the buffer. If no single gap fits, the task is split into blocks of at least 30 minutes.}
+\fn{Function 2: No Room}{If the task cannot fit, it stays Unscheduled and the user can pick a time or change the deadline.}
+\fn{Function 3: Conflict Detection}{An event that overlaps another item shows a warning but can still be saved.}
+\fn{Function 4: Overload Warning}{Warns when a day's booked time is more than its working time.}
+
+\module{Module 4: Habit Tracking}
+\fn{Function 1: Create Habit}{Name, daily or chosen weekdays, an optional target and an optional time (a timed habit blocks scheduling).}
+\fn{Function 2: Log Habit}{Mark today or yesterday as done, with undo. One log per day.}
+\fn{Function 3: View Progress}{Current streak, best streak and completion rate.}
+
+\module{Module 5: Delegated Scheduling (Power User)}
+\fn{Function 1: Request Access}{The user enters the owner's email and asks for View Only or Edit access.}
+\fn{Function 2: Approve / Deny}{The owner approves or denies. Approval makes the requester a Power User.}
+\fn{Function 3: View Owner's Calendar}{The delegate sees the owner's calendar. With View Only access, editing is disabled.}
+\fn{Function 4: Delegated Scheduling (Transaction)}{The delegate schedules a task on the owner's calendar. On Confirm, the system re-checks access and the slot, saves the task and its blocks, and notifies the owner, all in one transaction. If anything fails, nothing is saved.}
+\fn{Function 5: Change / Revoke Access}{The owner can change the access level or revoke it at any time.}
+\fn{Function 6: Notifications}{Users are notified about requests, approvals and changes made by a delegate.}
+
+\module{Module 6: Admin Setup}
+\fn{Function 1: Manage Users}{View all accounts, and suspend, reactivate or delete them (soft delete).}
+\fn{Function 2: Create Admin}{Only an admin can create another admin.}
+\fn{Function 3: Working Hours}{Set the default working hours, buffer and days off.}
+\fn{Function 4: Categories}{Add, edit and hide categories with colours.}
+
+% ------------------------------------------------------------------ 3
+\sect{3. UI Screens:}
+
+Screenshots of every screen are at the end of this document. The main ones are:
+
+\textbf{Login Screen:} The user signs in with email and password.
+
+\textbf{Dashboard:} The week view, showing events, task blocks, habits, clash and overload markers, and the notification bell.
+
+\textbf{Add Task / Scheduling Result:} The user enters a task, and the system proposes where to book it.
+
+\textbf{Delegated Scheduling (Transaction Screen):} A Power User schedules a task on the owner's calendar and confirms it as one transaction.
+
+\textbf{Admin Screens (Setup Screens):} Manage Users, Create Admin, Working Hours and Categories.
+
+% ------------------------------------------------------------------ 4
+\sect{4. ERD and Relation Schema Diagram:}
+
+\textit{\underline{ERD:}}
+
+The ERD on the next page shows the entities and relationships in TimeWise. CALENDAR\_ITEM is split into EVENT and TASK, TIME\_BLOCK and HABIT\_LOG are weak entities, and DELEGATION links two users (the owner and the delegate).
 
 \includepdf[fitpaper=true,pagecommand={\thispagestyle{empty}}]{diagrams/erd.pdf}
 
-% ------------------------------------------------------------------ schema
-\section{Relation Schema}
-The schema diagram on the next page is generated directly from our SQL table definitions. Underlined attributes are primary keys. Shaded cells are foreign keys, and each arrow points to the primary key it references. \tbl{USER} is a reserved word in SQL Server, so the USER entity becomes the table \tbl{AppUser}.
+\textit{\underline{Relation Schema:}}
+
+USER is a reserved word in SQL, so the table is called AppUser.
+
+\begin{itemize}[leftmargin=0pt,label={},itemsep=6pt]
+\item AppUser(user\_id(PK), full\_name, email, password\_hash, role, status, created\_at, work\_start, work\_end, buffer\_minutes, custom\_days\_off)
+\item VerificationCode(code\_id(PK), user\_id, code, purpose, created\_at, expires\_at, used\_at)
+\item Weekday(day\_id(PK), day\_name)
+\item UserDayOff(user\_id(PK), day\_id(PK))
+\item SystemSettings(settings\_id(PK), work\_start, work\_end, buffer\_minutes)
+\item SystemDayOff(day\_id(PK))
+\item Category(category\_id(PK), name, color, is\_active)
+\item CalendarItem(item\_id(PK), owner\_id, created\_by, last\_edited\_by, category\_id, title, item\_type, created\_at, updated\_at)
+\item Event(item\_id(PK), location, series\_id, is\_detached)
+\item EventSeries(series\_id(PK), owner\_id, frequency, start\_date, end\_date, start\_time, end\_time)
+\item SeriesDay(series\_id(PK), day\_id(PK))
+\item Task(item\_id(PK), deadline, duration\_minutes, priority, status)
+\item TimeBlock(item\_id(PK), block\_no(PK), start\_at, end\_at, is\_completed)
+\item Habit(habit\_id(PK), owner\_id, title, frequency, target\_amount, target\_unit, start\_time, duration\_minutes, is\_active)
+\item HabitDay(habit\_id(PK), day\_id(PK))
+\item HabitLog(habit\_id(PK), log\_date(PK), logged\_at)
+\item Delegation(delegation\_id(PK), owner\_id, delegate\_id, permission, status, message, requested\_at, responded\_at, ended\_at)
+\item Notification(notification\_id(PK), recipient\_id, type, message, item\_id, delegation\_id, is\_read, created\_at)
+\end{itemize}
 
 \includepdf[fitpaper=true,pagecommand={\thispagestyle{empty}}]{diagrams/schema.pdf}
 
-% ------------------------------------------------------------------ consistency
-\section{Consistency of the ERD and Schema with the Requirements and Screens}
+% ------------------------------------------------------------------ 5
+\sect{5. Consistency Justification:}
 
-\subsection{How the ERD was mapped to relations}
-\begin{longtable}{L{4.3cm}L{10.9cm}}
-\toprule
-\textbf{ERD construct} & \textbf{Mapping used} \\ \midrule \endhead
-Strong entities & One relation each, with its key as the primary key: AppUser, Category, CalendarItem, EventSeries, Habit, Delegation, Notification, VerificationCode, Weekday, SystemSettings. \\
-Specialisation (CALENDAR\_ITEM $\rightarrow$ EVENT, TASK) & One relation for the supertype and one per subtype, sharing the key: \tbl{Event.item\_id} and \tbl{Task.item\_id} are both PK and FK to \tbl{CalendarItem}. \tbl{item\_type} records which subtype applies. Clash checks only need \tbl{TimeBlock}, which covers both subtypes. \\
-Weak entities & \tbl{TimeBlock}(\underline{item\_id, block\_no}) and \tbl{HabitLog}(\underline{habit\_id, log\_date}). The owner's key is part of the PK, with \tbl{ON DELETE CASCADE}. \\
-1:N relationships & An FK on the N side: \tbl{owner\_id}, \tbl{created\_by}, \tbl{last\_edited\_by}, \tbl{category\_id}, \tbl{series\_id}, \tbl{recipient\_id}, and so on. Total participation becomes \tbl{NOT NULL}. Partial participation (LAST EDITS, CLASSIFIES, GENERATES, ABOUT) allows \tbl{NULL}. \\
-M:N relationships & Junction relations: \tbl{SeriesDay}, \tbl{HabitDay}, \tbl{UserDayOff}, \tbl{SystemDayOff}. \\
-Composite attribute (work\_prefs) & Flattened into its parts: \tbl{work\_start}, \tbl{work\_end}, \tbl{buffer\_minutes}, \tbl{custom\_days\_off}. \\
-Derived attributes & Not stored. Streak, completion rate and block duration are calculated by queries or functions. \\
-Single-row SYSTEM\_SETTINGS & \tbl{CHECK (settings\_id = 1)} guarantees exactly one row of defaults. \\
-\bottomrule
-\end{longtable}
+The ERD and relation schema support every functional requirement and UI screen.
 
-\subsection{Requirement $\rightarrow$ screen $\rightarrow$ tables}
-Every function is supported by at least one screen and by tables that hold all of its data. (W = written, R = read.)
+\textbf{Accounts and Roles.} The Login and Register screens map to the AppUser table: login checks email and password\_hash, and the status field blocks unverified or suspended accounts. The role field (General, Power or Admin) decides which screens a user sees. VerificationCode stores the codes used to verify email and reset passwords.
 
-\small
-\begin{longtable}{L{1.1cm}L{3.5cm}L{3.4cm}L{7.2cm}}
-\toprule
-\textbf{ID} & \textbf{Function} & \textbf{Screen(s)} & \textbf{Tables used} \\ \midrule \endhead
-F1.1 & Register & Register & AppUser (W, role=General, status=Unverified), VerificationCode (W) \\
-F1.2 & Verify email & VerifyEmail & VerificationCode (R/W used\_at), AppUser (W status) \\
-F1.3 & Log in & Login & AppUser (R email, password\_hash, status, role) \\
-F1.4 & Reset password & ForgotPassword & VerificationCode (W/R purpose=Reset), AppUser (W password\_hash) \\
-F1.5 & Personal settings & PersonalSettings & AppUser (W work\_start, work\_end, buffer\_minutes, custom\_days\_off), UserDayOff (W), SystemSettings (R defaults) \\
-F2.1 & Add event & AddEditEvent & CalendarItem (W, item\_type=Event), Event (W), TimeBlock (W, 1 block), Category (R) \\
-F2.2 & Repeating event & AddEditEvent & EventSeries (W), SeriesDay (W), CalendarItem + Event + TimeBlock (W, one per occurrence) \\
-F2.3 & Edit/delete event & AddEditEvent & Event (W is\_detached), CalendarItem, TimeBlock (W, filtered by series\_id and is\_detached) \\
-F2.4 & Add task & AddTask & CalendarItem (W, item\_type=Task), Task (W, status=Unscheduled) \\
-F2.5 & Task details \& completion & TaskDetails & Task (R/W status), TimeBlock (R/W is\_completed), AppUser (R creator, last editor) \\
-F2.6 & Edit/delete/split task & TaskDetails & CalendarItem, Task, TimeBlock (W, new block\_no on split) \\
-F2.7 & View calendar & Dashboard & TimeBlock, CalendarItem, Event, Task, Habit, HabitDay, Category (R) \\
-F3.1 & Auto-schedule & AddTask, SchedulingResult & SystemSettings, SystemDayOff, AppUser, UserDayOff (R hours); TimeBlock, Habit (R busy time); TimeBlock (W), Task (W status) \\
-F3.2 & No room & SchedulingNoRoom & Task (status stays Unscheduled, W deadline), Notification (W TaskUnscheduled) \\
-F3.3 & Different slot & SchedulingResult & TimeBlock (R clash check, W chosen block) \\
-F3.4 & Conflict detection & AddEditEvent, TaskDetails, Dashboard & TimeBlock (R overlap query on owner\_id, start\_at, end\_at) \\
-F3.5 & Overload & SchedulingResult, Dashboard & TimeBlock, Habit (R booked minutes per day) vs. working hours (SystemSettings / AppUser) \\
-F3.6 & Priority & AddTask, Dashboard & Task (R/W priority) \\
-F4.1 & Create habit & CreateHabit & Habit (W target\_amount/unit, start\_time/duration), HabitDay (W) \\
-F4.2 & Log / undo & Habits & HabitLog (W insert/delete; PK stops double logs) \\
-F4.3 & Progress & HabitProgress & HabitLog, HabitDay, Habit (R; streak and rate derived) \\
-F4.4 & Edit/deactivate habit & CreateHabit, Habits & Habit (W is\_active), HabitDay (W) \\
-F5.1 & Request access & DelegateAccess & AppUser (R by email, R role), Delegation (W Pending), Notification (W RequestReceived) \\
-F5.2 & Approve/deny & ManageRequests & Delegation (W status, responded\_at), AppUser (W role=Power by trigger), Notification (W) \\
-F5.3 & View owner's calendar & DelegatedCalendarView & Delegation (R Approved, permission), TimeBlock, CalendarItem (R owner\_id = owner) \\
-F5.4 & Transaction screen & DelegatedScheduling & Delegation (R), AppUser/UserDayOff/SystemSettings (R owner's hours), TimeBlock (R clash, W), CalendarItem (W created\_by=delegate), Task (W), Notification (W ItemAdded), all in one transaction \\
-F5.5 & Edit owner's items & DelegatedCalendarView, TaskDetails, AddEditEvent & Delegation (R permission), CalendarItem (W last\_edited\_by; delete only if created\_by = delegate), Notification (W) \\
-F5.6 & Change level / revoke & MyDelegates & Delegation (W permission / status=Revoked, ended\_at), AppUser (W role back to General by trigger), Notification (W) \\
-F5.7 & Notifications & Notifications, Dashboard & Notification (R, W is\_read) \\
-F6.1 & Manage users & AdminUsers & AppUser (R/W status), Delegation (W auto-revoke by trigger) \\
-F6.2 & Create admin & AdminCreateAdmin & AppUser (W role=Admin, status=Active) \\
-F6.3 & Working hours & AdminWorkingHours & SystemSettings (W), SystemDayOff (W) \\
-F6.4 & Categories & AdminCategories & Category (W name, color, is\_active) \\
-\bottomrule
-\end{longtable}
-\normalsize
+\textbf{Events and Tasks.} Both events and tasks are stored in CalendarItem, with the Event and Task tables holding their own details. Their actual times are stored in TimeBlock. An event has one block, and a task has one or more if it is split. Because all times are in one table, clash checks, overload checks and the calendar view only need to look at TimeBlock. Repeating events are stored in EventSeries and SeriesDay, with one Event row per occurrence, so a single class can be changed on its own (is\_detached).
 
-\textbf{Reverse check (every table is used).} Weekday (F1.5, F2.2, F4.1, F6.3), SystemSettings and SystemDayOff (F3.1, F6.3), Category (F2.1, F6.4), AppUser (all modules), UserDayOff (F1.5, F3.1), VerificationCode (F1.1, F1.2, F1.4), Delegation (F5.1--F5.6), EventSeries and SeriesDay (F2.2, F2.3), CalendarItem, Event, Task and TimeBlock (Modules 2--3, F5.4), Notification (F3.2, F5.x), Habit, HabitDay and HabitLog (Module 4, F3.1). No table exists without a function that uses it.
+\textbf{Auto-Scheduling.} The scheduler reads the working hours from AppUser (personal) or SystemSettings (default), and days off from UserDayOff or SystemDayOff. It reads busy time from TimeBlock and timed habits from Habit, then writes the new blocks to TimeBlock and sets the task's status.
 
-\subsection{Screen fields $\rightarrow$ attributes (key screens)}
-\begin{longtable}{L{3.4cm}L{11.8cm}}
-\toprule
-\textbf{Screen} & \textbf{Field $\rightarrow$ attribute} \\ \midrule \endhead
-AddEditEvent & Title $\rightarrow$ CalendarItem.title; Date/Start/End $\rightarrow$ TimeBlock.start\_at/end\_at; Location $\rightarrow$ Event.location; Category $\rightarrow$ CalendarItem.category\_id; Repeats/Repeat on/Until $\rightarrow$ EventSeries.frequency, SeriesDay, EventSeries.end\_date; ``Only this event'' $\rightarrow$ Event.is\_detached \\
-AddTask & Title, Category $\rightarrow$ CalendarItem; Deadline, Duration, Priority $\rightarrow$ Task.deadline, duration\_minutes, priority; Allow splitting $\rightarrow$ input to the scheduler (result stored as several TimeBlock rows) \\
-TaskDetails & Status $\rightarrow$ Task.status; blocks table $\rightarrow$ TimeBlock (block\_no, start\_at, end\_at, is\_completed); Created by / Last edited by $\rightarrow$ CalendarItem.created\_by / last\_edited\_by \\
-CreateHabit / Habits & Name, Repeats, Days $\rightarrow$ Habit.title, frequency, HabitDay; Target $\rightarrow$ target\_amount + target\_unit; Calendar time $\rightarrow$ start\_time + duration\_minutes; Streak $\rightarrow$ derived from HabitLog; Today $\rightarrow$ HabitLog row for today \\
-DelegateAccess / ManageRequests / MyDelegates & Owner's email $\rightarrow$ AppUser.email $\rightarrow$ Delegation.owner\_id; Permission, Message, Status, Sent on $\rightarrow$ Delegation.permission, message, status, requested\_at \\
-DelegatedScheduling & Owner name $\rightarrow$ Delegation.owner\_id; ``Permission verified'' $\rightarrow$ Delegation(status=Approved, permission=Edit); proposed slot $\rightarrow$ TimeBlock; ``Ahmed is notified'' $\rightarrow$ Notification \\
-PersonalSettings & Work start/end, buffer $\rightarrow$ AppUser.work\_start, work\_end, buffer\_minutes; ``Use my own days off'' $\rightarrow$ AppUser.custom\_days\_off; Days off $\rightarrow$ UserDayOff \\
-AdminUsers & User ID, Name, Email, Role, Status $\rightarrow$ AppUser.user\_id, full\_name, email, role, status \\
-AdminWorkingHours & $\rightarrow$ SystemSettings.work\_start, work\_end, buffer\_minutes; Default days off $\rightarrow$ SystemDayOff \\
-AdminCategories & Name, Colour tag, Status $\rightarrow$ Category.name, color, is\_active \\
-\bottomrule
-\end{longtable}
+\textbf{Habits.} Habit stores the habit, HabitDay stores the days it repeats, and HabitLog stores each day it was done. The key (habit\_id, log\_date) allows only one log per day. Streaks and completion rates are calculated from HabitLog, not stored.
 
-\subsection{Business rules and where the schema enforces them}
-\begin{longtable}{L{6.3cm}L{8.9cm}}
-\toprule
-\textbf{Rule (from requirements)} & \textbf{Enforcement} \\ \midrule \endhead
-Three roles; only admins create admins (F1.1, F6.2) & \tbl{AppUser.role CHECK IN ('General','Power','Admin')}, default General. Register never sets Admin. \\
-Power User follows approved access (F5.2, F5.6) & Trigger on \tbl{Delegation.status}: General $\rightarrow$ Power on approval, Power $\rightarrow$ General when no approved row remains. Admin is never changed. \\
-Admins can't be delegates; no self-delegation (F5.1) & Trigger blocks an admin \tbl{delegate\_id}; \tbl{CHECK (owner\_id <> delegate\_id)}. \\
-One live request per pair, history kept (F5.1) & Filtered unique index on (\tbl{owner\_id}, \tbl{delegate\_id}) \tbl{WHERE status IN ('Pending','Approved')}. \\
-Suspend/delete ends access (F5.6, F6.1) & Trigger on \tbl{AppUser.status}: approved delegations become Revoked and pending ones Denied, which also resets roles. \\
-Account lifecycle; soft delete (F1.2, F6.1) & \tbl{status CHECK IN ('Unverified','Active','Suspended','Deleted')}. No rows are physically deleted, so FKs stay valid. \\
-Same-day events and blocks (F2.1) & \tbl{CHECK (start\_at < end\_at)} and \tbl{CHECK (date(start\_at) = date(end\_at))} on TimeBlock. \\
-Task status values (F2.5) & \tbl{CHECK IN ('Unscheduled','Scheduled','Completed','Missed')}. \\
-One habit log per day (F4.2) & PK (\tbl{habit\_id}, \tbl{log\_date}). \\
-Optional target/time come in pairs (F4.1) & \tbl{CHECK ((start\_time IS NULL) = (duration\_minutes IS NULL))}, and the same for target amount and unit. \\
-Hidden categories keep labels (F6.4) & \tbl{Category.is\_active} flag in place of DELETE. \\
-Delegate deletes only own items (F5.5) & The delete procedure checks \tbl{CalendarItem.created\_by = delegate}. \\
-All-or-nothing delegated booking (F5.4) & One stored procedure inside \tbl{BEGIN TRAN \ldots COMMIT}, with the slot re-checked under \tbl{UPDLOCK, HOLDLOCK}. Any failure rolls back. \\
-\bottomrule
-\end{longtable}
+\textbf{Delegation and the Transaction Screen.} Each access request is a row in Delegation, with the owner, the delegate, the permission level and the status. Approving a request changes the delegate's role to Power. When a Power User confirms on the Delegated Scheduling screen, the system checks Delegation for Edit access, checks TimeBlock for clashes, and then inserts into CalendarItem, Task and TimeBlock and adds a Notification for the owner, all in one transaction. CalendarItem's created\_by and last\_edited\_by record which user made each change, so delegates can only delete items they created.
 
-\subsection{Design decisions}
-\begin{description}[style=nextline,leftmargin=0.6cm]
-\item[Why a supertype for events and tasks?] Both sit on the calendar and share owner, creator, editor, category and title. Keeping their time slots in one \tbl{TimeBlock} table means the clash check (F3.4), the overload sum (F3.5) and the calendar view (F2.7) each query one table instead of a UNION.
-\item[Why TIME\_BLOCK is weak.] A block has no meaning without its item. Splitting a task (F3.1, F2.6) just adds rows with the next \tbl{block\_no}. An event always has exactly one block.
-\item[Why each repeating event is stored as rows.] Generating one event per occurrence, linked to its \tbl{EventSeries}, lets a single class be moved or cancelled (\tbl{is\_detached}) without special cases. Clash checks and overload sums then work on classes like on any other event. Editing ``all future events'' updates the rows of that series that are not detached.
-\item[Why DELEGATION is an entity.] The requirements keep request history and allow re-requests (F5.1), so one pair can have many rows. The \tbl{created\_by} and \tbl{last\_edited\_by} links to USER are what make the Edit rules (F5.5) checkable.
-\item[Why the role is stored.] The brief requires three explicit roles. \tbl{role} could almost be derived from \tbl{Delegation}, but we store it so that role checks and the admin user list (F6.1) are simple. Triggers keep it consistent, so it can never disagree with the delegations.
-\item[Normalisation.] Every relation is in BCNF. In each table, every non-key attribute depends on the whole key and nothing else. Lookups (Weekday, Category) and multi-valued facts (repeat days, days off) have their own relations. The only stored value that could be derived is \tbl{AppUser.role}, kept on purpose as explained above. Streak, completion rate and block duration are derived, not stored.
-\end{description}
+\textbf{Admin Setup.} The Manage Users screen reads and updates AppUser. The Working Hours screen updates SystemSettings and SystemDayOff, and the Categories screen updates Category. Categories are hidden (is\_active) rather than deleted, so old items keep their label.
 
-\subsection{Validation}
-Before drawing the diagrams, we built this schema in a test database and ran 20 scenario tests covering the trickiest requirements. All 20 pass. They include: earliest-gap placement with buffers, personal hours overriding the default, skipping days off, splitting a long task into blocks, a task with no room staying Unscheduled, timed habits blocking the scheduler, clash detection, editing one class versus all future classes, automatic Power User promotion and demotion, one live delegation per pair, admins blocked as delegates, suspension revoking access, the delegated booking committing with a notification, and rolling back when access is revoked or the slot is taken mid-transaction. They also cover habit streaks skipping rest days, the paired optional fields, the overload sum, hidden categories, and blocks that cross midnight being rejected.
+% ------------------------------------------------------------------ screens
+\newpage
+\sect{UI screens}
+
+\shot{Login}{Sign in}
+\shot{Register}{Register}
+\shot{VerifyEmail}{Verify Email}
+\shot{ForgotPassword}{Forgot Password}
+\shot{PersonalSettings}{Personal Settings}
+\shot{Dashboard}{Dashboard (week view)}
+\shot{AddEditEvent}{Add / Edit Event}
+\shot{AddTask}{Add Task}
+\shot{SchedulingResult}{Scheduling Result}
+\shot{SchedulingNoRoom}{No Room Before Deadline}
+\shot{TaskDetails}{Task Details}
+\shot{Notifications}{Notifications}
+\shot{Habits}{My Habits}
+\shot{CreateHabit}{Create Habit}
+\shot{HabitProgress}{Habit Progress}
+\shot{DelegateAccess}{Request Delegate Access}
+\shot{ManageRequests}{Manage Requests}
+\shot{MyDelegates}{My Delegates}
+\shot{DelegatedCalendarView}{Delegated Calendar View}
+\shot{DelegatedScheduling}{Delegated Scheduling (transaction screen)}
+\shot{AdminUsers}{Admin: Manage Users (setup screen)}
+\shot{AdminCreateAdmin}{Admin: Create Admin (setup screen)}
+\shot{AdminWorkingHours}{Admin: Working Hours (setup screen)}
+\shot{AdminCategories}{Admin: Categories (setup screen)}
 
 \end{document}

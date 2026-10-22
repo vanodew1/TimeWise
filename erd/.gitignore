@@ -7,3 +7,4 @@ diagrams/erd.pdf
 diagrams/schema.pdf
 diagrams/schema.tex
 __pycache__/
+.venv/
