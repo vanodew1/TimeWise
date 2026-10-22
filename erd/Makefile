@@ -19,8 +19,12 @@ diagrams/erd.pdf: diagrams/erd.drawio
 show:
 	$(PY) screens/render_screens.py --show $(S)
 
-test:
+# ERD, SQL schema, schema.png and report must describe the same database
+verify:
+	python3 -I verify_erd.py
+
+test: verify
 	python3 -I prototype/PROTOTYPE_scenarios_test.py
 	QT_QPA_PLATFORM=offscreen $(PY) screens/test_screens.py
 
-.PHONY: show test
+.PHONY: show test verify
