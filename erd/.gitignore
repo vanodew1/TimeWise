@@ -3,6 +3,5 @@
 *.toc
 *.out
 report.pdf
-diagrams/erd.pdf
 __pycache__/
 .venv/

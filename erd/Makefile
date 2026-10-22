@@ -11,8 +11,9 @@ $(OUT): report.tex diagrams/erd.pdf diagrams/schema.png screens/png/Login.png
 screens/png/Login.png: screens/render_screens.py $(UI)
 	QT_QPA_PLATFORM=offscreen $(PY) screens/render_screens.py
 
-diagrams/erd.pdf: diagrams/erd.tex
-	cd diagrams && pdflatex -interaction=nonstopmode -halt-on-error erd.tex >/dev/null
+# The ERD is drawn in draw.io (diagrams/erd.drawio); this exports it. Needs the drawio desktop app.
+diagrams/erd.pdf: diagrams/erd.drawio
+	drawio -x -f pdf --crop -o diagrams/erd.pdf diagrams/erd.drawio
 
 # Open one screen live with the app theme, e.g. `make show S=Dashboard`
 show:

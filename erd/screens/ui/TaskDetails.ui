@@ -280,7 +280,7 @@
    <item>
     <widget class="QLabel" name="clashLabel">
      <property name="text">
-      <string>⚠ Clash: Block 2 now overlaps the new event 'Budget Review' (Tue, 2:30 PM).</string>
+      <string>Clash: Block 2 now overlaps the new event 'Budget Review' (Tue, 2:30 PM).</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

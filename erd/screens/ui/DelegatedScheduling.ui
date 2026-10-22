@@ -139,14 +139,14 @@
       <item>
        <widget class="QLabel" name="permissionCheckLabel">
         <property name="text">
-         <string>✔ Permission verified: Edit access</string>
+         <string>Permission check: you have Edit access</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QLabel" name="clashCheckLabel">
         <property name="text">
-         <string>✔ No clashes on owner's calendar</string>
+         <string>Clash check: no clashes on the owner's calendar</string>
         </property>
        </widget>
       </item>
@@ -162,7 +162,7 @@
       <item>
        <widget class="QLabel" name="slotLabel">
         <property name="text">
-         <string>Thu, 22 Oct 2026    11:00 AM – 12:00 PM</string>
+         <string>Thu, 22 Oct 2026    11:00 AM - 12:00 PM</string>
         </property>
        </widget>
       </item>

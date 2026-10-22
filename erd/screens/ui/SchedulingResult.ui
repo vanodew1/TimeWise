@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="conflictLabel">
      <property name="text">
-      <string>✓ Conflict check: the suggested blocks don't overlap anything.</string>
+      <string>Conflict check: the suggested blocks don't overlap anything.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -153,7 +153,7 @@
    <item>
     <widget class="QLabel" name="overloadLabel">
      <property name="text">
-      <string>⚠ Overload warning: Tuesday would have 9h 30m booked, but only 9h of working time.</string>
+      <string>Overload warning: Tuesday would have 9h 30m booked, but only 9h of working time.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

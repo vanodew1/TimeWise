@@ -201,7 +201,7 @@
       </column>
       <column>
        <property name="text">
-        <string>Tue 20 ⚠</string>
+        <string>Tue 20 (overloaded)</string>
        </property>
       </column>
       <column>
@@ -305,7 +305,7 @@
       </item>
       <item row="2" column="0">
        <property name="text">
-        <string>CS355 Lecture ↻</string>
+        <string>CS355 Lecture</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -319,7 +319,7 @@
       </item>
       <item row="2" column="2">
        <property name="text">
-        <string>CS355 Lecture ↻</string>
+        <string>CS355 Lecture</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -375,7 +375,7 @@
       </item>
       <item row="7" column="4">
        <property name="text">
-        <string>Client Call ⚠ clash</string>
+        <string>Client Call (clash)</string>
        </property>
        <property name="background">
         <brush brushstyle="SolidPattern">
@@ -392,7 +392,7 @@
     <item>
      <widget class="QLabel" name="overloadLabel">
       <property name="text">
-       <string>⚠ Tue 20 Oct is overloaded: 9h 30m booked, but only 9h of working time.</string>
+       <string>Warning: Tue 20 Oct is overloaded: 9h 30m booked, but only 9h of working time.</string>
       </property>
      </widget>
     </item>

@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="noRoomLabel">
      <property name="text">
-      <string>⚠ No room before the deadline (Tue, 20 Oct, 6:00 PM), even with splitting.</string>
+      <string>No room before the deadline (Tue, 20 Oct, 6:00 PM), even with splitting.</string>
      </property>
      <property name="font">
       <font>

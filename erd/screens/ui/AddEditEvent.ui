@@ -353,7 +353,7 @@
    <item>
     <widget class="QLabel" name="clashLabel">
      <property name="text">
-      <string>⚠ Clash: overlaps 'Team Sync' 10:30 – 11:00. You can still save.</string>
+      <string>Clash: overlaps 'Team Sync' 10:30-11:00. You can still save.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
