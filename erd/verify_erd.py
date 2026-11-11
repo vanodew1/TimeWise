@@ -37,7 +37,6 @@ FK_REL = {
     ("IS A", "CALENDAR_ITEM", "EVENT"): ("Event", "item_id"),
     ("IS A", "CALENDAR_ITEM", "TASK"): ("Task", "item_id"),
     ("GENERATES", "EVENT", "EVENT_SERIES"): ("Event", "series_id"),
-    ("SETS UP", "EVENT_SERIES", "USER"): ("EventSeries", "owner_id"),
     ("TRACKS", "HABIT", "USER"): ("Habit", "owner_id"),
     ("LOGGED", "HABIT", "HABIT_LOG"): ("HabitLog", "habit_id"),
     ("RECEIVES CODE", "USER", "VERIFICATION_CODE"): ("VerificationCode", "user_id"),
@@ -60,36 +59,38 @@ MN_REL = {
 # Composite attributes are flattened into their parts (which must be plain ovals); derived attributes
 # (dashed ovals) are computed by queries and are not stored, so the SQL cannot vouch for them; they are listed here.
 COMPOSITE = {"work_prefs": ("USER", {"work_start", "work_end", "buffer_minutes", "custom_days_off"})}
-DERIVED = {"TIME_BLOCK": {"duration"}, "HABIT": {"streak", "completion_rate"}}
+DERIVED = {"TIME_BLOCK": {"duration"}, "HABIT": {"streak", "completion_rate"}, "TASK": {"status"},
+           "VERIFICATION_CODE": {"expires_at"}, "NOTIFICATION": {"message"}}
 
 # Which side of each M:N relationship must take part (double line). A junction table cannot enforce this,
-# so it is a business rule: every repeating event series repeats on at least one weekday.
-MN_TOTAL = {("REPEATS ON", "EVENT_SERIES", "WEEKDAY"): {"EVENT_SERIES"}}
+# so it is a business rule: every repeating event series and every habit repeats on at least one weekday
+# (a daily one on all seven).
+MN_TOTAL = {("REPEATS ON", "EVENT_SERIES", "WEEKDAY"): {"EVENT_SERIES"}, ("REPEATS ON", "HABIT", "WEEKDAY"): {"HABIT"}}
 
-# diagrams/schema.png is an image, so it is transcribed here (table: columns in order, PK columns, FKs).
+# diagrams/schema.png is an image (drawn by diagrams/render_schema.py from the SQL), so it is transcribed here (table: columns in order, PK columns, FKs).
 # SCHEMA_PNG_SHA256 is the image the transcription was made from; when the image changes, the check fails
 # until someone re-transcribes the block below and updates the hash.
-SCHEMA_PNG_SHA256 = "33ea517907c083f28a8a766fbe4d9a67ae65db372a121402a9d2f611ade51322"
+SCHEMA_PNG_SHA256 = "8e093f37646698927d06edbaf92e6cda04e1582b59056edc47dd9ed8147cc044"
 # Each table: (column name, type as drawn in the image) in order, and the primary key (bold in the image).
 SCHEMA_PNG = {
     "SystemDayOff": ("day_id int", {"day_id"}),
     "UserDayOff": ("user_id int, day_id int", {"user_id", "day_id"}),
-    "VerificationCode": ("code_id int, user_id int, code varchar, purpose varchar, created_at datetime, expires_at datetime, used_at datetime", {"code_id"}),
+    "VerificationCode": ("code_id int, user_id int, code varchar, purpose varchar, created_at datetime, used_at datetime", {"code_id"}),
     "AppUser": ("user_id int, full_name varchar, email varchar, password_hash varchar, role varchar, status varchar, created_at datetime, work_start time, work_end time, buffer_minutes int, custom_days_off boolean", {"user_id"}),
-    "Notification": ("notification_id int, recipient_id int, type varchar, message varchar, item_id int, delegation_id int, is_read boolean, created_at datetime", {"notification_id"}),
+    "Notification": ("notification_id int, recipient_id int, type varchar, item_id int, delegation_id int, is_read boolean, created_at datetime", {"notification_id"}),
     "SeriesDay": ("series_id int, day_id int", {"series_id", "day_id"}),
     "Weekday": ("day_id int, day_name varchar", {"day_id"}),
     "Delegation": ("delegation_id int, owner_id int, delegate_id int, permission varchar, status varchar, message varchar, requested_at datetime, responded_at datetime, ended_at datetime", {"delegation_id"}),
     "SystemSettings": ("settings_id int, work_start time, work_end time, buffer_minutes int", {"settings_id"}),
     "TimeBlock": ("item_id int, block_no int, start_at datetime, end_at datetime, is_completed boolean", {"item_id", "block_no"}),
-    "CalendarItem": ("item_id int, owner_id int, created_by int, last_edited_by int, category_id int, title varchar, item_type varchar, created_at datetime, updated_at datetime", {"item_id"}),
+    "CalendarItem": ("item_id int, owner_id int, created_by int, last_edited_by int, category_id int, title varchar, created_at datetime, updated_at datetime", {"item_id"}),
     "Category": ("category_id int, name varchar, color varchar, is_active boolean", {"category_id"}),
-    "EventSeries": ("series_id int, owner_id int, frequency varchar, start_date date, end_date date, start_time time, end_time time", {"series_id"}),
-    "Task": ("item_id int, deadline datetime, duration_minutes int, priority varchar, status varchar", {"item_id"}),
+    "EventSeries": ("series_id int, start_date date, end_date date, start_time time, end_time time", {"series_id"}),
+    "Task": ("item_id int, deadline datetime, duration_minutes int, priority varchar", {"item_id"}),
     "Event": ("item_id int, location varchar, series_id int, is_detached boolean", {"item_id"}),
     "HabitDay": ("habit_id int, day_id int", {"habit_id", "day_id"}),
     "HabitLog": ("habit_id int, log_date date, logged_at datetime", {"habit_id", "log_date"}),
-    "Habit": ("habit_id int, owner_id int, title varchar, frequency varchar, target_amount decimal, target_unit varchar, start_time time, duration_minutes int, is_active boolean", {"habit_id"}),
+    "Habit": ("habit_id int, owner_id int, title varchar, target_amount decimal, target_unit varchar, start_time time, duration_minutes int, is_active boolean", {"habit_id"}),
 }
 # SQLite stores every drawn type in one of three storage types.
 PNG_TYPE = {"int": "INTEGER", "boolean": "INTEGER", "varchar": "TEXT", "datetime": "TEXT", "date": "TEXT", "time": "TEXT",
@@ -107,7 +108,7 @@ SCHEMA_PNG_FKS = {
     ("CalendarItem", "created_by", "AppUser"), ("CalendarItem", "last_edited_by", "AppUser"),
     ("CalendarItem", "category_id", "Category"), ("TimeBlock", "item_id", "CalendarItem"),
     ("Task", "item_id", "CalendarItem"), ("Event", "item_id", "CalendarItem"), ("Event", "series_id", "EventSeries"),
-    ("EventSeries", "owner_id", "AppUser"), ("Habit", "owner_id", "AppUser"),
+    ("Habit", "owner_id", "AppUser"),
 }
 
 # ---------------------------------------------------------------- readers

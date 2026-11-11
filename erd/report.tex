@@ -51,7 +51,7 @@ TimeWise is a desktop app for managing your own time, built with PyQt and a rela
 \item The project has a PyQt application and a database schema for users, events, tasks, time blocks, habits, delegations and notifications. The main features are auto-scheduling with clash and overload checks, habit tracking, delegated scheduling as a single transaction, and the Admin setup screens.
 \end{itemize}
 
-We made these changes since the proposal. Admins can no longer register themselves, and everyone logs in with their email. Power User is now a stored role, and the app sets it when an owner approves a request. Events can repeat, the app can split tasks into time blocks, and tasks now have a status. Users can set their own working hours. A day counts as overloaded when its booked time is more than its working time. We also added 13 screens, so every function now has a screen.
+We made these changes since the proposal. Admins can no longer register themselves, and everyone logs in with their email. A user becomes a Power User when an owner approves their request. Events can repeat, the app can split tasks into time blocks, and tasks now have a status. After the ERD review we put every table in third normal form (3NF), so the database stores each fact once. Anything other data already decides is worked out when the app needs it: whether a user is a Power User, a task\textquotesingle{}s status, whether a calendar item is an event or a task, when a code expires, the text of a notification, and whether a habit or a repeating event is daily. Users can set their own working hours. A day counts as overloaded when its booked time is more than its working time. We also added 13 screens, so every function now has a screen.
 
 % ------------------------------------------------------------------ 2
 \sect{2. Functional requirements}
@@ -125,30 +125,30 @@ Each table below is named after its ERD entity, written in CamelCase, so CALENDA
 
 \begin{itemize}[leftmargin=0pt,label={},itemsep=6pt]
 \item AppUser(user\_id(PK), full\_name, email, password\_hash, role, status, created\_at, work\_start, work\_end, buffer\_minutes, custom\_days\_off)
-\item VerificationCode(code\_id(PK), user\_id, code, purpose, created\_at, expires\_at, used\_at)
+\item VerificationCode(code\_id(PK), user\_id, code, purpose, created\_at, used\_at)
 \item Weekday(day\_id(PK), day\_name)
 \item UserDayOff(user\_id(PK), day\_id(PK))
 \item SystemSettings(settings\_id(PK), work\_start, work\_end, buffer\_minutes)
 \item SystemDayOff(day\_id(PK))
 \item Category(category\_id(PK), name, color, is\_active)
-\item CalendarItem(item\_id(PK), owner\_id, created\_by, last\_edited\_by, category\_id, title, item\_type, created\_at, updated\_at)
+\item CalendarItem(item\_id(PK), owner\_id, created\_by, last\_edited\_by, category\_id, title, created\_at, updated\_at)
 \item Event(item\_id(PK), location, series\_id, is\_detached)
-\item EventSeries(series\_id(PK), owner\_id, frequency, start\_date, end\_date, start\_time, end\_time)
+\item EventSeries(series\_id(PK), start\_date, end\_date, start\_time, end\_time)
 \item SeriesDay(series\_id(PK), day\_id(PK))
-\item Task(item\_id(PK), deadline, duration\_minutes, priority, status)
+\item Task(item\_id(PK), deadline, duration\_minutes, priority)
 \item TimeBlock(item\_id(PK), block\_no(PK), start\_at, end\_at, is\_completed)
-\item Habit(habit\_id(PK), owner\_id, title, frequency, target\_amount, target\_unit, start\_time, duration\_minutes, is\_active)
+\item Habit(habit\_id(PK), owner\_id, title, target\_amount, target\_unit, start\_time, duration\_minutes, is\_active)
 \item HabitDay(habit\_id(PK), day\_id(PK))
 \item HabitLog(habit\_id(PK), log\_date(PK), logged\_at)
 \item Delegation(delegation\_id(PK), owner\_id, delegate\_id, permission, status, message, requested\_at, responded\_at, ended\_at)
-\item Notification(notification\_id(PK), recipient\_id, type, message, item\_id, delegation\_id, is\_read, created\_at)
+\item Notification(notification\_id(PK), recipient\_id, type, item\_id, delegation\_id, is\_read, created\_at)
 \end{itemize}
 
 \begin{landscape}
 \thispagestyle{empty}
 \centering
 \vspace*{\fill}
-\includegraphics[width=\linewidth]{diagrams/schema.png}
+\includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{diagrams/schema.png}
 \vspace*{\fill}
 \end{landscape}
 
@@ -157,15 +157,15 @@ Each table below is named after its ERD entity, written in CamelCase, so CALENDA
 
 Each paragraph below names the tables behind one part of the app.
 
-\textbf{Accounts and roles.} The Log in and Register screens use the user table. Logging in checks email and password\_hash, and the status column blocks unverified or suspended accounts. The role column holds General, Power or Admin and decides which screens a user sees. The verification code table stores the codes for verifying an email and resetting a password.
+\textbf{Accounts and roles.} The Log in and Register screens use the user table. Logging in checks email and password\_hash, and the status column blocks unverified or suspended accounts. The role column holds General or Admin and decides which screens a user sees. A user is a Power User while they have at least one approved request in the delegation table, so that role is never stored. The verification code table stores the codes for verifying an email and resetting a password. A code lasts 15 minutes from when it was created.
 
-\textbf{Events and tasks.} The calendar item table holds both events and tasks, and the event and task tables hold the details that only apply to one of them. The time block table holds their actual times. An event has one time block. A task has one time block, or more if the app split it. Because all times are in one table, clash checks, overload checks and the calendar view only need to read the time block table. A repeating event has a row in the event series table, its weekdays in the series day table, and one event row per occurrence. Changing a single class on its own sets is\_detached on that row.
+\textbf{Events and tasks.} The calendar item table holds both events and tasks, and the event and task tables hold the details that only apply to one of them. An item is an event or a task depending on which of those two tables has its row. The time block table holds their actual times. An event has one time block. A task has one time block, or more if the app split it. Because all times are in one table, clash checks, overload checks and the calendar view only need to read the time block table. A repeating event has a row in the event series table, its weekdays in the series day table, and one event row per occurrence. A daily series repeats on all seven weekdays, and the owner of a series is the owner of its events. Changing a single class on its own sets is\_detached on that row.
 
-\textbf{Auto-scheduling.} The app reads the user\textquotesingle{}s own working hours from the user table, or the defaults from the system settings table. It reads days off from the user day off table, or the defaults from the system day off table. It reads busy time from the time block table and timed habits from the habit table. Then it writes the new time blocks and sets the task\textquotesingle{}s status.
+\textbf{Auto-scheduling.} The app reads the user\textquotesingle{}s own working hours from the user table, or the defaults from the system settings table. It reads days off from the user day off table, or the defaults from the system day off table. It reads busy time from the time block table and timed habits from the habit table. Then it writes the new time blocks. A task\textquotesingle{}s status comes from its time blocks and its deadline. It is Unscheduled with no time blocks and Scheduled with some. It is Completed once every time block is done, and Missed if the deadline passes first.
 
-\textbf{Habits.} The habit table stores each habit, the habit day table stores the weekdays it repeats on, and the habit log table stores each day the user completed it. The primary key on habit\_id and log\_date allows only one log per day. The app works out streaks and completion rates from the habit log table instead of storing them.
+\textbf{Habits.} The habit table stores each habit, the habit day table stores the weekdays it repeats on (all seven for a daily habit), and the habit log table stores each day the user completed it. The primary key on habit\_id and log\_date allows only one log per day. The app works out streaks and completion rates from the habit log table instead of storing them.
 
-\textbf{Delegation and the transaction screen.} Each access request is a row in the delegation table, with the owner, the delegate, the permission level and the status. Approving a request changes the delegate\textquotesingle{}s role to Power. When a Power User presses Confirm on the Delegated scheduling screen, the app checks the delegation table for Edit access and checks the time block table for clashes. It then inserts the calendar item, task and time block rows and adds a notification for the owner. All of this runs as one transaction. The created\_by and last\_edited\_by columns of the calendar item table record which user made each change, so a delegate can only delete items they created.
+\textbf{Delegation and the transaction screen.} Each access request is a row in the delegation table, with the owner, the delegate, the permission level and the status. Approving a request makes the delegate a Power User. When a Power User presses Confirm on the Delegated scheduling screen, the app checks the delegation table for Edit access and checks the time block table for clashes. It then inserts the calendar item, task and time block rows and adds a notification for the owner. The notification points at the new item and the delegation, and the app builds its text from those rows. All of this runs as one transaction. The created\_by and last\_edited\_by columns of the calendar item table record which user made each change, so a delegate can only delete items they created.
 
 \textbf{Admin setup.} The Manage users screen reads and updates the user table. The Default working hours screen updates the system settings and system day off tables, and the Task categories screen updates the category table. An Admin hides a category by clearing is\_active instead of deleting it, so old items keep their label.
 

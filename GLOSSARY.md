@@ -9,7 +9,7 @@ Anyone who registered and verified their email. They manage their own events, ta
 _Avoid_: Customer, member, normal user
 
 **Power User**:
-A General User whose request for access to someone else's calendar was approved. The role is stored on the account.
+A General User who has at least one approved Delegation. Nothing on the account says so; it follows from their Delegations.
 _Avoid_: Assistant, manager, super user
 
 **Admin**:
@@ -48,6 +48,9 @@ _Avoid_: To-do, job
 One booked piece of a Task. A Task that doesn't fit in one gap is split into several.
 _Avoid_: Slot, chunk
 
+**Task status**:
+Where a Task stands, which follows from its Time blocks and deadline: Unscheduled (no Time blocks), Scheduled (some), Completed (every Time block done) or Missed (the deadline passed first).
+
 **Unscheduled**:
 A Task with no Time blocks booked yet, including one that didn't fit before its deadline.
 
@@ -76,7 +79,7 @@ A colored label on a calendar item, managed by the Admin. Hidden, never deleted.
 ## Habits
 
 **Habit**:
-Something a user wants to do every day or on chosen weekdays, optionally at a set time.
+Something a user wants to do on chosen weekdays (all seven for a daily one), optionally at a set time.
 
 **Habit log**:
 The record that a Habit was done on one day. At most one per Habit per day.
