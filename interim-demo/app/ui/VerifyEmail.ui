@@ -27,7 +27,7 @@
    <item>
     <widget class="QLabel" name="demoLabel">
      <property name="text">
-      <string>Demo mode shows the code here instead of emailing it. Your code is 482913.</string>
+      <string>The code works for 15 minutes. If it hasn't arrived, check your spam folder or send it again.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -47,9 +47,6 @@
       <layout class="QHBoxLayout" name="codeLayout">
        <item>
         <widget class="QLineEdit" name="codeEdit">
-         <property name="text">
-          <string>482913</string>
-         </property>
          <property name="maxLength">
           <number>6</number>
          </property>

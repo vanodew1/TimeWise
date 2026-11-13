@@ -3,7 +3,7 @@
 Run it with: python app/main.py
 
 Log in as ali@example.com (General User), sara@example.com (Power User) or admin@timewise.com
-(Admin). Any password works. Everything shown is sample data, and nothing gets saved.
+(Admin). Any password works. The screens show sample data and save nothing.
 """
 import sys
 from datetime import timedelta
@@ -77,10 +77,7 @@ class TimeWise:
 
     @staticmethod
     def not_built(window, what):
-        """For buttons that do nothing yet: shows "isn't built yet" at the bottom of their window."""
-        while not hasattr(window, "statusBar"):  # a pop-up has no bottom bar, so use the window behind it
-            window = window.parentWidget()
-        window.statusBar().showMessage(f"{what} isn't built yet.", 5000)
+        """Buttons whose feature comes later call this. In the presentation copy it does nothing."""
 
     def wire_not_built(self, window, *widgets_or_actions):
         for w in widgets_or_actions:
@@ -130,6 +127,7 @@ class TimeWise:
             return
         dlg.close()
         verify = load("VerifyEmail")
+        verify.introLabel.setText(f"We sent a 6-digit code to {email}.")
         verify.buttonBox.rejected.connect(lambda: (verify.close(), self.show_login()))
         verify.resendButton.clicked.connect(lambda: verify.resendButton.setText("Code sent again"))
 
