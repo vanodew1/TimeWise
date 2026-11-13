@@ -1,7 +1,7 @@
 # Builds ERD_Group_6.pdf. Screens need PyQt6: `uv venv .venv && uv pip install --python .venv/bin/python PyQt6`.
 PY ?= .venv/bin/python
 OUT = ERD_Group_6.pdf
-UI = $(wildcard screens/ui/*.ui)
+UI = $(wildcard ../app/ui/*.ui) ../app/theme.py
 
 $(OUT): report.tex diagrams/erd.pdf diagrams/schema.png screens/png/Login.png
 	pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null

@@ -21,17 +21,17 @@ rs.apply_theme(APP)
 
 class ScreenFiles(unittest.TestCase):
     def test_every_screen_has_a_ui_file(self):
-        missing = [n for n in rs.SCREENS if not (HERE / "ui" / f"{n}.ui").exists()]
+        missing = [n for n in rs.SCREENS if not (rs.UI_DIR / f"{n}.ui").exists()]
         self.assertEqual(missing, [])
 
     def test_no_stray_ui_files(self):
-        extra = sorted(p.stem for p in (HERE / "ui").glob("*.ui") if p.stem not in rs.SCREENS)
+        extra = sorted(p.stem for p in rs.UI_DIR.glob("*.ui") if p.stem not in rs.SCREENS)
         self.assertEqual(extra, [])
 
     def test_window_types(self):
         for name, kind in rs.SCREENS.items():
             with self.subTest(name):
-                w = uic.loadUi(str(HERE / "ui" / f"{name}.ui"))
+                w = uic.loadUi(str(rs.UI_DIR / f"{name}.ui"))
                 if kind == "main":
                     self.assertIsInstance(w, QMainWindow)
                     self.assertIsInstance(w.menuBar(), QMenuBar)
@@ -45,15 +45,15 @@ class ScreenFiles(unittest.TestCase):
                 self.assertIsNotNone(w.layout(), "use layouts, not fixed positions")
 
     def test_ui_files_carry_no_stylesheet(self):
-        # The dark theme comes from render_screens.apply_theme, so every screen looks the same.
+        # The dark theme comes from app/theme.py, so every screen looks the same.
         for name in rs.SCREENS:
             with self.subTest(name):
-                self.assertNotIn('name="styleSheet"', (HERE / "ui" / f"{name}.ui").read_text())
+                self.assertNotIn('name="styleSheet"', (rs.UI_DIR / f"{name}.ui").read_text())
 
 
 class Rendering(unittest.TestCase):
     def test_frame_adds_title_bar_around_window(self):
-        w = uic.loadUi(str(HERE / "ui" / "Login.ui"))
+        w = uic.loadUi(str(rs.UI_DIR / "Login.ui"))
         img = rs.render(w, "dialog")
         inner = w.grab().toImage()
         self.assertEqual(img.width(), inner.width() + 2 * rs.BORDER)

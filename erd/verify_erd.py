@@ -456,7 +456,7 @@ def check(drawio, sql_path, report_path, erd_pdf):
 
     # --- the report's prose only names tables, columns and weak entities that exist
     body = report_text[report_text.find("\\begin{document}"):]
-    screens = {p.stem for p in (Path(report_path).parent / "screens" / "ui").glob("*.ui")}
+    screens = {p.stem for p in (Path(report_path).parent.parent / "app" / "ui").glob("*.ui")}
     for w in sorted(set(re.findall(r"\b[A-Z][a-z]+(?:[A-Z][a-z]*)+\b", body)) - set(sql) - screens - {"TimeWise", "PyQt", "CamelCase"}):
         bad.append(f"report.tex: names '{w}', which is not a table in the SQL or a screen")
     all_cols = {c for d in sql.values() for c in d["cols"]}

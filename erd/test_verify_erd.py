@@ -22,14 +22,14 @@ LABEL = lambda c: re.sub(r"<.*?>", "", (c.get("value") or "").replace("<br>", " 
 
 
 class Workspace:
-    """A copy of the four inputs laid out like erd/, so the check finds screens/, schema.png and the PDFs."""
+    """A copy of the four inputs laid out like the repo's erd/ and app/ui/, so the check finds the screens, schema.png and the PDFs."""
 
     def __init__(self, root):
-        self.root = Path(root)
-        (self.root / "diagrams").mkdir()
+        self.root = Path(root) / "erd"
+        (self.root / "diagrams").mkdir(parents=True)
         (self.root / "prototype").mkdir()
-        (self.root / "screens").mkdir()
-        os.symlink(HERE / "screens" / "ui", self.root / "screens" / "ui")
+        (Path(root) / "app").mkdir()
+        os.symlink(HERE.parent / "app" / "ui", Path(root) / "app" / "ui")
         for rel in ("diagrams/erd.drawio", "diagrams/schema.png", "prototype/PROTOTYPE_schema.sql", "report.tex"):
             shutil.copyfile(HERE / rel, self.root / rel)
         self.originals = {rel: (self.root / rel).read_bytes() for rel in
