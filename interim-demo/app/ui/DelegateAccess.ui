@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>DelegateAccess</class>
+ <widget class="QMainWindow" name="DelegateAccess">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>740</width>
+    <height>440</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Request delegate access</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QGroupBox" name="requestGroup">
+      <property name="title">
+       <string>New request</string>
+      </property>
+      <layout class="QFormLayout" name="formLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="ownerEmailLabel">
+         <property name="text">
+          <string>Owner's email:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="ownerEmailEdit">
+         <property name="text">
+          <string>ahmed.raza@example.com</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="permissionLabel">
+         <property name="text">
+          <string>Permission level:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QComboBox" name="permissionCombo">
+         <property name="currentIndex">
+          <number>1</number>
+         </property>
+         <item>
+          <property name="text">
+           <string>View Only</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Edit</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="messageLabel">
+         <property name="text">
+          <string>Message (optional):</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="messageEdit">
+         <property name="text">
+          <string>Happy to help manage your calendar</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <layout class="QHBoxLayout" name="sendLayout">
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendButton">
+           <property name="text">
+            <string>Send request</string>
+           </property>
+           <property name="default">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="myRequestsGroup">
+      <property name="title">
+       <string>My requests</string>
+      </property>
+      <layout class="QVBoxLayout" name="myRequestsLayout">
+       <item>
+        <widget class="QTableWidget" name="requestsTable">
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SingleSelection</enum>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <attribute name="horizontalHeaderDefaultSectionSize">
+          <number>170</number>
+         </attribute>
+         <attribute name="horizontalHeaderHighlightSections">
+          <bool>false</bool>
+         </attribute>
+         <attribute name="horizontalHeaderStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <attribute name="verticalHeaderVisible">
+          <bool>false</bool>
+         </attribute>
+         <row>
+          <property name="text">
+           <string />
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string />
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string />
+          </property>
+         </row>
+         <column>
+          <property name="text">
+           <string>Owner</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Permission</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Status</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Sent on</string>
+          </property>
+         </column>
+         <item row="0" column="0">
+          <property name="text">
+           <string>Ahmed Raza</string>
+          </property>
+         </item>
+         <item row="0" column="1">
+          <property name="text">
+           <string>Edit</string>
+          </property>
+         </item>
+         <item row="0" column="2">
+          <property name="text">
+           <string>Pending</string>
+          </property>
+         </item>
+         <item row="0" column="3">
+          <property name="text">
+           <string>15 Oct 2026</string>
+          </property>
+         </item>
+         <item row="1" column="0">
+          <property name="text">
+           <string>Sara Khan</string>
+          </property>
+         </item>
+         <item row="1" column="1">
+          <property name="text">
+           <string>View Only</string>
+          </property>
+         </item>
+         <item row="1" column="2">
+          <property name="text">
+           <string>Approved</string>
+          </property>
+         </item>
+         <item row="1" column="3">
+          <property name="text">
+           <string>10 Oct 2026</string>
+          </property>
+         </item>
+         <item row="2" column="0">
+          <property name="text">
+           <string>Bilal Ahmed</string>
+          </property>
+         </item>
+         <item row="2" column="1">
+          <property name="text">
+           <string>Edit</string>
+          </property>
+         </item>
+         <item row="2" column="2">
+          <property name="text">
+           <string>Denied</string>
+          </property>
+         </item>
+         <item row="2" column="3">
+          <property name="text">
+           <string>02 Oct 2026</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="buttonLayout">
+         <item>
+          <widget class="QPushButton" name="cancelRequestButton">
+           <property name="text">
+            <string>Cancel request</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_2">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="actionRefresh" />
+    <addaction name="separator" />
+    <addaction name="actionClose" />
+   </widget>
+   <widget class="QMenu" name="menuDelegation">
+    <property name="title">
+     <string>&amp;Delegation</string>
+    </property>
+    <addaction name="actionRequestAccess" />
+    <addaction name="actionManageRequests" />
+    <addaction name="actionMyDelegates" />
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="actionAbout" />
+   </widget>
+   <addaction name="menuFile" />
+   <addaction name="menuDelegation" />
+   <addaction name="menuHelp" />
+  </widget>
+  <widget class="QStatusBar" name="statusbar" />
+  <action name="actionRefresh">
+   <property name="text">
+    <string>&amp;Refresh</string>
+   </property>
+  </action>
+  <action name="actionClose">
+   <property name="text">
+    <string>&amp;Close</string>
+   </property>
+  </action>
+  <action name="actionRequestAccess">
+   <property name="text">
+    <string>Request &amp;access...</string>
+   </property>
+  </action>
+  <action name="actionManageRequests">
+   <property name="text">
+    <string>&amp;Manage requests</string>
+   </property>
+  </action>
+  <action name="actionMyDelegates">
+   <property name="text">
+    <string>My &amp;delegates</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>&amp;About TimeWise</string>
+   </property>
+  </action>
+ </widget>
+ <resources />
+ <connections />
+</ui>

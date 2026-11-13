@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>DelegatedCalendarView</class>
+ <widget class="QMainWindow" name="DelegatedCalendarView">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>470</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Delegated calendar</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="calendarLayout">
+      <item>
+       <widget class="QLabel" name="calendarLabel">
+        <property name="text">
+         <string>Calendar:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="calendarCombo">
+        <item>
+         <property name="text">
+          <string>Ahmed Raza</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Sara Khan</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="weekLabel">
+        <property name="text">
+         <string>Week of 19 Oct 2026</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QLabel" name="accessLabel">
+      <property name="text">
+       <string>You have View Only access. You can see every detail but can't make changes.</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTableWidget" name="weekTable">
+      <property name="editTriggers">
+       <set>QAbstractItemView::NoEditTriggers</set>
+      </property>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>140</number>
+      </attribute>
+      <attribute name="horizontalHeaderHighlightSections">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderStretchLastSection">
+       <bool>true</bool>
+      </attribute>
+      <attribute name="verticalHeaderVisible">
+       <bool>true</bool>
+      </attribute>
+      <row>
+       <property name="text">
+        <string>9:00</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>10:00</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>11:00</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>12:00</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>13:00</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>14:00</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>15:00</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>16:00</string>
+       </property>
+      </row>
+      <column>
+       <property name="text">
+        <string>Mon 19</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Tue 20</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Wed 21</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Thu 22</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Fri 23</string>
+       </property>
+      </column>
+      <item row="0" column="0">
+       <property name="text">
+        <string>Board meeting</string>
+       </property>
+      </item>
+      <item row="2" column="1">
+       <property name="text">
+        <string>Site visit</string>
+       </property>
+      </item>
+      <item row="5" column="2">
+       <property name="text">
+        <string>Prepare slides</string>
+       </property>
+      </item>
+      <item row="7" column="3">
+       <property name="text">
+        <string>Interview</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="buttonLayout">
+      <item>
+       <widget class="QPushButton" name="scheduleTaskButton">
+        <property name="text">
+         <string>Schedule a task</string>
+        </property>
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="addEventButton">
+        <property name="text">
+         <string>Add event</string>
+        </property>
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_2">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="backButton">
+        <property name="text">
+         <string>Back</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="actionRefresh" />
+    <addaction name="separator" />
+    <addaction name="actionClose" />
+   </widget>
+   <widget class="QMenu" name="menuView">
+    <property name="title">
+     <string>&amp;View</string>
+    </property>
+    <addaction name="actionPrevWeek" />
+    <addaction name="actionNextWeek" />
+    <addaction name="separator" />
+    <addaction name="actionToday" />
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="actionAbout" />
+   </widget>
+   <addaction name="menuFile" />
+   <addaction name="menuView" />
+   <addaction name="menuHelp" />
+  </widget>
+  <widget class="QStatusBar" name="statusbar" />
+  <action name="actionRefresh">
+   <property name="text">
+    <string>&amp;Refresh</string>
+   </property>
+  </action>
+  <action name="actionClose">
+   <property name="text">
+    <string>&amp;Close</string>
+   </property>
+  </action>
+  <action name="actionPrevWeek">
+   <property name="text">
+    <string>&amp;Previous week</string>
+   </property>
+  </action>
+  <action name="actionNextWeek">
+   <property name="text">
+    <string>&amp;Next week</string>
+   </property>
+  </action>
+  <action name="actionToday">
+   <property name="text">
+    <string>&amp;Today</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>&amp;About TimeWise</string>
+   </property>
+  </action>
+ </widget>
+ <resources />
+ <connections />
+</ui>

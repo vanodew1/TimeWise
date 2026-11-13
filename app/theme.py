@@ -1,4 +1,4 @@
-"""The TimeWise dark theme (Windows 11 style), shared by the app and the report screenshots."""
+"""The dark Windows 11 look used by every screen, in the app and in the report screenshots."""
 from pathlib import Path
 
 from PyQt6.QtGui import QColor, QFont, QPalette
@@ -36,7 +36,7 @@ QTabBar::tab:selected {{ background: #202020; border-bottom: 2px solid {ACCENT};
 
 
 def apply_theme(app):
-    """Windows-11-style dark theme shared by every screen."""
+    """Applies the dark look to the whole app."""
     app.setStyle(QStyleFactory.create("Fusion"))
     p = QPalette()
     for role, colour in [

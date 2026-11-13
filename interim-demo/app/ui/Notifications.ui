@@ -1,0 +1,277 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>Notifications</class>
+ <widget class="QMainWindow" name="Notifications">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>780</width>
+    <height>320</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Notifications</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="filterLayout">
+      <item>
+       <widget class="QLabel" name="searchLabel">
+        <property name="text">
+         <string>Search:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="searchEdit">
+        <property name="placeholderText">
+         <string>Search notifications</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="unreadCheck">
+        <property name="text">
+         <string>Unread only</string>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTableWidget" name="notificationsTable">
+      <property name="editTriggers">
+       <set>QAbstractItemView::NoEditTriggers</set>
+      </property>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+      <attribute name="horizontalHeaderStretchLastSection">
+       <bool>true</bool>
+      </attribute>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>130</number>
+      </attribute>
+      <row>
+       <property name="text">
+        <string />
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string />
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string />
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string />
+       </property>
+      </row>
+      <column>
+       <property name="text">
+        <string>When</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Read</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Message</string>
+       </property>
+      </column>
+      <item row="0" column="0">
+       <property name="text">
+        <string>19 Oct 4:12 PM</string>
+       </property>
+      </item>
+      <item row="0" column="2">
+       <property name="text">
+        <string>Sara Khan moved block 2 of 'Finish quarterly report'</string>
+       </property>
+      </item>
+      <item row="0" column="1">
+       <property name="text">
+        <string>No</string>
+       </property>
+      </item>
+      <item row="1" column="0">
+       <property name="text">
+        <string>19 Oct 3:50 PM</string>
+       </property>
+      </item>
+      <item row="1" column="2">
+       <property name="text">
+        <string>Sara Khan added 'Book venue' to your calendar</string>
+       </property>
+      </item>
+      <item row="1" column="1">
+       <property name="text">
+        <string>No</string>
+       </property>
+      </item>
+      <item row="2" column="0">
+       <property name="text">
+        <string>18 Oct 9:00 AM</string>
+       </property>
+      </item>
+      <item row="2" column="2">
+       <property name="text">
+        <string>Bilal Ahmed requested View Only access</string>
+       </property>
+      </item>
+      <item row="2" column="1">
+       <property name="text">
+        <string>No</string>
+       </property>
+      </item>
+      <item row="3" column="0">
+       <property name="text">
+        <string>17 Oct 2:30 PM</string>
+       </property>
+      </item>
+      <item row="3" column="2">
+       <property name="text">
+        <string>TimeWise couldn't fit 'Write essay' before its deadline</string>
+       </property>
+      </item>
+      <item row="3" column="1">
+       <property name="text">
+        <string>Yes</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="buttonLayout">
+      <item>
+       <widget class="QPushButton" name="openButton">
+        <property name="text">
+         <string>Open</string>
+        </property>
+        <property name="default">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="markAllButton">
+        <property name="text">
+         <string>Mark all read</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>780</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="actionRefresh" />
+    <addaction name="separator" />
+    <addaction name="actionLogOut" />
+    <addaction name="actionExit" />
+   </widget>
+   <widget class="QMenu" name="menuView">
+    <property name="title">
+     <string>&amp;View</string>
+    </property>
+    <addaction name="actionShowAll" />
+    <addaction name="actionShowUnread" />
+    <addaction name="separator" />
+    <addaction name="actionMarkAllRead" />
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="actionAbout" />
+   </widget>
+   <addaction name="menuFile" />
+   <addaction name="menuView" />
+   <addaction name="menuHelp" />
+  </widget>
+  <widget class="QStatusBar" name="statusbar">
+
+  </widget>
+  <action name="actionRefresh">
+   <property name="text">
+    <string>&amp;Refresh</string>
+   </property>
+  </action>
+  <action name="actionLogOut">
+   <property name="text">
+    <string>Log &amp;out</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>E&amp;xit</string>
+   </property>
+  </action>
+  <action name="actionShowAll">
+   <property name="text">
+    <string>Show &amp;all</string>
+   </property>
+  </action>
+  <action name="actionShowUnread">
+   <property name="text">
+    <string>Show &amp;unread only</string>
+   </property>
+  </action>
+  <action name="actionMarkAllRead">
+   <property name="text">
+    <string>&amp;Mark all read</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>&amp;About TimeWise</string>
+   </property>
+  </action>
+ </widget>
+ <resources />
+ <connections />
+</ui>

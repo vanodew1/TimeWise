@@ -5,6 +5,7 @@ Run: python3 -I erd/verify_erd.py          (exit 0 = everything agrees, 1 = find
 Every element is checked, not a sample: every entity, attribute, relationship and line in
 diagrams/erd.drawio, every table, column and foreign key in prototype/PROTOTYPE_schema.sql,
 every row of the relation list in report.tex, and the transcription of diagrams/schema.png below.
+The SQL Server script (sql/01_create_timewise.sql) must have the same tables, columns, keys and foreign keys.
 The ERD-to-table mapping follows the Elmasri & Navathe rules the course uses.
 """
 import argparse
@@ -149,6 +150,63 @@ def read_sql(path):
     return out
 
 
+def read_sqlserver(path):
+    """The same shape as read_sql, from the SQL Server script (sql/01_create_timewise.sql)."""
+    out = Tables()
+    for name, body in re.findall(r"CREATE TABLE dbo\.(\w+) \((.*?)\n    \);", Path(path).read_text(), re.S):
+        t = out[name] = {"cols": [], "notnull": set(), "pk": set(), "fks": {}, "unique": set(), "types": {}}
+        for line in body.split("\n"):
+            line = line.strip()
+            m = re.match(r"CONSTRAINT \w+ PRIMARY KEY \(([^)]*)\)", line)
+            if m:
+                t["pk"] = {c.strip() for c in m[1].split(",")}
+                t["notnull"] |= t["pk"]
+                continue
+            m = re.match(r"CONSTRAINT \w+ FOREIGN KEY \((\w+)\) REFERENCES dbo\.(\w+)\(", line)
+            if m:
+                t["fks"][m[1]] = m[2]
+                continue
+            m = re.match(r"([a-z_]+)\s+[a-z]+\d*(?:\([^)]*\))?(.*)", line)
+            if m and not line.startswith(("CONSTRAINT", "OR ", "AND ")):
+                col, rest = m[1], m[2]
+                t["cols"].append(col)
+                if "NOT NULL" in rest:
+                    t["notnull"].add(col)
+                if "PRIMARY KEY" in rest:
+                    t["pk"].add(col)
+                if re.search(r"\bUNIQUE\b", rest):
+                    t["unique"].add(col)
+    return out
+
+
+def compare_sqlserver(design, server):
+    """Every table, column, key and foreign key of the design must be in the SQL Server script, and nothing else."""
+    bad = []
+    for name in sorted(set(design) | set(server)):
+        if name not in server:
+            bad.append(f"SQL Server script: table {name} is missing")
+            continue
+        if name not in design:
+            bad.append(f"SQL Server script: table {name} is not in the design")
+            continue
+        d, s = design[name], server[name]
+        for col in d["cols"]:
+            if col not in s["cols"]:
+                bad.append(f"SQL Server script: {name}.{col} is missing")
+        for col in s["cols"]:
+            if col not in d["cols"]:
+                bad.append(f"SQL Server script: {name}.{col} is not in the design")
+        for what in ("pk", "unique"):
+            if d[what] != s[what]:
+                bad.append(f"SQL Server script: {name} {what} is {sorted(s[what])}, the design has {sorted(d[what])}")
+        for col in set(d["cols"]) & set(s["cols"]):
+            if (col in d["notnull"]) != (col in s["notnull"]):
+                bad.append(f"SQL Server script: {name}.{col} NOT NULL differs from the design")
+        if d["fks"] != s["fks"]:
+            bad.append(f"SQL Server script: {name} foreign keys are {s['fks']}, the design has {d['fks']}")
+    return bad
+
+
 def read_drawio(path):
     root = ET.parse(path).getroot()
     model = root.find(".//mxGraphModel")
@@ -227,9 +285,11 @@ def box(cell):
     return [float(g.get(k)) for k in ("x", "y", "width", "height")]
 
 
-def check(drawio, sql_path, report_path, erd_pdf):
+def check(drawio, sql_path, report_path, erd_pdf, sqlserver_path=None):
     bad = []
     sql = read_sql(sql_path)
+    if sqlserver_path is not None:
+        bad += compare_sqlserver(sql, read_sqlserver(sqlserver_path))
     model, shapes, edges = read_drawio(drawio)
     rows, report_text = read_report(report_path)
     ents = {i: s for i, s in shapes.items() if s["kind"] in ("entity", "weak")}
@@ -504,11 +564,12 @@ def main():
     ap.add_argument("--sql", default=HERE / "prototype/PROTOTYPE_schema.sql")
     ap.add_argument("--report", default=HERE / "report.tex")
     ap.add_argument("--erd-pdf", default=HERE / "diagrams/erd.pdf")
+    ap.add_argument("--sqlserver", default=HERE.parent / "sql/01_create_timewise.sql")
     a = ap.parse_args()
-    bad = check(a.drawio, a.sql, a.report, a.erd_pdf)
+    bad = check(a.drawio, a.sql, a.report, a.erd_pdf, a.sqlserver)
     for b in bad:
         print("FAIL", b)
-    print(f"{len(bad)} finding(s)" if bad else "OK: ERD, SQL schema, schema.png and report agree")
+    print(f"{len(bad)} finding(s)" if bad else "OK: ERD, SQL schema, SQL Server script, schema.png and report agree")
     return 1 if bad else 0
 
 

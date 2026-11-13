@@ -27,6 +27,7 @@ class AutoScheduleRule(unittest.TestCase):
 
 
 from PyQt6.QtCore import QDate, QDateTime, QTime  # noqa: E402
+from PyQt6.QtGui import QAction  # noqa: E402
 from PyQt6.QtWidgets import QApplication, QDialogButtonBox  # noqa: E402
 
 import main  # noqa: E402
@@ -207,6 +208,92 @@ class GeneralUser(AppTest):
         settings = visible_dialog("PersonalSettings")
         press(settings, QDialogButtonBox.StandardButton.Save)
         self.assertFalse(settings.isVisible())
+
+
+def menu_action(menu, text):
+    return next(a for a in menu.actions() if a.text().replace("&", "") == text)
+
+
+def admin_menu(window):
+    return next(a.menu() for a in window.menuBar().actions() if a.text().replace("&", "") == "Admin")
+
+
+def open_delegation(dashboard, text):
+    menu_action(dashboard.delegationButton.menu(), text).trigger()
+
+
+class RoleScreens(AppTest):
+    """Aiman's delegation and Admin screens, opened from the Dashboard after log in."""
+
+    def test_every_delegation_item_opens_its_screen_beside_the_dashboard(self):
+        log_in(self.tw, "sara@example.com")
+        dashboard = self.tw.screen
+        for text, screen in main.DELEGATION_ITEMS + main.POWER_USER_ITEMS:
+            with self.subTest(screen=screen):
+                open_delegation(dashboard, text)
+                self.assertTrue(self.tw.role_screens.windows[screen].isVisible())
+                self.assertTrue(dashboard.isVisible())
+
+    def test_notifications_opens_for_a_general_user(self):
+        log_in(self.tw, "ali@example.com")
+        self.tw.screen.notificationsButton.click()
+        self.assertTrue(self.tw.role_screens.windows["Notifications"].isVisible())
+
+    def test_every_admin_item_opens_its_screen(self):
+        log_in(self.tw, "admin@timewise.com")
+        dashboard = self.tw.screen
+        for text, screen in main.ADMIN_ITEMS:
+            with self.subTest(screen=screen):
+                menu_action(admin_menu(dashboard), text).trigger()
+                window = self.tw.role_screens.windows[screen]
+                self.assertTrue(window.isVisible())
+                if hasattr(window, "buttonBox"):
+                    press(window, QDialogButtonBox.StandardButton.Cancel)
+                    self.assertFalse(window.isVisible())
+
+    def test_role_screens_have_no_standalone_launcher_menus(self):
+        log_in(self.tw, "admin@timewise.com")
+        menu_action(admin_menu(self.tw.screen), "Manage users").trigger()
+        users = self.tw.role_screens.windows["AdminUsers"]
+        self.assertNotIn("Screens", menu_titles(users))
+        self.assertNotIn("Demo home", menu_titles(users))
+
+    def test_close_shuts_the_screen_and_leaves_the_dashboard(self):
+        log_in(self.tw, "sara@example.com")
+        dashboard = self.tw.screen
+        open_delegation(dashboard, "Request access")
+        request = self.tw.role_screens.windows["DelegateAccess"]
+        request.actionClose.trigger()
+        self.assertFalse(request.isVisible())
+        self.assertTrue(dashboard.isVisible())
+
+    def test_log_out_from_an_admin_screen_closes_everything(self):
+        log_in(self.tw, "admin@timewise.com")
+        dashboard = self.tw.screen
+        menu_action(admin_menu(dashboard), "Manage users").trigger()
+        users = self.tw.role_screens.windows["AdminUsers"]
+        users.actionLogOut.trigger()
+        self.assertEqual(self.tw.screen.objectName(), "Login")
+        self.assertFalse(users.isVisible())
+        self.assertFalse(dashboard.isVisible())
+        self.assertIsNone(self.tw.role_screens)
+
+    def test_next_user_gets_fresh_role_screens(self):
+        log_in(self.tw, "admin@timewise.com")
+        menu_action(admin_menu(self.tw.screen), "Manage users").trigger()
+        first = self.tw.role_screens
+        self.tw.screen.actionLogOut.trigger()
+        log_in(self.tw, "sara@example.com")
+        self.assertIsNot(self.tw.role_screens, first)
+        self.assertEqual(self.tw.role_screens.windows, {})
+
+    def test_delegated_calendar_add_event_opens_the_event_form(self):
+        log_in(self.tw, "sara@example.com")
+        open_delegation(self.tw.screen, "Delegated calendar")
+        calendar = self.tw.role_screens.windows["DelegatedCalendarView"]
+        calendar.findChild(QAction, "demoEdit").trigger()
+        calendar.addEventButton.click()
+        self.assertIsNotNone(visible_dialog("AddEditEvent"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,288 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>HabitProgress</class>
+ <widget class="QDialog" name="HabitProgress">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>390</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Habit progress for Run</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="infoLabel">
+     <property name="text">
+      <string>Run repeats on Mon, Wed and Fri. Rest days don't break the streak.</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="statsLayout">
+     <item>
+      <widget class="QGroupBox" name="currentStreakGroup">
+       <property name="title">
+        <string>Current streak</string>
+       </property>
+       <layout class="QVBoxLayout" name="currentStreakLayout">
+        <item>
+         <widget class="QLabel" name="currentStreakValue">
+          <property name="text">
+           <string>4</string>
+          </property>
+          <property name="font">
+           <font>
+            <pointsize>18</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="bestStreakGroup">
+       <property name="title">
+        <string>Best streak</string>
+       </property>
+       <layout class="QVBoxLayout" name="bestStreakLayout">
+        <item>
+         <widget class="QLabel" name="bestStreakValue">
+          <property name="text">
+           <string>9</string>
+          </property>
+          <property name="font">
+           <font>
+            <pointsize>18</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="last30Group">
+       <property name="title">
+        <string>Last 30 days</string>
+       </property>
+       <layout class="QVBoxLayout" name="last30Layout">
+        <item>
+         <widget class="QLabel" name="last30Value">
+          <property name="text">
+           <string>83%</string>
+          </property>
+          <property name="font">
+           <font>
+            <pointsize>18</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="historyLabel">
+     <property name="text">
+      <string>History:</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="historyTable">
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+     <property name="selectionBehavior">
+      <enum>QAbstractItemView::SelectRows</enum>
+     </property>
+     <attribute name="horizontalHeaderStretchLastSection">
+      <bool>true</bool>
+     </attribute>
+     <attribute name="verticalHeaderVisible">
+      <bool>false</bool>
+     </attribute>
+     <attribute name="horizontalHeaderDefaultSectionSize">
+      <number>110</number>
+     </attribute>
+     <row>
+      <property name="text">
+       <string />
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string />
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string />
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string />
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string />
+      </property>
+     </row>
+     <column>
+      <property name="text">
+       <string>Date</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Day</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Due?</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Done</string>
+      </property>
+     </column>
+     <item row="0" column="0">
+      <property name="text">
+       <string>16 Oct</string>
+      </property>
+     </item>
+     <item row="0" column="1">
+      <property name="text">
+       <string>Fri</string>
+      </property>
+     </item>
+     <item row="0" column="2">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+     <item row="0" column="3">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+     <item row="1" column="0">
+      <property name="text">
+       <string>15 Oct</string>
+      </property>
+     </item>
+     <item row="1" column="1">
+      <property name="text">
+       <string>Thu</string>
+      </property>
+     </item>
+     <item row="1" column="2">
+      <property name="text">
+       <string>Rest day</string>
+      </property>
+     </item>
+     <item row="1" column="3">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="2" column="0">
+      <property name="text">
+       <string>14 Oct</string>
+      </property>
+     </item>
+     <item row="2" column="1">
+      <property name="text">
+       <string>Wed</string>
+      </property>
+     </item>
+     <item row="2" column="2">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+     <item row="2" column="3">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+     <item row="3" column="0">
+      <property name="text">
+       <string>12 Oct</string>
+      </property>
+     </item>
+     <item row="3" column="1">
+      <property name="text">
+       <string>Mon</string>
+      </property>
+     </item>
+     <item row="3" column="2">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+     <item row="3" column="3">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+     <item row="4" column="0">
+      <property name="text">
+       <string>09 Oct</string>
+      </property>
+     </item>
+     <item row="4" column="1">
+      <property name="text">
+       <string>Fri</string>
+      </property>
+     </item>
+     <item row="4" column="2">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+     <item row="4" column="3">
+      <property name="text">
+       <string>Yes</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Close</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>

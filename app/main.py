@@ -1,9 +1,9 @@
-"""TimeWise, the Interim Demo build: the 24 Qt Designer screens linked into one click-through app.
+"""TimeWise for the interim demo: all 24 screens joined into one app you can click through.
 
-Run from the repo root: python app/main.py
+Run it with: python app/main.py
 
-Log in with ali@example.com (General User), sara@example.com (Power User) or admin@timewise.com
-(Admin), with any password. The screens show sample data and nothing is saved yet.
+Log in as ali@example.com (General User), sara@example.com (Power User) or admin@timewise.com
+(Admin). Any password works. Everything shown is sample data, and nothing gets saved.
 """
 import sys
 from datetime import timedelta
@@ -15,13 +15,14 @@ from PyQt6.QtWidgets import QApplication, QDialog, QLabel, QMenu
 
 sys.path.insert(0, str(Path(__file__).parent))
 import demo  # noqa: E402
+from aiman_screens import AimanScreens  # noqa: E402
 from theme import UI_DIR, apply_theme  # noqa: E402
 
-# Dashboard cell colours from Dashboard.ui: whether a cell is a task, a habit check-in or an event.
+# The Dashboard colours each cell by what it holds: a task, a habit or an event.
 TASK_COLOUR, HABIT_COLOUR = QColor(69, 56, 94), QColor(47, 74, 54)
 
-# Power User and Admin screens: each entry is (menu text, screen). They show "isn't built yet"
-# until their screen is wired up in open_role_screen.
+# Menu items for the Power User and Admin screens, as (menu text, screen name).
+# Aiman's code (aiman_screens.py) opens the screens. These lists decide who sees which item.
 DELEGATION_ITEMS = [("Request access", "DelegateAccess"), ("Manage requests", "ManageRequests"),
                     ("My delegates", "MyDelegates")]
 POWER_USER_ITEMS = [("Delegated calendar", "DelegatedCalendarView")]
@@ -32,25 +33,26 @@ ADMIN_ITEMS = [("Manage users", "AdminUsers"), ("Create Admin", "AdminCreateAdmi
 def load(name, parent=None):
     widget = uic.loadUi(str(UI_DIR / f"{name}.ui"))
     if parent is not None:
-        widget.setParent(parent, widget.windowFlags())  # keeps it a separate window, centred on its parent
+        widget.setParent(parent, widget.windowFlags())  # its own window, centred over the one that opened it
     return widget
 
 
 def add_message_label(dlg, text=""):
-    """A line above the dialog's buttons for telling the user what went wrong or what to do next."""
+    """Adds a line of text above the buttons, for telling the user what went wrong or what to do next."""
     dlg.messageLabel = QLabel(text)
     dlg.messageLabel.setWordWrap(True)
     dlg.layout().insertWidget(dlg.layout().indexOf(dlg.buttonBox), dlg.messageLabel)
 
 
 class TimeWise:
-    """Opens the screens and moves between them. `screen` is the window the user is on now."""
+    """Opens the screens and moves between them. `screen` is the window the user is looking at."""
 
     def __init__(self):
         self.accounts = list(demo.ACCOUNTS)
         self.user = None
-        self.screen = None   # Log in, or the user's main window (Dashboard or Habits)
-        self.windows = []    # every main window open for the logged-in user
+        self.screen = None   # the login window, or the Dashboard or Habits
+        self.windows = []    # every big window the user has open
+        self.role_screens = None  # Aiman's screens, made fresh at each login
 
     def start(self):
         self.show_login()
@@ -63,10 +65,10 @@ class TimeWise:
                 w.close()
         self.windows, self.screen = [], None
 
-    # ----- shared helpers
+    # ----- helpers used everywhere
 
     def open_dialog(self, name, parent, on_ok=None):
-        """Opens a dialog over `parent`. Cancel or Close shuts it; OK or Save runs `on_ok` (default: shut it)."""
+        """Opens a pop-up over `parent`. Cancel or Close shuts it. OK or Save runs `on_ok`, or just shuts it."""
         dlg = load(name, parent)
         dlg.buttonBox.rejected.connect(dlg.close)
         dlg.buttonBox.accepted.connect(lambda: on_ok(dlg) if on_ok else dlg.close())
@@ -75,8 +77,8 @@ class TimeWise:
 
     @staticmethod
     def not_built(window, what):
-        """Buttons with no screen behind them say so in the status bar of the window they sit in, and change no data."""
-        while not hasattr(window, "statusBar"):  # a dialog: use the main window it opened over
+        """For buttons that do nothing yet: shows "isn't built yet" at the bottom of their window."""
+        while not hasattr(window, "statusBar"):  # a pop-up has no bottom bar, so use the window behind it
             window = window.parentWidget()
         window.statusBar().showMessage(f"{what} isn't built yet.", 5000)
 
@@ -104,6 +106,7 @@ class TimeWise:
             dlg.messageLabel.setText("No account uses that email.")
             return
         self.user = account
+        self.role_screens = AimanScreens(host=self)
         dlg.close()
         self.show_dashboard()
 
@@ -151,6 +154,7 @@ class TimeWise:
 
     def log_out(self):
         self.user = None
+        self.role_screens = None
         self.show_login()
 
     def add_window(self, window):
@@ -179,22 +183,21 @@ class TimeWise:
         self.add_window(w)
 
     def add_role_menus(self, w):
-        """Delegation is a drop-down for everyone, with the Delegated calendar for Power Users. Admins get an Admin menu."""
+        """Everyone gets the Delegation menu. Power Users also get the Delegated calendar. Admins also get an Admin menu."""
         delegation = QMenu(w)
         items = DELEGATION_ITEMS + (POWER_USER_ITEMS if self.user.is_power_user else [])
         for text, screen in items:
-            delegation.addAction(text).triggered.connect(lambda _=False, s=screen, t=text: self.open_role_screen(w, s, t))
+            delegation.addAction(text).triggered.connect(lambda _=False, s=screen: self.open_role_screen(w, s))
         w.delegationButton.setMenu(delegation)
-        w.notificationsButton.clicked.connect(lambda: self.open_role_screen(w, "Notifications", "Notifications"))
+        w.notificationsButton.clicked.connect(lambda: self.open_role_screen(w, "Notifications"))
         if self.user.role == demo.ADMIN:
             admin = QMenu("&Admin", w)
             for text, screen in ADMIN_ITEMS:
-                admin.addAction(text).triggered.connect(lambda _=False, s=screen, t=text: self.open_role_screen(w, s, t))
+                admin.addAction(text).triggered.connect(lambda _=False, s=screen: self.open_role_screen(w, s))
             w.menuBar().insertMenu(w.menuHelp.menuAction(), admin)
 
-    def open_role_screen(self, window, screen, text):
-        # Power User and Admin screens plug in here, one branch per screen name.
-        self.not_built(window, text)
+    def open_role_screen(self, window, screen):
+        return self.role_screens.open_screen(screen, parent=window)
 
     def open_event(self, parent):
         dlg = self.open_dialog("AddEditEvent", parent)
@@ -213,7 +216,7 @@ class TimeWise:
             task_dlg.close()
             self.open_scheduling_result(parent)
         else:
-            task_dlg.hide()  # kept, so "Change the deadline" goes back to what the user typed
+            task_dlg.hide()  # hidden, not closed, so "Change the deadline" brings back what the user typed
             self.open_no_room(parent, task_dlg)
 
     def open_scheduling_result(self, parent):
