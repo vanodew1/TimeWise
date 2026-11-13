@@ -275,7 +275,7 @@
        <item>
         <widget class="QPushButton" name="addButton">
          <property name="text">
-          <string>Add</string>
+          <string>Add Category</string>
          </property>
          <property name="default">
           <bool>true</bool>
