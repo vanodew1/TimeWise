@@ -1,14 +1,14 @@
 # Builds ERD_Group_6.pdf. Screens need PyQt6: `uv venv .venv && uv pip install --python .venv/bin/python PyQt6`.
 PY ?= .venv/bin/python
 OUT = ERD_Group_6.pdf
-UI = $(wildcard ../app/ui/*.ui) ../app/theme.py
+SCREEN_SOURCES = $(wildcard ../app/ui/*.ui) ../app/theme.py
 
 $(OUT): report.tex diagrams/erd.pdf diagrams/schema.png screens/png/Login.png
 	pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null
 	pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null
 	cp report.pdf $(OUT)
 
-screens/png/Login.png: screens/render_screens.py $(UI)
+screens/png/Login.png: screens/render_screens.py $(SCREEN_SOURCES)
 	QT_QPA_PLATFORM=offscreen $(PY) screens/render_screens.py
 
 # The relation schema diagram is drawn from the SQL, so it always matches it.

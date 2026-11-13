@@ -94,7 +94,7 @@ class LogIn(AppTest):
         self.assertEqual(self.tw.screen.messageLabel.text(), "No account uses that email.")
 
 
-def open_dialog(name):
+def visible_dialog(name):
     """The visible dialog called `name`, or None."""
     found = [w for w in QApplication.allWidgets() if w.objectName() == name and w.isVisible()]
     return found[-1] if found else None
@@ -115,6 +115,24 @@ class Accounts(AppTest):
         self.assertEqual(self.tw.screen.welcomeLabel.text(), "Welcome back, Zara")
         self.assertNotIn("Admin", menu_titles(self.tw.screen))
         self.assertNotIn("Delegated calendar", delegation_items(self.tw.screen))
+
+    def test_register_needs_a_name_and_an_unused_email(self):
+        self.tw.screen.linksLabel.linkActivated.emit("register")
+        register = self.tw.screen
+        register.fullNameEdit.setText("  ")
+        press(register)
+        self.assertIs(self.tw.screen, register)
+        self.assertEqual(register.messageLabel.text(), "Enter your full name and email.")
+        register.fullNameEdit.setText("Ali Again")
+        register.emailEdit.setText("ALI@example.com")
+        press(register)
+        self.assertIs(self.tw.screen, register)
+        self.assertEqual(register.messageLabel.text(), "That email already has an account.")
+
+    def test_register_links_back_to_log_in(self):
+        self.tw.screen.linksLabel.linkActivated.emit("register")
+        self.tw.screen.loginLinkLabel.linkActivated.emit("login")
+        self.assertEqual(self.tw.screen.objectName(), "Login")
 
     def test_forgot_password_returns_to_log_in(self):
         self.tw.screen.linksLabel.linkActivated.emit("reset")
@@ -142,26 +160,26 @@ class GeneralUser(AppTest):
 
     def test_auto_schedule_shows_the_result_when_the_task_fits(self):
         self.dashboard.addTaskButton.click()
-        open_dialog("AddTask").autoScheduleButton.click()  # 4 h, due Tue 20 Oct 6 PM
-        self.assertIsNotNone(open_dialog("SchedulingResult"))
-        self.assertIsNone(open_dialog("AddTask"))
+        visible_dialog("AddTask").autoScheduleButton.click()  # 4 h, due Tue 20 Oct 6 PM
+        self.assertIsNotNone(visible_dialog("SchedulingResult"))
+        self.assertIsNone(visible_dialog("AddTask"))
 
     def test_auto_schedule_shows_no_room_when_the_task_is_too_long(self):
         self.dashboard.actionNewTask.trigger()
-        add_task = open_dialog("AddTask")
+        add_task = visible_dialog("AddTask")
         add_task.deadlineEdit.setDateTime(QDateTime(QDate(2026, 10, 19), QTime(11, 0)))  # 2 h away, task needs 4 h
         add_task.autoScheduleButton.click()
-        no_room = open_dialog("SchedulingNoRoom")
+        no_room = visible_dialog("SchedulingNoRoom")
         self.assertIsNotNone(no_room)
         no_room.changeDeadlineRadio.setChecked(True)
         press(no_room)
-        self.assertIsNotNone(open_dialog("AddTask"))
+        self.assertIs(visible_dialog("AddTask"), add_task)  # the same form, so what the user typed is kept
 
     def test_double_clicking_a_calendar_item_opens_its_screen(self):
         for (row, col), screen in {(1, 1): "TaskDetails", (0, 0): "HabitProgress", (2, 0): "AddEditEvent"}.items():
             with self.subTest(screen):
                 self.dashboard.weekTable.cellDoubleClicked.emit(row, col)
-                dlg = open_dialog(screen)
+                dlg = visible_dialog(screen)
                 self.assertIsNotNone(dlg)
                 dlg.close()
 
@@ -169,17 +187,24 @@ class GeneralUser(AppTest):
         self.dashboard.todayButton.click()
         self.assertEqual(self.dashboard.statusBar().currentMessage(), "Today isn't built yet.")
 
+    def test_the_status_line_shows_in_the_window_that_was_clicked(self):
+        self.dashboard.habitsButton.click()
+        habits = self.tw.screen
+        self.dashboard.todayButton.click()
+        self.assertEqual(self.dashboard.statusBar().currentMessage(), "Today isn't built yet.")
+        self.assertEqual(habits.statusBar().currentMessage(), "")
+
     def test_habits_opens_create_habit_and_progress(self):
         self.dashboard.habitsButton.click()
         habits = self.tw.screen
         habits.addButton.click()
-        self.assertIsNotNone(open_dialog("CreateHabit"))
+        self.assertIsNotNone(visible_dialog("CreateHabit"))
         habits.progressButton.click()
-        self.assertIsNotNone(open_dialog("HabitProgress"))
+        self.assertIsNotNone(visible_dialog("HabitProgress"))
 
     def test_settings_saves_and_closes(self):
         self.dashboard.settingsButton.click()
-        settings = open_dialog("PersonalSettings")
+        settings = visible_dialog("PersonalSettings")
         press(settings, QDialogButtonBox.StandardButton.Save)
         self.assertFalse(settings.isVisible())
 

@@ -14,20 +14,27 @@ def fits_before_deadline(duration, now, deadline):
 
 
 class Account:
-    def __init__(self, name, email, role):
-        self.name, self.email, self.role = name, email, role
+    """A user. `role` is what the account stores: General or Admin. Being a Power User is never stored:
+    it follows from having at least one approved Delegation (`approved_by` lists those calendar owners)."""
+
+    def __init__(self, name, email, role, approved_by=()):
+        self.name, self.email, self.role, self.approved_by = name, email, role, tuple(approved_by)
 
     @property
     def first_name(self):
         return self.name.split()[0]
 
+    @property
+    def is_power_user(self):
+        return bool(self.approved_by)
 
-GENERAL, POWER, ADMIN = "General User", "Power User", "Admin"
 
-# Any password works in the demo. Sara is a Power User because Ahmed Raza approved her request.
+GENERAL, ADMIN = "General", "Admin"
+
+# Any password works in the demo.
 ACCOUNTS = [
     Account("Ali Raza", "ali@example.com", GENERAL),
-    Account("Sara Khan", "sara@example.com", POWER),
+    Account("Sara Khan", "sara@example.com", GENERAL, approved_by=["Ahmed Raza"]),
     Account("Hina Siddiqui", "admin@timewise.com", ADMIN),
 ]
 
