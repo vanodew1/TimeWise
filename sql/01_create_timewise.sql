@@ -302,15 +302,15 @@ BEGIN TRY
     END;');
 
     COMMIT TRANSACTION;
-    PRINT 'TimeWise created: 18 empty tables, 4 views and 2 triggers. Run 02_verify_timewise.sql next.';
+    PRINT 'TimeWise created: 18 empty tables, 4 views and 2 triggers. Run 03_sample_data.sql next.';
 END TRY
 BEGIN CATCH
     IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
     THROW;
 END CATCH;
 
--- Left for the final submission: logins and permissions, repeating events, the
--- starting rows (weekdays, default settings) and scheduling. No sample data is added.
+-- The starting rows (weekdays, default settings, categories) and the sample data are in
+-- 03_sample_data.sql. Run it next.
 -- Deleting a calendar item also deletes its Event/Task row and time blocks, and
 -- removes it from notifications. Users, access requests and categories are never
 -- deleted, only marked Deleted, Revoked or hidden, so their history stays.
