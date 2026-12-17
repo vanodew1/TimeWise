@@ -71,7 +71,7 @@ IF EXISTS (SELECT 1 FROM sys.columns
               OR (object_id = OBJECT_ID(N'dbo.Task') AND name = 'status')
               OR (object_id = OBJECT_ID(N'dbo.Habit') AND name = 'frequency')
               OR (object_id = OBJECT_ID(N'dbo.Notification') AND name = 'message'))
-    THROW 50016, 'A column removed for 3NF is still there. This is the old schema; see AIMAN_DEMO_GUIDE.md.', 1;
+    THROW 50016, 'A column removed for 3NF is still there. This is the old schema: drop TimeWise and run 01_create_timewise.sql again.', 1;
 IF EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = 'CK_AppUser_Role'
            AND definition LIKE '%Power%')
     THROW 50017, 'AppUser.role still allows Power. A Power User comes from vw_PowerUser.', 1;
