@@ -50,7 +50,7 @@ Every sample user's password is `TimeWise1!`.
 - Module 1, Accounts (`app/accounts.py`): register, verify email with a 6-digit code, log in, reset a password, and personal settings (working hours, buffer, days off). Passwords are stored as salted PBKDF2-SHA256 hashes. TimeWise sends no email, so codes are shown on screen.
 - Module 2, Events and Tasks (`app/items.py`): the Dashboard week read from `vw_CalendarBlocks`, add/edit/delete events (one-off, daily or weekly series), clash warnings, overloaded days, task details, marking and splitting time blocks.
 - Module 3, Auto-scheduling (`app/scheduler.py`, `items.book_task`): finds the earliest free gap before the deadline inside working hours, splitting into blocks of 30 minutes or more if needed. Confirming runs one transaction over CalendarItem, Task and TimeBlock. A clash or a block past the deadline rolls the whole transaction back.
-- Modules 4 to 6, Habits, Delegation and Admin (Aiman): `app/aiman_screens.py`. `python aiman_demo.py` opens those ten screens on their own, without logging in.
+- Modules 4 to 6, Habits, Delegation and Admin (Aiman): `app/aiman_screens.py`. `python aiman_demo.py` opens those ten screens on their own, without logging in. See [AIMAN_DEMO_GUIDE.md](AIMAN_DEMO_GUIDE.md) for her handoff notes and the 3NF changes to the SQL.
 
 ## Folders
 
