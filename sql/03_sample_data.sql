@@ -18,6 +18,7 @@ IF EXISTS (SELECT 1 FROM dbo.AppUser)
 
 -- Monday of this week, whatever the server's first day of the week is.
 DECLARE @mon date = DATEADD(day, -((DATEPART(weekday, GETDATE()) + @@DATEFIRST - 2) % 7), CAST(GETDATE() AS date));
+DECLARE @today date = CAST(GETDATE() AS date);
 -- The same password for every sample user: TimeWise1!  (PBKDF2-SHA256, made by app/accounts.py)
 DECLARE @pw varchar(255) = 'pbkdf2_sha256$120000$7e1bbb5ad037539da277668b650b8e67$053a0ab4832177d54022006f09edf1b426de7b85a3ba95c73a4580b20a37b8a0';
 
@@ -142,10 +143,23 @@ BEGIN TRY
     INSERT dbo.HabitDay (habit_id, day_id) VALUES
         (1,1),(1,3),(1,5),(2,1),(2,2),(2,3),(2,4),(2,5),(2,6),(2,7),
         (3,1),(3,2),(3,3),(3,4),(3,5),(3,6),(3,7),(4,1),(4,2),(4,3),(4,4),(4,5),(5,6);
+    -- Habit logs, counted back from today so the streaks are alive whenever this script is run.
+    -- Each habit is logged on the days it is due between from_day and to_day (days from today),
+    -- except for an optional gap that breaks the streak. Weekdays: 1 = Monday ... 7 = Sunday.
+    --   Morning run (Mon/Wed/Fri): three weeks, with a missed stretch 9 to 11 days ago.
+    --   Read (daily): the last six days including today. Drink water (daily): the last two days.
+    --   Meditate (Mon to Fri): the last six days, not yet today. Practice Urdu is inactive.
+    WITH n AS (SELECT number AS k FROM master.dbo.spt_values WHERE type = 'P' AND number <= 40),
+         habit_range AS (SELECT * FROM (VALUES (1,-20,0,-11,-9),(2,-5,0,1,0),(3,-2,-1,1,0),(4,-6,-1,1,0),(5,-20,-8,1,0))
+                         AS v(habit_id, from_day, to_day, gap_from, gap_to)),
+         due_days AS (SELECT r.habit_id, r.from_day + n.k AS day_offset, DATEADD(day, r.from_day + n.k, @today) AS dt,
+                             r.gap_from, r.gap_to
+                      FROM habit_range AS r JOIN n ON n.k <= r.to_day - r.from_day)
     INSERT dbo.HabitLog (habit_id, log_date)
-    SELECT habit_id, DATEADD(day, d, @mon)
-    FROM (VALUES (1,-7),(1,-5),(1,-3),(1,0),(2,-4),(2,-3),(2,-2),(2,-1),(2,0),
-                 (3,-2),(3,-1),(4,-3),(4,-2),(4,0),(5,-9)) AS v(habit_id, d);
+    SELECT due_days.habit_id, due_days.dt
+    FROM due_days JOIN dbo.HabitDay AS hd ON hd.habit_id = due_days.habit_id
+         AND hd.day_id = ((DATEPART(weekday, due_days.dt) + @@DATEFIRST - 2) % 7) + 1
+    WHERE due_days.day_offset NOT BETWEEN due_days.gap_from AND due_days.gap_to;
 
     -- Delegations (Module 5): Sara manages Ahmed's calendar, so she is a Power User.
     SET IDENTITY_INSERT dbo.Delegation ON;
@@ -158,10 +172,17 @@ BEGIN TRY
         (6,3,2,'View','Pending', N'So I can see when you are free.',DATEADD(hour,-5,SYSUTCDATETIME()),NULL,NULL);
     SET IDENTITY_INSERT dbo.Delegation OFF;
 
-    INSERT dbo.Notification (recipient_id, type, item_id, delegation_id, is_read) VALUES
-        (4,'RequestReceived',NULL,1,1),(3,'RequestApproved',NULL,1,1),(4,'ItemAdded',112,1,0),
-        (4,'ItemChanged',206,1,0),(4,'RequestReceived',NULL,2,0),(2,'RequestDenied',NULL,3,1),
-        (8,'AccessRevoked',NULL,5,1),(3,'RequestReceived',NULL,6,0),(2,'TaskUnscheduled',203,NULL,0);
+    -- Each notification has its own time, counted back from now, so they read like a real week.
+    INSERT dbo.Notification (recipient_id, type, item_id, delegation_id, is_read, created_at) VALUES
+        (4,'RequestReceived',NULL,1,1,DATEADD(day,-20,SYSUTCDATETIME())),
+        (3,'RequestApproved',NULL,1,1,DATEADD(day,-19,SYSUTCDATETIME())),
+        (4,'ItemAdded',112,1,0,DATEADD(hour,-52,SYSUTCDATETIME())),
+        (4,'ItemChanged',206,1,0,DATEADD(hour,-27,SYSUTCDATETIME())),
+        (4,'RequestReceived',NULL,2,0,DATEADD(hour,-24,SYSUTCDATETIME())),
+        (5,'RequestDenied',NULL,3,1,DATEADD(day,-9,SYSUTCDATETIME())),
+        (8,'AccessRevoked',NULL,5,1,DATEADD(day,-5,SYSUTCDATETIME())),
+        (3,'RequestReceived',NULL,6,0,DATEADD(hour,-5,SYSUTCDATETIME())),
+        (2,'TaskUnscheduled',203,NULL,0,DATEADD(hour,-2,SYSUTCDATETIME()));
 
     COMMIT TRANSACTION;
     PRINT 'Sample data loaded. Every sample password is TimeWise1!';

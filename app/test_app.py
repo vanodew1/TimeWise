@@ -379,7 +379,7 @@ class RoleScreens(AppTest):
         log_in(self.tw, "sara@example.com")
         open_delegation(self.tw.screen, "Delegated calendar")
         calendar = self.tw.role_screens.windows["DelegatedCalendarView"]
-        calendar.findChild(QAction, "demoEdit").trigger()
+        self.assertTrue(calendar.addEventButton.isEnabled())  # Sara has approved Edit access to Ahmed's calendar
         calendar.addEventButton.click()
         self.assertIsNotNone(visible_dialog("AddEditEvent"))
 

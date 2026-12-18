@@ -20,6 +20,8 @@ from PyQt6.QtWidgets import (
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import admin_screens  # noqa: E402
+import delegation_screens  # noqa: E402
 from theme import UI_DIR, apply_theme  # noqa: E402
 
 
@@ -97,7 +99,7 @@ class AimanScreens(QObject):
             self.home.show()
             self.home.raise_()
 
-    def open_screen(self, name, parent=None):
+    def open_screen(self, name, parent=None, context=None):
         """Opens one of the ten screens. A pop-up opens over `parent`, or else over the screen in front."""
         if name not in {**POWER_SCREENS, **ADMIN_SCREENS}:
             raise ValueError('Unknown Aiman screen: ' + name)
@@ -108,6 +110,11 @@ class AimanScreens(QObject):
             self._wire(window, name)
             if self.host is not None and isinstance(window, QMainWindow):
                 self.host.windows.append(window)  # so Log out and Exit close this one too
+        if context is not None:
+            window.context = context  # what the screen is about, such as whose calendar to schedule on
+        reload = getattr(window, 'reload', None)
+        if reload is not None:
+            reload()  # screens wired to the database read their data again each time they open
         if isinstance(window, QDialog):
             # Open the pop-up over the window in front, and leave that window showing.
             owner = parent or self.current_main or self.home or self.host.screen
@@ -146,9 +153,14 @@ class AimanScreens(QObject):
         self._connect(window, control, lambda: self.open_screen(target))
 
     def _wire(self, window, name):
-        window.setWindowTitle(window.windowTitle() + ' - UI mockup')
+        # Inside the main app every screen reads and saves through SQL (admin_screens.py and
+        # delegation_screens.py). On their own, with no host, they stay the interim mockups.
+        real = self.host is not None
+        if not real:
+            window.setWindowTitle(window.windowTitle() + ' - UI mockup')
         if isinstance(window, QMainWindow) and self.host is not None:
-            window.statusBar().showMessage('UI mockup | Sample content | No database connection')
+            if not real:
+                window.statusBar().showMessage('UI mockup | Sample content | No database connection')
         elif isinstance(window, QMainWindow):
             window.installEventFilter(self)
             window.statusBar().showMessage('UI mockup | Sample content | No database connection')
@@ -176,7 +188,8 @@ class AimanScreens(QObject):
             'scheduleTaskButton': 'DelegatedScheduling',
         }
         for control, destination in routes.items():
-            self._route(window, control, destination)
+            if not (real and control == 'scheduleTaskButton'):  # the real calendar opens it for the chosen owner
+                self._route(window, control, destination)
         if self.host is None:
             for control in ('actionClose', 'actionLogOut', 'backButton'):
                 self._connect(window, control, self.show_home)
@@ -186,6 +199,12 @@ class AimanScreens(QObject):
                 self._connect(window, control, window.close)
             self._connect(window, 'actionLogOut', self.host.log_out)
             self._connect(window, 'actionExit', self.host.close_all)
+        if real:
+            if name in ADMIN_SCREENS:
+                admin_screens.wire(self, window, name)
+            else:
+                delegation_screens.wire(self, window, name)
+            return
         self._connect(window, 'actionAbout', lambda: self._notice(window,
                       'TimeWise manages events, tasks, habits, and delegated calendars.'))
 

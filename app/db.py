@@ -94,6 +94,15 @@ FRIENDLY = {
     "CK_TimeBlock_SameDay": "A time block must start and end on the same day.",
     "CK_Task_Duration": "A task needs a duration of more than 0 minutes.",
     "CK_Task_Priority": "Choose Low, Medium or High priority.",
+    "CK_Habit_Target": "The target must be more than 0.",
+    "CK_Habit_Duration": "The habit's duration must be more than 0 minutes.",
+    "CK_Habit_TimePair": "Give the habit both a start time and a duration, or neither.",
+    "CK_Habit_TargetPair": "Give the target both an amount and a unit, or leave both blank.",
+    "PK_HabitLog": "That habit is already logged for that day.",
+    "UQ_Category_Name": "A category with that name already exists.",
+    "CK_Category_Color": "Choose a valid colour for the category.",
+    "CK_SystemSettings_WorkHours": "Work start must be before work end.",
+    "CK_SystemSettings_Buffer": "The buffer must be between 0 and 120 minutes.",
 }
 
 

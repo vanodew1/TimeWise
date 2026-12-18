@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (QApplication, QDateTimeEdit, QDialog, QDialogButton
 sys.path.insert(0, str(Path(__file__).parent))
 import accounts  # noqa: E402
 import db  # noqa: E402
+import habits_screens  # noqa: E402
 import items  # noqa: E402
 from accounts import AccountError  # noqa: E402
 from aiman_screens import AimanScreens  # noqa: E402
@@ -811,23 +812,18 @@ class TimeWise:
         dlg.open()
         return dlg
 
-    # ----- Module 4 (Aiman): Habits. Still the interim mock-up until her module lands.
+    # ----- Module 4, Habits (habits.py and habits_screens.py)
 
     def show_habits(self):
         existing = next((w for w in self.windows if w.objectName() == "Habits"), None)
         if existing is not None:
+            existing.reload()
             existing.raise_()
             existing.activateWindow()
             self.screen = existing
             return
         w = load("Habits")
-        for trigger in (w.addButton.clicked, w.actionAddHabit.triggered):
-            trigger.connect(lambda: self.open_dialog("CreateHabit", w))
-        for trigger in (w.progressButton.clicked, w.actionViewProgress.triggered):
-            trigger.connect(lambda: self.open_dialog("HabitProgress", w))
-        self.wire_not_built(w, w.doneButton, w.yesterdayButton, w.undoButton, w.actionMarkDone,
-                            w.actionLogYesterday, w.actionUndo, w.actionRefresh, w.actionAbout)
-        w.showCombo.activated.connect(lambda _: self.not_built(w, "Filtering habits"))
+        habits_screens.wire(self, w)
         self.add_window(w)
 
 

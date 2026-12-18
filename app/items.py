@@ -40,6 +40,28 @@ def check_can_edit(conn, user, owner_id):
         raise ItemError("You don't have permission to change this calendar.")
 
 
+def lock_delegation(cur, user, owner_id):
+    """Inside a transaction: re-checks, with the Delegation row locked, that this Delegate still has
+    approved Edit access, and returns its delegation_id. Returns None when the user is the owner.
+    If the access ended in the meantime, the transaction stops here and nothing is saved."""
+    if user.user_id == owner_id:
+        return None
+    delegation_id = cur.execute("""SELECT delegation_id FROM dbo.Delegation WITH (UPDLOCK, HOLDLOCK)
+                                   WHERE owner_id = ? AND delegate_id = ? AND status = 'Approved'
+                                   AND permission = 'Edit'""", owner_id, user.user_id).fetchval()
+    if delegation_id is None:
+        raise ItemError("Your Edit access to this calendar has ended. Nothing was saved.")
+    return delegation_id
+
+
+def notify_owner(cur, delegation_id, owner_id, kind, item_id):
+    """Tells the owner about a change their Delegate made. Part of the same transaction as the change,
+    so the owner is never told about something that was rolled back. The text is made from these ids."""
+    if delegation_id is not None:
+        cur.execute("""INSERT INTO dbo.Notification (recipient_id, type, item_id, delegation_id)
+                       VALUES (?, ?, ?, ?)""", owner_id, kind, item_id, delegation_id)
+
+
 def owner_of(conn, item_id):
     row = db.one(conn, "SELECT owner_id FROM dbo.CalendarItem WHERE item_id = ?", item_id)
     if row is None:
@@ -162,8 +184,11 @@ def add_event(conn, user, owner_id, title, day, start, end, location="", categor
     check_event(title, start, end)
     try:
         with db.transaction(conn) as cur:
+            did = lock_delegation(cur, user, owner_id)
             if not repeat_days:
-                return insert_event(cur, user, owner_id, title, day, start, end, location, category_id)
+                item = insert_event(cur, user, owner_id, title, day, start, end, location, category_id)
+                notify_owner(cur, did, owner_id, "ItemAdded", item)
+                return item
             if until is None or until < day:
                 raise ItemError("Choose an end date on or after the event's date.")
             if (until - day).days > MAX_REPEAT_DAYS:
@@ -181,6 +206,7 @@ def add_event(conn, user, owner_id, title, day, start, end, location="", categor
                     first = first or item
             if first is None:
                 raise ItemError("None of the chosen weekdays falls between the date and the end date.")
+            notify_owner(cur, did, owner_id, "ItemAdded", first)
             return first
     except pyodbc.Error as e:
         raise ItemError(db.friendly(e)) from e
@@ -204,6 +230,7 @@ def update_event(conn, user, item_id, title, day, start, end, location="", categ
     check_event(title, start, end)
     try:
         with db.transaction(conn) as cur:
+            did = lock_delegation(cur, user, owner_id)
             series_id = cur.execute("SELECT series_id FROM dbo.Event WHERE item_id = ?", item_id).fetchval()
             targets = series_items_from(cur, item_id) if future and series_id else [item_id]
             for target in targets:
@@ -221,6 +248,7 @@ def update_event(conn, user, item_id, title, day, start, end, location="", categ
             elif series_id:
                 cur.execute("UPDATE dbo.EventSeries SET start_time = ?, end_time = ? WHERE series_id = ?",
                             start, end, series_id)
+            notify_owner(cur, did, owner_id, "ItemChanged", item_id)
     except pyodbc.Error as e:
         raise ItemError(db.friendly(e)) from e
 
@@ -232,6 +260,8 @@ def delete_item(conn, user, item_id, future=False):
     owner_id = owner_of(conn, item_id)
     check_can_edit(conn, user, owner_id)
     with db.transaction(conn) as cur:
+        did = lock_delegation(cur, user, owner_id)
+        notify_owner(cur, did, owner_id, "ItemDeleted", item_id)  # its item_id is cleared when the item goes
         series_id = cur.execute("SELECT series_id FROM dbo.Event WHERE item_id = ?", item_id).fetchval()
         targets = series_items_from(cur, item_id) if future and series_id else [item_id]
         if future and series_id:
@@ -249,9 +279,28 @@ def delete_item(conn, user, item_id, future=False):
 
 # ----- Tasks
 
-def busy_blocks(conn, owner_id, ignore_item=None):
-    """Every booked (start, end) on the owner's calendar, leaving out one item's unfinished blocks."""
-    return [(r.start_at, r.end_at) for r in db.rows(conn, """
+def habit_blocks(conn, owner_id, until):
+    """The times the owner's active habits that have a set time take up, from today to `until`, as (start, end).
+    A habit repeats on the weekdays in HabitDay, so each day it is due gets one block."""
+    rows = db.rows(conn, """SELECT h.start_time, h.duration_minutes, d.day_id
+                            FROM dbo.Habit AS h JOIN dbo.HabitDay AS d ON d.habit_id = h.habit_id
+                            WHERE h.owner_id = ? AND h.is_active = 1 AND h.start_time IS NOT NULL""", owner_id)
+    blocks, last = [], min(until.date(), date.today() + timedelta(days=MAX_REPEAT_DAYS))
+    day = date.today()
+    while day <= last:
+        for r in rows:
+            if r.day_id == day.isoweekday():
+                start = datetime.combine(day, r.start_time)
+                blocks.append((start, start + timedelta(minutes=r.duration_minutes)))
+        day += timedelta(days=1)
+    return blocks
+
+
+def busy_blocks(conn, owner_id, ignore_item=None, until=None):
+    """Every booked (start, end) on the owner's calendar, leaving out one item's unfinished blocks.
+    With `until`, the owner's timed habits are included too, so a task is never booked over one."""
+    habits = habit_blocks(conn, owner_id, until) if until else []
+    return habits + [(r.start_at, r.end_at) for r in db.rows(conn, """
         SELECT tb.start_at, tb.end_at FROM dbo.TimeBlock AS tb
         JOIN dbo.CalendarItem AS ci ON ci.item_id = tb.item_id
         WHERE ci.owner_id = ? AND (tb.item_id <> ? OR tb.is_completed = 1)""", owner_id, ignore_item or 0)]
@@ -285,7 +334,7 @@ def plan_task(conn, owner_id, deadline, duration_minutes, allow_split, start=Non
         raise ItemError("The finished time blocks already cover this task's duration. Nothing is left to book.")
     rules = accounts.work_rules(conn, owner_id)
     return find_blocks(now=start or now(), deadline=deadline, duration_minutes=left,
-                       busy=busy_blocks(conn, owner_id, item_id),
+                       busy=busy_blocks(conn, owner_id, item_id, until=deadline),
                        work_hours=(rules.work_start, rules.work_end), days_off=rules.days_off,
                        buffer_minutes=rules.buffer_minutes, allow_split=allow_split)
 
@@ -294,11 +343,12 @@ def book_task(conn, user, owner_id, title, deadline, duration_minutes, priority,
               item_id=None):
     """THE TRANSACTION. Saves a Task and its Time blocks as one unit and returns its item_id.
 
-    1. BEGIN TRANSACTION
+    1. BEGIN TRANSACTION. When a Delegate books it, re-check their Edit access, with the Delegation locked
     2. INSERT CalendarItem and Task (or UPDATE them, and DELETE the unfinished blocks, when re-booking)
     3. For each block: check, with the calendar locked, that it ends by the deadline and overlaps
        nothing else of the owner's; then INSERT the TimeBlock
-    4. COMMIT. If any step fails: ROLLBACK, and the calendar is exactly as it was.
+    4. When a Delegate booked it, INSERT a Notification for the owner
+    5. COMMIT. If any step fails: ROLLBACK, and the calendar is exactly as it was.
 
     `blocks` is a list of (start, end); empty saves the task as Unscheduled.
     """
@@ -312,6 +362,8 @@ def book_task(conn, user, owner_id, title, deadline, duration_minutes, priority,
         raise ItemError("A time block can't start in the past. Nothing was saved.")
     try:
         with db.transaction(conn) as cur:
+            did = lock_delegation(cur, user, owner_id)  # a Delegate's Edit access is checked again, inside the transaction
+            adding = item_id is None
             if item_id is None:
                 item_id = cur.execute("""INSERT INTO dbo.CalendarItem (owner_id, created_by, category_id, title)
                                          OUTPUT INSERTED.item_id VALUES (?, ?, ?, ?)""",
@@ -340,6 +392,7 @@ def book_task(conn, user, owner_id, title, deadline, duration_minutes, priority,
                                     "The transaction was rolled back and nothing was saved.")
                 cur.execute("INSERT INTO dbo.TimeBlock (item_id, block_no, start_at, end_at) VALUES (?, ?, ?, ?)",
                             item_id, n, start, end)
+            notify_owner(cur, did, owner_id, "ItemAdded" if adding else "ItemChanged", item_id)
             return item_id
     except pyodbc.Error as e:
         raise ItemError(db.friendly(e) + " The transaction was rolled back.") from e
@@ -406,18 +459,23 @@ def mark_done(conn, user, item_id, block_no=None):
     check_can_edit(conn, user, owner_of(conn, item_id))
     if block_no is None and not db.one(conn, "SELECT 1 FROM dbo.TimeBlock WHERE item_id = ?", item_id):
         raise ItemError("Book the task into time blocks before marking it done.")
+    owner_id = owner_of(conn, item_id)
     with db.transaction(conn) as cur:
+        did = lock_delegation(cur, user, owner_id)
         cur.execute("UPDATE dbo.TimeBlock SET is_completed = 1 WHERE item_id = ? AND (? IS NULL OR block_no = ?)",
                     item_id, block_no, block_no)
         cur.execute("UPDATE dbo.CalendarItem SET last_edited_by = ?, updated_at = SYSUTCDATETIME() WHERE item_id = ?",
                     user.user_id, item_id)
+        notify_owner(cur, did, owner_id, "ItemChanged", item_id)
 
 
 @db.friendly_errors(ItemError)
 def split_block(conn, user, item_id, block_no):
     """Splits a Time block into two halves, each at least 30 minutes long."""
-    check_can_edit(conn, user, owner_of(conn, item_id))
+    owner_id = owner_of(conn, item_id)
+    check_can_edit(conn, user, owner_id)
     with db.transaction(conn) as cur:
+        did = lock_delegation(cur, user, owner_id)
         b = cur.execute("SELECT start_at, end_at, is_completed FROM dbo.TimeBlock WITH (UPDLOCK) "
                         "WHERE item_id = ? AND block_no = ?", item_id, block_no).fetchone()
         if b is None:
@@ -431,3 +489,4 @@ def split_block(conn, user, item_id, block_no):
         next_no = cur.execute("SELECT MAX(block_no) + 1 FROM dbo.TimeBlock WHERE item_id = ?", item_id).fetchval()
         cur.execute("INSERT INTO dbo.TimeBlock (item_id, block_no, start_at, end_at, is_completed) VALUES (?, ?, ?, ?, ?)",
                     item_id, next_no, middle, b.end_at, b.is_completed)
+        notify_owner(cur, did, owner_id, "ItemChanged", item_id)
